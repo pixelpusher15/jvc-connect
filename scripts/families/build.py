@@ -23,11 +23,14 @@ FAMILIES = {
     " manual B5A-3961-41",
     "nx": "[CMD18] JVC External Command Communication Specification Ver. 1.2, 9 Oct 2018; manual B5A-2809-71.\n"
     "  Content type, HDR level and processing, HDR10/SDR/HLG picture modes, Theater Optimizer, and picture\n"
-    "  modes 0B and 16, colour profiles 12, 22 and 24-26, HDR value 3 and model codes B2A1-B2A3 come from\n"
-    "  pyjvcprojector 2.0 (CS20191) [LIB]",
+    "  modes 0B and 16, colour profiles 12, 22 and 24-26, HDR value 3, anamorphic D, installation memory\n"
+    "  codes 0-9 and model codes B2A1-B2A3 come from pyjvcprojector 2.0 (CS20191) [LIB]",
 }
 
-# Left out on purpose, with the reason. These are the "safe to add" calls.
+# Left out on purpose, with the reason. These are the "safe to add" calls. The transcriptions also leave out,
+# for every family, commands the library offers on no model: 3D (IS3D, IS3P, ISLV, ISCA, ISS3), OSD Dark Mode
+# and Brightness Sync (DSDM, DSBL), picture position and original resolution (ISPH, ISPV, PMRP, NX), panel
+# alignment zone data (PR, PB) and gamma data through PM (PMDR, PMDG, PMDB; the NZ700/NZ500 reads GR/GG/GB).
 SKIP = {
     # No data table for INNA in [CMD21], and the manual lists no values.
     ("nz9_nz8_nz7_np5", "screen_aspect"): "no value table",
@@ -40,8 +43,10 @@ SKIP = {
 }
 # Values left out, by code.
 DROP_OPTIONS: dict[tuple[str, str], set[str]] = {}
-# Values renamed, by code: the 2018 document says Custom5 / Custom6 for 12 and 22, but manual 3.50 lists no
-# Custom5/6 and has Pana_PQ_HL / Pana_PQ_BL instead, which pyjvcprojector gives as 12 and 22 [LIB CS20191].
+# Values renamed, by code: the 2018 document says Custom5 / Custom6 for 12 and 22, but manual 3.50's Color
+# Profile lists (p.30-32) have no Custom5/6 and have Pana_PQ_HL / Pana_PQ_BL instead, which pyjvcprojector
+# gives as 12 and 22 [LIB CS20191]. Its Factory Reset text (p.71) still says "Custom1 to Custom6": check on
+# hardware.
 RELABEL = {("nx", "color_profile"): {"12": "pana_pq_hl", "22": "pana_pq_bl"}}
 # Values added from pyjvcprojector 2.0 (CS20221) [LIB] for NZ9-family firmware newer than [CMD21]. The NZ9
 # manual names these modes (FILMMAKER MODE and Frame Adapt HDR2/3 p.41, Dynamic CTRL Mode 3 p.66,

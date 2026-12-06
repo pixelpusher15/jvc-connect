@@ -31,4 +31,4 @@ The two 2021 files came from public copies, not from JVC's own site: [command sp
 
 ## Which source wins
 
-Use the newest JVC document for the model in question. For the NZ500 that's the 2024 command and LAN specifications. `docs/PROTOCOL.md` was written before most of these were found, so only its entries tagged `[CMD…]` or `[LAN…]` have been checked against them.
+Use the newest JVC document for the model in question. For the NZ500 that's the 2024 command and LAN specifications. `docs/PROTOCOL.md` was written before most of these were found, and was checked row by row against them on 2026-12-05; its source key says what couldn't be checked.

@@ -82,8 +82,8 @@ async def test_nz900_trigger_and_allm(hass: HomeAssistant, loaded: MockConfigEnt
         if state(hass, f"select.{prefix}_trigger_output") == "power":
             break
     assert state(hass, f"select.{prefix}_trigger_output") == "power"
-    # Five installation memories on the NZ900/NZ800 [CMD25 Table 4-72].
-    assert options(hass, f"select.{prefix}_trigger_output")[-1] == "memory_5"
+    # Ten installation memories on the NZ900/NZ800 [CMD25 Table 4-72 pp.41-42].
+    assert options(hass, f"select.{prefix}_trigger_output")[-1] == "memory_10"
     trigger = {"entity_id": f"select.{prefix}_trigger_output", "option": "anamorphic"}
     await hass.services.async_call("select", "select_option", trigger, blocking=True)
     assert fake.state["FUTR"] == "2"
@@ -92,6 +92,19 @@ async def test_nz900_trigger_and_allm(hass: HomeAssistant, loaded: MockConfigEnt
     )
     assert fake.state["ISAL"] == "1"
     assert state(hass, f"switch.{prefix}_auto_low_latency_allm") == "on"
+
+
+@pytest.mark.parametrize(("model_code", "extra_state"), [("B8A1", {**NZ900, "PMPM": "19", "PMAT": "3", "PMHL": "3"})])
+async def test_nz900_hdr_vivid_levels(hass: HomeAssistant, loaded: MockConfigEntry, fake: FakeProjector) -> None:
+    # Mode 19 is HDR Vivid on the NZ900/NZ800, with HDR levels Low, Mid and High [CMD25 Table 4-34; MAN-NZ900].
+    prefix = "jvc_dla_nz900"
+    entity_id = f"select.{prefix}_hdr_level"
+    assert state(hass, entity_id) == "hdr10_plus_mid"
+    assert options(hass, entity_id) == ["hdr10_plus_low", "hdr10_plus_mid", "hdr10_plus_high"]
+    await hass.services.async_call(
+        "select", "select_option", {"entity_id": entity_id, "option": "hdr10_plus_low"}, blocking=True
+    )
+    assert fake.state["PMHL"] == "2"
 
 
 @pytest.mark.parametrize(("model_code", "extra_state"), [("A2B1", {"PMLP": "0", "PMUS": "1", "PMPM": "06"})])

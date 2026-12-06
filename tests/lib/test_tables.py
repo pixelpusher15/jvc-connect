@@ -82,6 +82,21 @@ def test_encode_checks_values_and_models() -> None:
         lookup("source").encode("480p", "D8A2")  # read-only command
 
 
+def test_source_table_follows_the_family() -> None:
+    source = lookup("source")
+    # The NZ700/NZ500 lists 32 sources: no interlaced, 3D, 120 Hz or 8K [CMD24 Table 3-60].
+    assert len(source.readable_keys("D8A2")) == 32
+    for raw in (b"06", b"0E", b"23", b"38"):
+        with pytest.raises(JvcProtocolError):
+            source.decode(raw, "D8A2")
+    assert source.decode(b"3D", "D8A2") == "wqhd60"
+    # The NZ900 and NZ9 documents list 59 [CMD25 Table 4-77; CMD21 Table 4-68], the NX 47 [CMD18 Table 4-53].
+    assert source.decode(b"38", "B8A1") == "8k_60"
+    assert source.decode(b"06", "B5A1") == "1080i50"
+    assert len(source.readable_keys("B5B1")) == 59
+    assert len(source.readable_keys("A2B1")) == 47
+
+
 def test_lookup_by_key_or_code() -> None:
     assert lookup("picture_mode") is lookup("PMPM")
     assert lookup("PMLL").key == "low_latency"
@@ -99,7 +114,7 @@ def test_lookup_by_key_or_code() -> None:
         ("clear_motion_drive", "D8A2", b"6", "high"),  # NZ500: 6 is High [CMD24]
         ("picture_mode", "A2B1", b"06", "thx"),  # NX9 [CMD18]
         ("smoother", "B8A1", b"0001", "off"),  # NZ900 [CMD25]
-        ("trigger", "B8A1", b"7", "memory_5"),  # NZ900: Inst. 5 [CMD25 Table 4-72]
+        ("trigger", "B8A1", b"C", "memory_10"),  # NZ900: Inst. 10 [CMD25 Table 4-72 p.42]
         ("trigger", "B5A1", b"C", "memory_10"),  # NZ9: Inst. 10 [CMD21 Table 4-63]
         ("trigger", "A2B1", b"2", "anamorphic"),  # NX9 [CMD18 Table 4-48]
         ("allm", "B8A2", b"1", "on"),  # NZ800 [CMD25 Table 4-54]
@@ -148,7 +163,7 @@ def test_support_follows_the_model() -> None:
     # The trigger output is in [CMD25], [CMD21] and [CMD18] but not [CMD24]; ALLM only in [CMD25].
     trigger = lookup("trigger")
     assert not trigger.supports(Family.NZ700_NZ500, "D8A2")
-    assert "memory_6" not in trigger.option_keys("B8A1")
+    assert "memory_10" in trigger.option_keys("B8A1")  # Inst. 10 on p.42 [CMD25 Table 4-72]
     assert "memory_10" in trigger.option_keys("B5B1")
     assert lookup("allm").supports(Family.NZ900_NZ800, "B8A1")
     assert not any(lookup("allm").supports(model_from_code(code).family, code) for code in ("D8A2", "B5A1", "A2B1"))
