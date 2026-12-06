@@ -70,7 +70,7 @@ jobs:
 
   hacs:
     name: HACS validation
-    # HACS only validates public repositories, so this runs once the repo is public.
+    # HACS only validates public repositories; this skips on private forks.
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
