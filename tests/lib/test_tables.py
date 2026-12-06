@@ -124,7 +124,7 @@ def test_support_follows_the_model() -> None:
     # The NP5's manual gives no aperture range [MAN-NZ9 p.66], but JVC's NP5 page does [WEB-NP5].
     assert lookup("lens_aperture").supports(Family.NZ9_NZ8_NZ7_NP5, "B5B1")
     assert lookup("lens_aperture").range_for("B5B1") == (-15, 0)
-    assert lookup("lens_aperture").range_for("A2B1") == (-15, 0)  # same as the others [ANDY]
+    assert lookup("lens_aperture").range_for("A2B1") == (-15, 0)  # same as the others [OWNER]
     # Screen modes per family, from JVC's screen table [SCR]: 211 is the last everywhere but the
     # NZ9 family (203) and the NX (172); none has 119.
     screen = lookup("screen_adjust_data")

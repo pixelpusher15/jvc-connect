@@ -19,7 +19,7 @@ Home Assistant integration for JVC D-ILA projectors over LAN. Display name **JVC
 - Check: `ruff check lib tests scripts custom_components`, `ruff format --check lib tests scripts custom_components`, `python scripts/vendor.py --check`, `python scripts/families/build.py --check`, `mypy`, `pytest tests/lib tests/tools --cov=pyjvclink`. In `.venv-ha`: `mypy --strict --python-version 3.14 custom_components/jvc_connect`, `pytest tests/integration`. CI runs the same, and checks that `translations/en.json` equals `strings.json`.
 - `custom_components/jvc_connect/`: the integration. Its `pyjvclink/` is a copy of `lib/pyjvclink`: never edit it, run `python scripts/vendor.py` after changing the library. CI fails if the copy is stale.
 - Integration tests need Python 3.14 and `pytest-homeassistant-custom-component`: a separate `.venv-ha`, then `pytest tests/integration`. Set up with `uv venv --python 3.14 .venv-ha` and `uv pip install --python .venv-ha -r requirements-ha.txt ruff`. Home Assistant only runs on Linux; on Windows, copy `scripts/windows-ha-stubs/fcntl.py` and `resource.py` into `.venv-ha/Lib/site-packages`, and `tests/integration/conftest.py` relaxes the socket guard. CI runs them on Linux unchanged.
-- Live scripts read `JVC_HOST` and `JVC_PASSWORD` from `.env` (git-ignored, template in `.env.example`). On a new computer, get the values from Andy or from the core integration's config entry.
+- Live scripts read `JVC_HOST` and `JVC_PASSWORD` from `.env` (git-ignored, template in `.env.example`). On a new computer, get the values from the maintainer or from the core integration's config entry.
 - Where the work stands and what's next: "Progress" in `docs/SPEC.md`.
 - Home Assistant 2026.10 uses `probatio` for schemas, not voluptuous.
 
@@ -34,7 +34,7 @@ Home Assistant integration for JVC D-ILA projectors over LAN. Display name **JVC
 
 ## Live hardware
 
-- Only one client can talk to the projector. Before live testing, Andy disables both old JVC integrations (disable, don't delete).
+- Only one client can talk to the projector. Before live testing, the maintainer disables both old JVC integrations (disable, don't delete).
 - The capture script sends references only. A test that changes a setting reads it first and restores it afterwards.
 - Never power-cycle the projector in a loop. Each cycle is about 40 s of warming and cooling, and the laser is the expensive part.
-- Get the IP and password from Andy. Don't scan the network.
+- Get the IP and password from the maintainer. Don't scan the network.

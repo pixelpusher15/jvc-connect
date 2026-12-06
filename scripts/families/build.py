@@ -85,8 +85,8 @@ SCREENS_UP_TO = {"nz9_nz8_nz7_np5": 203, "nx": 172}
 TWINS = {"A2B1": "B2A1", "A2B2": "B2A2", "A2B3": "B2A3"}
 # The NZ900/NZ800 document has the same LD power presets as the NZ500 (Low 109, Mid 160, High 219)
 # [CMD25 Table 4-30], which is where the NZ500 range comes from [CMD24 Table 3-28].
-# The NX manual gives Aperture no range (p.50); Andy confirmed the NX uses the same -15..0 as the other
-# families [ANDY 2026-12-03].
+# The NX manual gives Aperture no range (p.50); the maintainer confirmed the NX uses the same -15..0 as the other
+# families [OWNER 2026-12-03].
 RANGE = {("nz900_nz800", "ld_current"): (109, 219), ("nx", "lens_aperture"): (-15, 0)}
 
 sys.path.insert(0, str(repo / "lib"))

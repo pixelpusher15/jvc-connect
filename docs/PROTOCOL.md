@@ -11,7 +11,7 @@ For implementers of a new Home Assistant integration. Target unit: **DLA-NZ500**
 | **\[LIB file\]** | pyjvcprojector **2.1.1** (`pip download`). Used by core HA (`requirements: pyjvcprojector==2.1.1`). |
 | **\[CORE file\]** | `home-assistant/core` `dev` branch, `homeassistant/components/jvc_projector/`. |
 | **\[CUST file\]** | `mjmcg/jvc_projector_ha` **v0.1.4** (HEAD 850aca6). It vendors a forked pyjvcprojector 1.1.2 in `custom_components/jvc_projector_ha/jvcprojector/`. |
-| **\[LIVE\]** | Andy's running HA: read-only observation (registry, states, 10-day history, system log), and from 2026-12-01 writes made through this integration on the NZ500, each read back and restored. |
+| **\[LIVE\]** | The maintainer's running HA: read-only observation (registry, states, 10-day history, system log), and from 2026-12-01 writes made through this integration on the NZ500, each read back and restored. |
 | **\[SCR\]** | JVC Screen Adjustment Mode Table, https://www.jvc.com/global/projector/screen/ (read 2026-12-01): brand, screen and mode, with a column per projector family. Every listed screen is marked for the NZ700/NZ500 family. Copied to `lib/pyjvclink/screens.py`. Re-read 2026-12-03: the NZ900/NZ800 column marks the same 211 modes, the NZ9/NZ8/NZ7/NP5 column modes 0 to 203 and the NX column 0 to 172 (none has 119). JVC's firmware notes add screens in updates, so older firmware may know fewer. |
 | **\[WEB-NP5\]** | JVC's DLA-NP5 product page, https://www.jvc.com/ae/projectors/d-ila/dla-np5/ (read 2026-12-03): "Manual Aperture: Yes / Range: -15 (stops down) to 0 (opens up)". |
 | **\[CMD24\]** | External Command Communication Specification Ver. 1.0, 6 Nov 2024, Doc PJ14020001B: NZ700, NZ500 and siblings. Takes priority for those models. |
@@ -22,7 +22,7 @@ For implementers of a new Home Assistant integration. Target unit: **DLA-NZ500**
 | **\[LAN24\]** | LAN connection specification Version 1.0, 9 Dec 2024: NZ900, NZ800, NZ700, NZ500 and siblings. |
 | **\[LAN21\]** | LAN connection specification, "2021 Model", Version 1.0, 20 Jul 2021. |
 | **\[OUI\]** | IEEE MA-L registry entry for `E0:DA:DC`, read through https://maclookup.app/macaddress/e0dadc on 2026-12-05: JVC KENWOOD Corporation, Yokohama, registered 24 Sep 2011. |
-| **\[ANDY\]** | Andy, the project owner, from their own knowledge of the projectors, with the date. Used only where no JVC source gives the fact. |
+| **\[OWNER\]** | The project owner, from their own knowledge of the projectors, with the date. Used only where no JVC source gives the fact. |
 
 This reference was written before the \[CMD\] and \[LAN\] documents were found. Only the items marked with those tags have been checked against them. A row-by-row check is still to do.
 
@@ -41,7 +41,7 @@ Spec families as named by pyjvcprojector \[LIB command/command.py\]:
 | CS20131 | XHG1, XHH1, XHH4 | 2013 X-series |
 | CS20121 | XHE, XHF | 2012 X-series |
 
-&#91;LIVE\]: the core device registry reports model **"D8A2"** and sw\_version **"1.02  "** for Andy's NZ500.
+&#91;LIVE\]: the core device registry reports model **"D8A2"** and sw\_version **"1.02  "** for the maintainer's NZ500.
 
 ### Commands that differ by family
 
@@ -121,7 +121,7 @@ Compared from the text of \[CMD25\], \[CMD24\] and \[CMD21\]. The three document
 | pyjvcprojector session policy: **short sessions**. Connect on demand, then auto-disconnect **0.5 s** after the last command (`KEEPALIVE_TTL = 0.5`). Wait at least **0.75 s** between successive connection opens. One `asyncio.Lock` serialises all commands. | \[LIB device.py\] |
 | Fork session policy: the coordinator connects, runs one poll, and **always disconnects** ("projector prefers short sessions"). Remote/op commands keep the socket for 2 s (`KEEPALIVE_TTL = 2`). A shared `command_lock` serialises polls and remote commands; select and number writes do not take that lock and rely on the device lock. | \[CUST coordinator.py, device.py, remote.py\] |
 | pyjvclink socket rules (design, `lib/pyjvclink/connection.py`): a request that times out or is cancelled mid-exchange drops the socket, since its late ACK or reply would otherwise be read as the next request's (fixed 2026-12-01; before, a cancelled request's reply could be taken by the next one). A failed handshake closes its socket. A socket the projector closed while idle is reopened before the next request instead of failing it. `close()` is final: once Home Assistant unloads the entry, a write still running can't reopen the connection. A dropped connection retries a reference once, never an operation, since resending could repeat it. | — |
-| **Consequence:** core `jvc_projector` and `jvc_projector_ha` are **both loaded against the same NZ500** in Andy's HA \[LIVE\]. They poll independently (core every 10 s in standby and 5 s when not standby; custom every 10 s), so their sessions collide. Each sees the other's session as refused/busy and burns retries. The new integration must be the **only** client: one serialised command queue, one socket owner, and the other two integrations removed. | \[LIVE\]; \[CORE coordinator.py\]; \[CUST coordinator.py\] |
+| **Consequence:** core `jvc_projector` and `jvc_projector_ha` are **both loaded against the same NZ500** in the maintainer's HA \[LIVE\]. They poll independently (core every 10 s in standby and 5 s when not standby; custom every 10 s), so their sessions collide. Each sees the other's session as refused/busy and burns retries. The new integration must be the **only** client: one serialised command queue, one socket owner, and the other two integrations removed. | \[LIVE\]; \[CORE coordinator.py\]; \[CUST coordinator.py\] |
 
 ### 1.4 Discovery
 
@@ -189,7 +189,7 @@ Live: the NZ500 IFSV yields "1.02  " in the core device registry \[LIVE\]. Core 
 | Handshake deadline | 5 s after `PJ_OK` | \[MAN\] |
 | Default read timeout | pyjvcprojector 2.0 s; fork 15 s (the coordinator wraps each call in 30 s) | \[LIB projector.py; CUST projector.py, coordinator.py\] |
 | Per-command op ACK timeouts (pyjvcprojector) | `IP` 10 s, `PMPM` 10 s, `PMCT` 10 s, `INML` **60 s**; everything else uses the 2 s default | \[LIB command.py `operation_timeout`\] |
-| **Power op ACK can exceed 2 s on the NZ500.** HA logs show `JvcProjectorReadWriteTimeoutError: Read timeout for command Power (PW)` 4–8 times from core `remote.turn_off`/`turn_on`. Andy's `script.theater_jvc_power` notes "The NZ500 often answers the power command after the library's read timeout... the projector obeys". **Use ≥ 10 s for `PW` ops and treat a PW timeout as unconfirmed, then verify by polling.** | \[LIVE system log, script config\] |  |
+| **Power op ACK can exceed 2 s on the NZ500.** HA logs show `JvcProjectorReadWriteTimeoutError: Read timeout for command Power (PW)` 4–8 times from core `remote.turn_off`/`turn_on`. The maintainer's `script.theater_jvc_power` notes "The NZ500 often answers the power command after the library's read timeout... the projector obeys". **Use ≥ 10 s for `PW` ops and treat a PW timeout as unconfirmed, then verify by polling.** | \[LIVE system log, script config\] |  |
 | Gap after a reference | 0.1 s before the next send | \[LIB device.py `_next_send`\] |
 | Gap after an operation | **1.0 s** before the next send ("give ops more time to take effect") | \[LIB device.py\] |
 | Gap between connections | ≥ 0.75 s | \[LIB device.py\]; \[CUST device.py\] |
@@ -320,7 +320,7 @@ HIDE blanks the picture and a second press brings it back. Every family's manual
 
 Notes:
 
-- The NZ500 manual's table has exactly the 20 codes marked ✓ \[MAN Remote Control Code\]. All other codes come from libraries written for older remotes. Their effect on an NZ500 is **unverified**. Andy's dashboard uses `mode-1`..`mode-10`; whether those map to anything on an NZ500 is unconfirmed.
+- The NZ500 manual's table has exactly the 20 codes marked ✓ \[MAN Remote Control Code\]. All other codes come from libraries written for older remotes. Their effect on an NZ500 is **unverified**. The maintainer's dashboard uses `mode-1`..`mode-10`; whether those map to anything on an NZ500 is unconfirmed.
 - Core accepts `_` or `-` spellings and the legacy names `anamo`, `lens_ap`, `hdmi1`, `hdmi2` \[CORE remote.py RENAMED\_COMMANDS\].
 - The custom integration also accepts `REMOTE_*` names and **raw 4-hex codes** \[CUST remote.py\].
 
@@ -381,7 +381,7 @@ Columns: Function | Command code | Operation values | Reference reply | Models/n
 | --- | --- | --- | --- | --- |
 | Light (LD/lamp) power preset | `PMLP` | `0` Low, `1` High, `2` Mid | same | LD models: `0` = current 109, `1` = 219, `2` = 160 \[SPEC Tables 4-31/4-32\]. Note (\*8): "From v3.00 onwards, LD Power sets the current value corresponding to the conventional parameters (Low/Mid/High)". NZ500 (lib): low/high/mid. Older lamp models: `0` Normal, `1` High \[LIB LightPower\]. \[LIVE\] reads "high" |
 | LD current value | `PMCV` | Numeric (4 hex) | Numeric | Spec: NZ9/8/7 ✓, NP5 ✗ \[SPEC Table 4-18 p.27, red row\]. pyjvcprojector CS20241/242: value = (n−109)/110 → 0.0..1.0; write `round(110·v+109)` as `%04X` \[LIB LaserPowerParameter\]. Fork: maps 109..219 linearly to 1..100 \[CUST number.py\]. NZ500 menu "LD Power 0 to 100" \[MAN\]. **The exact relation between the 0–100 menu value and the protocol value is UNVERIFIED.** Both libraries assume 109..219. \[CMD24 Table 3-28\] (LD Power data for `PMLP`) gives the presets as Low 109, High 219, Mid 160, and the NZ500 reported `00DB` = 219 at High \[CAP\]. \[CMD24\] lists `PMCV` as Numeric with operation and reference but gives no range: 109..219 is the presets' span, which pyjvcprojector also uses \[LIB\]. A write of 164 read back as 164 \[LIVE 2026-12-01\]. The integration shows LD current as a percentage of 109..219. |
-| Lens aperture | `PMLA` | Numeric (NZ500 menu −15..0) | Numeric | \[SPEC; MAN\]. Not in libs. −15..0 on the NZ900/NZ800 and NZ9/NZ8/NZ7 \[MAN-NZ900; MAN-NZ9\] and the NP5 \[WEB-NP5\]. No JVC source gives an NX range; Andy confirmed the NX uses the same −15..0 \[ANDY 2026-12-03\] |
+| Lens aperture | `PMLA` | Numeric (NZ500 menu −15..0) | Numeric | \[SPEC; MAN\]. Not in libs. −15..0 on the NZ900/NZ800 and NZ9/NZ8/NZ7 \[MAN-NZ900; MAN-NZ9\] and the NP5 \[WEB-NP5\]. No JVC source gives an NX range; the maintainer confirmed the NX uses the same −15..0 \[OWNER 2026-12-03\] |
 | Intelligent lens aperture | `PMDI` | `0` Off, `1` Auto1, `2` Auto2 | same | NP5 and older only \[SPEC Table 4-20; LIB\]. Not NZ500 |
 | Dynamic control | `PMDC` | **NZ500 (lib):** `0` Off, `1` Low, `2` High, `3` Balanced. **Spec (NZ9/8/7):** `0` Off, `1` Mode1, `2` Mode2, `3` Mode3; NP5 ✗ | same | \[SPEC Table 4-26; LIB DynamicControl; MAN "Off, Low, High, Balanced"\]. lib `depends={LowLatencyMode: off}` |
 | Deep Black | `PMBK` | `0` Off, `1` On | same | \[CMD24 Table 3-35\] lists it for the NZ700/500 family with operation and reference. \[MAN\] Not in HDR10+ mode. Answers only with HDR content \[CAP\]. A write isn't tested yet: it needs an HDR source playing |
@@ -497,7 +497,7 @@ Left out on purpose (see `SKIP` in the generator): Screen (`INSA`) outside the N
 
 ## 9. Live captures from the NZ500
 
-Tag **\[CAP\]**: read-only captures from Andy's NZ500 (model `D8A2`, software `0102PJ`) on 2026-11-07, in `tests/fixtures/nz500/`. Files: `standby`, `sdr` (3840×2160p60, Natural), `hdr10` (3840×2160p24, Frame Adapt HDR), and the power watches `power-on` and `power-off`. Each watch reads `PW` once a second.
+Tag **\[CAP\]**: read-only captures from the maintainer's NZ500 (model `D8A2`, software `0102PJ`) on 2026-11-07, in `tests/fixtures/nz500/`. Files: `standby`, `sdr` (3840×2160p60, Natural), `hdr10` (3840×2160p24, Frame Adapt HDR), and the power watches `power-on` and `power-off`. Each watch reads `PW` once a second.
 
 | Finding | Detail |
 | --- | --- |
@@ -507,7 +507,7 @@ Tag **\[CAP\]**: read-only captures from Andy's NZ500 (model `D8A2`, software `0
 | Readable on the NZ500 | `PMDC` Dynamic Control (`2`) and `PMCM` Clear Motion Drive (`0`) answer, so core's failure to show them is its own bug. `PMBK` Deep Black (`1` in HDR10) and `PMCV` LD current (`00DB` = 219, matching `PMLP` High) answer too. |
 | Write support | `PMCV` LD current accepts writes on the NZ500: 164 read back as 164, and the Light Power preset still read High \[LIVE 2026-12-01\]. `PMBK` is untested until an HDR source plays. |
 | Exact signal info | `IFRH`/`IFRV` give 3840 × 2160 in both. `IFFV` gives `095E` = 23.98 Hz for the HDR10 source (`IFIS` `19`, 4K(3840)24) and `176C` = 59.96 Hz for the SDR one (`IFIS` `15`, 4K(3840)60). `IFFH` gives `1514` = 53.96 kHz and `34B3` = 134.91 kHz. `IFMC`/`IFMF`/`IFMD` gave 1242/436/4000 nits for the HDR10 source and 0 for SDR. |
-| Names | `PMU1`–`PMU4` read "Max Con.", "SDR 2", "HDR 1", "HDR 2" (Andy renamed SDR1). `INM1`–`INM5` read "Mode 1" to "Mode 5". `PMCI` is 18 spaces. |
+| Names | `PMU1`–`PMU4` read "Max Con.", "SDR 2", "HDR 1", "HDR 2" (the maintainer renamed SDR1). `INM1`–`INM5` read "Mode 1" to "Mode 5". `PMCI` is 18 spaces. |
 | Other values | `PMLP` `1` (High), `DSBC` `1` (Black), `PMGC` `0A` in SDR. |
 | Other families' commands | All 31 commands from other families' documents got no ACK, which matches "Commands that differ by family" above. |
 | Timing | Every ACK arrived within 50 ms and every reply within 260 ms. |

@@ -4,19 +4,19 @@ Nov 7, 2026 · @pixelpusher15
 
 ## Goal and scope
 
-Build one Home Assistant integration that fully controls and reports on JVC D-ILA projectors over the LAN control protocol, good enough to publish on GitHub and HACS. It replaces the two integrations Andy runs today: core `jvc_projector` (library `pyjvcprojector`) and the custom `jvc_projector_ha`. Today the dashboard takes its remote and status from one and its picture settings and signal info from the other.
+Build one Home Assistant integration that fully controls and reports on JVC D-ILA projectors over the LAN control protocol, good enough to publish on GitHub and HACS. It replaces the two integrations the maintainer runs today: core `jvc_projector` (library `pyjvcprojector`) and the custom `jvc_projector_ha`. Today the dashboard takes its remote and status from one and its picture settings and signal info from the other.
 
-- **Target hardware for testing:** JVC DLA-NZ500 on Andy's network. Gate every feature on the model code the projector reports.
+- **Target hardware for testing:** JVC DLA-NZ500 on the maintainer's network. Gate every feature on the model code the projector reports.
 - **Model support:** see the table below. RS, N and V models with the same model code count as the NZ or NP model they share it with.
 
 | Level | Models | Model codes | Basis |
 | --- | --- | --- | --- |
-| Full, tested | NZ500 | D8A2 | JVC documents and Andy's projector |
+| Full, tested | NZ500 | D8A2 | JVC documents and the maintainer's projector |
 | Full, untested | NZ700, NZ900, NZ800, NZ9, NZ8, NZ7, NP5 | D8A1, B8A1, B8A2, B5A1, B5A2, B5A3, B5B1 | JVC documents; needs a tester who owns one |
 | Full, untested | NX9, NX7, NX5 | A2B1, A2B2, A2B3; B2A1, B2A2, B2A3 | JVC's 2018 document \[CMD18\], plus `pyjvcprojector` for values from later firmware and the B2A codes (PROTOCOL.md §7a) |
 | Basic | Z1, X-series, unknown codes | A0A0, XH… | `pyjvcprojector` model codes only, no JVC document. Power, status, input, signal, light source hours, firmware and the remote. |
 - **In scope:** power with the warming/cooling state machine, input, every picture setting the protocol exposes, live signal info (resolution, HDR mode, colour space, colorimetry, bit depth, link rate), laser/lamp hours, model and firmware info, the full remote key set, lens memories and installation modes, and diagnostics.
-- **Out of scope:** firmware updates and anything that needs JVC's Windows calibration software. The calibration controls the protocol does expose (white balance, gamma, colour management, HDMI input level, custom gamma upload) are in scope as a later milestone, since Andy calibrates his projector.
+- **Out of scope:** firmware updates and anything that needs JVC's Windows calibration software. The calibration controls the protocol does expose (white balance, gamma, colour management, HDMI input level, custom gamma upload) are in scope as a later milestone, since the maintainer calibrates their projector.
 - **Separate from:** the Denon integration. These are two independent repos and integrations.
 - **Success:** every capability in the parity checklist below works at least as well as today, the dashboard needs nothing from the old integrations, and both can be removed.
 
@@ -44,7 +44,7 @@ Library `pyjvclink` owns the single connection, the codec and the command table.
 
 The coordinators poll through the client, and entity commands go through the same client, so a key press never collides with a status poll.
 
-**Names**: display name **JVC Connect**, domain `jvc_connect`, library `pyjvclink`, repo `pixelpusher15/jvc-connect`. Renamed from JVC Projector Link (`jvc_projector_link`) on 2026-12-05, to pair with Andy's Denon Connect. The domain doesn't clash with core `jvc_projector` or the custom `jvc_projector_ha` and `jvc_projectors`.
+**Names**: display name **JVC Connect**, domain `jvc_connect`, library `pyjvclink`, repo `pixelpusher15/jvc-connect`. Renamed from JVC Projector Link (`jvc_projector_link`) on 2026-12-05, to pair with the maintainer's Denon Connect. The domain doesn't clash with core `jvc_projector` or the custom `jvc_projector_ha` and `jvc_projectors`.
 
 **Library responsibilities**
 
@@ -80,7 +80,7 @@ jvc-connect/
   scripts/
     capture.py  vendor.py  families/ (build.py and one JSON per family)
   tests/
-    fixtures/nz500/   (recorded exchanges from Andy's projector)
+    fixtures/nz500/   (recorded exchanges from the maintainer's projector)
     lib/  integration/  tools/
   .github/workflows/   (lint, test, hassfest, hacs)  .github/dependabot.yml
   hacs.json  pyproject.toml  requirements-dev.txt  requirements-ha.txt
@@ -117,7 +117,7 @@ The projector speaks a binary command protocol over one TCP connection on port 2
 
 **Spec coverage update (2026-11-07):** JVC command and LAN specifications for the NZ900/800, NZ700/500 and the 2021 models turned up after this spec was written. They outrank the sources below where they differ. See `docs/specs/README.md`.
 
-**Spec coverage:** Andy's PDF (v1.5, November 2023) covers the NZ7, NZ8, NZ9 and NP5 and describes serial framing only. The NZ500's LAN handshake, password rules and 20 remote codes come from JVC's online NZ500 manual and the two libraries; PROTOCOL.md tags each fact with its source.
+**Spec coverage:** The maintainer's PDF (v1.5, November 2023) covers the NZ7, NZ8, NZ9 and NP5 and describes serial framing only. The NZ500's LAN handshake, password rules and 20 remote codes come from JVC's online NZ500 manual and the two libraries; PROTOCOL.md tags each fact with its source.
 
 ## Parity summary
 
@@ -125,10 +125,10 @@ The new integration must cover everything both old ones expose: one row per enti
 
 |  | Core `jvc_projector` | Custom `jvc_projector_ha` v0.1.4 |
 | --- | --- | --- |
-| Entities | 18 (13 of them off by default; Andy turned them on) | 14 (10 enabled, 4 off by default) |
+| Entities | 18 (13 of them off by default; the maintainer turned them on) | 14 (10 enabled, 4 off by default) |
 | What it covers | Remote, power, status, input, light time, 7 picture selects, 6 signal sensors | Remote with 33 named buttons, power state, light time, source display, content type, colorimetry, picture mode, input, dynamic control, LD power (1 to 100), plus model, signal present and input display (off) |
 | Polling | every 10 s in standby, 5 s otherwise | every 10 s |
-| Used by Andy's dashboard and scripts | all of it | nothing |
+| Used by the maintainer's dashboard and scripts | all of it | nothing |
 
 **Bugs in the old integrations not to copy** (found in code, logs and 10 days of history)
 
@@ -183,7 +183,7 @@ Only one client can hold the projector's connection, so an old JVC integration h
 
 ## Test plan, acceptance criteria and milestones
 
-The build is done when every parity row passes on Andy's NZ500.
+The build is done when every parity row passes on the maintainer's NZ500.
 
 **Automated tests**
 
@@ -218,17 +218,17 @@ Updated 2026-12-05.
 
 - **Milestone 1, done.** `lib/pyjvclink` with about 120 commands, the fake projector, 92 tests at 96% coverage. Fixtures recaptured from the NZ500 on 2026-11-07 (findings in PROTOCOL.md §9).
 - **Milestone 2, installed and reading live.** Config flow (user, reconfigure, reauth), status and light-time sensors, power and signal binary sensors, input select, remote, diagnostics. CI runs the library, integration, hassfest and HACS jobs; HACS is skipped while the repo is private, because its action can't read private repos.
-  - Installed on Andy's HA on 2026-11-29 by copying the folder, since a private repo can't be installed through HACS. The old integrations stay disabled, and Andy's scripts use the new entities.
-  - Still to try on the projector: power off and on (Andy asked not to power-cycle it yet), an input change and remote keys.
+  - Installed on the maintainer's HA on 2026-11-29 by copying the folder, since a private repo can't be installed through HACS. The old integrations stay disabled, and the maintainer's scripts use the new entities.
+  - Still to try on the projector: power off and on (the maintainer asked not to power-cycle it yet), an input change and remote keys.
 - **Milestone 3, installed and reading live.** No write has been tried on the projector yet.
   - Picture and signal selects; adjustment and white-balance numbers (white balance starts disabled); signal sensors (resolution, HDR, content type, colorimetry, colour space and depth, link rate, active resolution, refresh rate, MaxCLL, MaxFALL, mastering peak, LD current); installation-memory buttons named from the projector.
   - The coordinator polls only what enabled entities show. Power, input, signal and four fast keys are read every poll, the rest five at a time, and everything again after a picture mode, content or signal change. HDR-only and SDR-only commands aren't sent in the other mode, since the projector ACKs them without answering.
   - 46 integration tests at 98% coverage. On 2026-11-29 every entity read a value from the NZ500 during HDR10 playback.
   - Second batch, same day: switches (colour management, mask, lens lock, lens image pattern, screen adjust, panel alignment, high altitude, ECO mode, source display, logo, plus hide ECO and Control4 off by default); selects (installation style, aspect, SDR and HDR10 default picture modes, FILMMAKER MODE auto, off timer, back colour, menu position, language); numbers (CMS hue for six colours, SDR gamma picture tone, bright and dark level with the colour channels off by default, mask edges); a calibrator-info sensor; and a repair issue while ECO mode is on. Installation and setup values are polled one per poll. Colour temperature correction (`PMCC`) is offered only while colour temperature is Custom 1 or 2: in both recordings the projector was on, at 6500K and High Bright, and ACKed `PMCC` without answering, and its options are the presets a custom temperature starts from. That condition is inferred, not yet confirmed on the projector. 54 integration tests at 98% coverage.
-- **Write speed, 2026-11-29.** Andy saw lag when tapping several settings. Two causes, both fixed:
+- **Write speed, 2026-11-29.** The maintainer saw lag when tapping several settings. Two causes, both fixed:
   - A picture mode, content type, input or colour temperature write waited for a full re-read of every setting (10 s or more) before the service call returned, and HA queues writes to the same platform behind it. The re-read now runs in the background and covers only the picture settings.
   - Every write paused the full 1 s operation gap before reading back. Quick writes now read back after 0.25 s and retry for up to 1.5 s, or once more if the projector ignores the query; slow operations (picture mode, input, content type) keep the 1 s gap.
-- **Write speed, 2026-12-01.** Andy still saw some lag, with no sign of waiting. The connection closed 0.5 s after the last command and the next connection had to wait 0.75 s, so a tap shortly after another paid about a second before anything was sent. The connection now stays open for 5 s after a write, so a run of taps reuses it. Not yet timed on the projector (it was in standby).
+- **Write speed, 2026-12-01.** The maintainer still saw some lag, with no sign of waiting. The connection closed 0.5 s after the last command and the next connection had to wait 0.75 s, so a tap shortly after another paid about a second before anything was sent. The connection now stays open for 5 s after a write, so a run of taps reuses it. Not yet timed on the projector (it was in standby).
 - Smoothing (`PMST`, 0..10) is now a number, grouped with Graphic mode and Enhance as MPC on the card. LD current shows as a percentage of JVC's Low (109) to High (219) preset range.
 - **More controls, 2026-12-01.** Every command in \[CMD24\] is now in the library. New in HA:
   - Selects: gamma table (the choices each picture mode allows \[MAN\]), gamma correction (only while a Custom gamma table is selected), screen aspect.
@@ -242,7 +242,7 @@ Updated 2026-12-05.
 - **Screen, 2026-12-01.** `select.…_screen` picks the screen by name from JVC's Screen Adjustment Mode Table (211 screens, `lib/pyjvclink/screens.py`). The projector ignores it while Screen adjust is off, so HA says so instead of timing out. Tried live: modes 1 and 174 read back, then restored to 0 with Screen adjust off.
 - **Choices follow the content, 2026-12-01.** Picture mode offers only the modes for the current content (the Content type setting, or what the projector detected), colour temperature only those the picture mode allows, and gamma table likewise, each as the manual lists them, plus the value in use.
 - **More models, 2026-12-01.** The NZ900/NZ800, NZ9/NZ8/NZ7/NP5 and NX families now get the full feature set their JVC documents describe, with their own value tables, ranges and per-model limits (`lib/pyjvclink/families.py`, generated by `scripts/families/build.py`; see PROTOCOL.md §7a). New controls they have and the NZ500 lacks: Low latency, Motion Enhance, noise reduction, Theater Optimizer (with screen size and gain on the NZ900), 8K e-shift, CMS axis on NX, six user-mode names and ten installation memories. Nothing for these families has been tried on hardware; the NX's firmware-era commands come from pyjvcprojector, not JVC.
-- **Dashboard, 2026-12-01 to 2026-12-05.** Andy's own dashboard card, kept outside this repo, uses the new entities and the lens and memory actions.
+- **Dashboard, 2026-12-01 to 2026-12-05.** The maintainer's own dashboard card, kept outside this repo, uses the new entities and the lens and memory actions.
 - **Next:** selects, numbers, switches and names have been written live (see "More controls"). Still to try on the projector, reading first and restoring afterwards: an installation memory load, Deep Black and the HDR10+ levels with an HDR source, Clear Motion Drive High and Low, then a power cycle. After that, the row-by-row PROTOCOL.md check for the other families and milestones 4 to 6.
 - **Soundness review, 2026-12-01** (branch `review/soundness`). A review of the library, integration, family tables and docs found, and this branch fixed:
   - Connection: a cancelled request now drops the socket (its late reply used to be taken by the next request); a failed handshake closes its socket; a socket the projector closed while idle is reopened before the next request; a non-ASCII password on the 2021 scheme is an auth error; `client.close()` is final, so a write still running during unload can't reopen the connection; the name payload is logged as hex (diagnostics crashed on it).
@@ -252,13 +252,13 @@ Updated 2026-12-05.
   - Left open on purpose: lens moves, memory save and gamma curves stay on the NZ700/NZ500, although other documents list lens commands; NX gamma HDR(Auto)/Pana_PQ have no NX codes; commands not yet transcribed (OSD dark mode, 3D); no brand images; no DHCP discovery or options flow; Clear Motion Drive High/Low and the HDR10+ levels need a live check.
 - **Trigger, ALLM, screens and the entity audit, 2026-12-03.**
   - Trigger output (`FUTR`) on the NZ900/NZ800 (Inst. 1..5), NZ9 family and NX (Inst. 1..10) \[CMD25; CMD21; CMD18\]; \[CMD24\] has none. ALLM (`ISAL`) on the NZ900/NZ800 \[CMD25\], which JVC added in firmware 2.00.
-  - Screen select on every family, from the per-family columns of JVC's screen table \[SCR\]: NZ900/NZ800 as the NZ500, NZ9 family 0..203, NX 0..172. NP5 lens aperture −15..0 from JVC's NP5 page \[WEB-NP5\]. NZ9 Theater Optimizer level Auto(Wide) \[SPEC; LIB\]. NX aperture −15..0 from Andy \[ANDY\]; no JVC source gives the NX range.
+  - Screen select on every family, from the per-family columns of JVC's screen table \[SCR\]: NZ900/NZ800 as the NZ500, NZ9 family 0..203, NX 0..172. NP5 lens aperture −15..0 from JVC's NP5 page \[WEB-NP5\]. NZ9 Theater Optimizer level Auto(Wide) \[SPEC; LIB\]. NX aperture −15..0 from the maintainer \[OWNER\]; no JVC source gives the NX range.
   - Entity audit against HA's rules (`homeassistant/exposed_entities.py`: uncategorised switches go to voice assistants; `helpers/target.py`: area actions skip categorised entities) and what users ask for. Per-picture-mode selects and the picture switches except low latency moved to Configuration; LD power moved to the main card; refresh rate to Diagnostic. CMS numbers, keystone, pixel adjust, lens step buttons, test patterns, menu settings, LD current, link rate, DSC mode and horizontal frequency start disabled. NZ500: 78 enabled (21 main, 46 configuration, 11 diagnostic), 60 disabled. Pinned in `tests/integration/test_categories.py`. Existing installs keep their enabled state.
 - **Hide picture button, 2026-12-05.** A second research pass on what JVC owners ask for (HA forum, core and custom-integration issues) found no reason to change the audit's defaults, but two NZ500 owners wanted Hide on a dashboard. `button.…_hide_picture` presses the remote's HIDE key (`RC` `731D`) on every family \[MAN; MAN-NZ900; MAN-NZ9; MAN-NX\]; there is no reference for it, so it's a button, not a switch. NZ500: 79 enabled (22 main).
 - **Brand images, 2026-12-05.** `custom_components/jvc_connect/brand/` holds icon, logo and their dark and @2x versions, which HA 2026.10 serves for custom integrations (`components/brands`). After the rename: JVC's wordmark (from HA's brand images for core `jvc_projector`) over a spaced CONNECT, side by side with a divider in the logo. The CONNECT mark is shared with Denon Connect, which sets the core integrations' JVC-only icon apart. `scripts/brand.py` redraws them; `tests/tools/test_brand.py` checks sizes and transparency.
-- **Renamed to JVC Connect, 2026-12-05.** Domain `jvc_connect`, display name JVC Connect, to pair with Denon Connect. Entity IDs come from the device name, so they don't change; actions move from `jvc_projector_link.*` to `jvc_connect.*`. HA treats a new domain as a new integration, so an existing install is either removed and added again or moved in place. Andy's was moved in place, keeping entity IDs, enabled state, Assist exposure and history.
-- **Privacy pass, 2026-12-05.** No password, password hash, IP or full MAC is in the tree or any commit, and no JVC PDF was ever committed. Removed the SSH and backup details, the dashboard card's history and Andy's household entities from SPEC.md and PARITY.md; the README gained a migration section. The repo was renamed `pixelpusher15/jvc-connect`. Still to do when going public: tag a release, and the HACS job switches itself on.
-- **Milestone 5: discovery, 2026-12-05.** DHCP discovery for MAC addresses starting `E0DADC`, JVC KENWOOD's OUI \[OUI\] and the NZ500's prefix \[LIVE\], and for projectors already set up (`registered_devices`), which updates a moved projector's address. A discovered device must greet on port 20554 before it is offered; a password it needs is asked for on the confirm step. No options flow: HA's appropriate-polling rule says the polling interval is not a config-flow field. Not tried live: the NZ500 is already set up, so on Andy's HA discovery can only update its address.
+- **Renamed to JVC Connect, 2026-12-05.** Domain `jvc_connect`, display name JVC Connect, to pair with Denon Connect. Entity IDs come from the device name, so they don't change; actions move from `jvc_projector_link.*` to `jvc_connect.*`. HA treats a new domain as a new integration, so an existing install is either removed and added again or moved in place. The maintainer's was moved in place, keeping entity IDs, enabled state, Assist exposure and history.
+- **Privacy pass, 2026-12-05.** No password, password hash, IP or full MAC is in the tree or any commit, and no JVC PDF was ever committed. Removed the SSH and backup details, the dashboard card's history and the maintainer's household entities from SPEC.md and PARITY.md; the README gained a migration section. The repo was renamed `pixelpusher15/jvc-connect`. Still to do when going public: tag a release, and the HACS job switches itself on.
+- **Milestone 5: discovery, 2026-12-05.** DHCP discovery for MAC addresses starting `E0DADC`, JVC KENWOOD's OUI \[OUI\] and the NZ500's prefix \[LIVE\], and for projectors already set up (`registered_devices`), which updates a moved projector's address. A discovered device must greet on port 20554 before it is offered; a password it needs is asked for on the confirm step. No options flow: HA's appropriate-polling rule says the polling interval is not a config-flow field. Not tried live: the NZ500 is already set up, so on the maintainer's HA discovery can only update its address.
 
 **Found since milestone 1, still open**
 
@@ -276,13 +276,13 @@ Updated 2026-12-05.
 - [ ] Check `docs/PROTOCOL.md` row by row against the JVC command specifications, including the per-model marks that need the rendered pages.
 - [ ] How the 0 to 100 LD Power value in the menu maps to the protocol value.
 - [ ] A `media_player` entity (power, input) in addition to the remote, or not?
-- [ ] Which calibration controls Andy wants first for the later milestone.
+- [ ] Which calibration controls the maintainer wants first for the later milestone.
 
 **Handoff notes for Claude Code**
 
-- Done at repo setup: this doc is `docs/SPEC.md` and its two tabs are `docs/PROTOCOL.md` and `docs/PARITY.md`. Add Andy's PDF as `docs/specs/jvc-external-control.pdf`, and save JVC's online NZ500 manual pages on LAN control and installation settings next to it, since the PDF doesn't cover the NZ500's LAN handshake.
+- Done at repo setup: this doc is `docs/SPEC.md` and its two tabs are `docs/PROTOCOL.md` and `docs/PARITY.md`. Add the maintainer's PDF as `docs/specs/jvc-external-control.pdf`, and save JVC's online NZ500 manual pages on LAN control and installation settings next to it, since the PDF doesn't cover the NZ500's LAN handshake.
 - Write a `CLAUDE.md` that points at those files and states the hard rules: no Home Assistant imports in the library, one connection owner with one lock, every write read back, every fact about the projector comes from the spec, the manual, PROTOCOL.md or a recorded fixture.
-- **Only one client can talk to the projector.** Before any live testing, Andy disables both old JVC integrations (disable, don't delete). Re-enable them only if rolling back.
+- **Only one client can talk to the projector.** Before any live testing, the maintainer disables both old JVC integrations (disable, don't delete). Re-enable them only if rolling back.
 - Milestone 1 starts with a capture script that connects, runs every reference command the model supports and logs each exchange to `tests/fixtures/nz500/`. It sends references only. Any test that changes a setting must read it first and restore it afterwards. Never power-cycle the projector in a loop: each cycle is about 40 s of warming and cooling, and the laser is the expensive part.
-- The projector's IP and network password are in the core integration's config entry in Home Assistant; get them from Andy rather than scanning the network, and never commit the password.
+- The projector's IP and network password are in the core integration's config entry in Home Assistant; get them from the maintainer rather than scanning the network, and never commit the password.
 - Useful references, read for behaviour, not copied: `pyjvcprojector` on PyPI and `github.com/mjmcg/jvc_projector_ha` v0.1.4 (check both licences before reusing anything).

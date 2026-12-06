@@ -5,13 +5,13 @@ Target: a new integration that matches or beats both of these:
 - **Core `jvc_projector`**: HA `dev` branch, pyjvcprojector 2.1.1, codeowner @SteveEasley.
 - **Custom `jvc_projector_ha`**: https://github.com/mjmcg/jvc\_projector\_ha **v0.1.4** (HACS; HEAD 850aca6; vendors a forked pyjvcprojector 1.1.2).
 
-Andy's unit: DLA-NZ500, model code D8A2, spec family CS20242. Protocol details and source tags (\[SPEC\], \[MAN\], \[LIB\], \[CORE\], \[CUST\], \[LIVE\]) are defined in [PROTOCOL.md](PROTOCOL.md).
+The maintainer's unit: DLA-NZ500, model code D8A2, spec family CS20242. Protocol details and source tags (\[SPEC\], \[MAN\], \[LIB\], \[CORE\], \[CUST\], \[LIVE\]) are defined in [PROTOCOL.md](PROTOCOL.md).
 
 Status as of 2026-12-01: each row in §1 and §3 says **Done** with the entity that covers it, or why it is still a gap. Entity IDs are shortened, as in `sensor.…_status`; on the NZ500 the `…` is `jvc_dla_nz500`.
 
 ## 0. What the old integrations create
 
-Observed on Andy's HA with both integrations loaded against the NZ500 \[LIVE\]. The custom integration was installed after the projector's last use, so its controls have no live track record.
+Observed on the maintainer's HA with both integrations loaded against the NZ500 \[LIVE\]. The custom integration was installed after the projector's last use, so its controls have no live track record.
 
 **The entity-id prefixes are not what the names suggest.** Registry `platform` field \[LIVE\]:
 
@@ -94,7 +94,7 @@ Columns: Capability | Core `jvc_projector` | `jvc_projector_ha` | Protocol sourc
 
 | Capability | Core | Custom | Protocol | Notes |
 | --- | --- | --- | --- | --- |
-| Power on/off | `remote.turn_on/turn_off` → `PW1`/`PW0`, then sleep 1 s and refresh | `remote.turn_on/turn_off` → `PW1`/`PW0` (under command\_lock, 0.75 s guard), then 0.3 s and refresh; also RC `7305`/`7306` via send\_command `on`/`standby` | `PW` op; RC 7305/7306 | **Core bug \[LIVE\]:** PW op uses the 2 s default read timeout, and the NZ500 often ACKs later. That raises `JvcProjectorReadWriteTimeoutError` (4–8 occurrences in the system log); Andy works around it with a fire-and-forget script. New integration: long PW timeout (≥ 10 s) and confirm by polling. Neither offers a `switch`/`media_player`-style power entity. **Done:** `remote.turn_on`/`turn_off` allow the slow ACK, then confirm by polling status until on or standby. |
+| Power on/off | `remote.turn_on/turn_off` → `PW1`/`PW0`, then sleep 1 s and refresh | `remote.turn_on/turn_off` → `PW1`/`PW0` (under command\_lock, 0.75 s guard), then 0.3 s and refresh; also RC `7305`/`7306` via send\_command `on`/`standby` | `PW` op; RC 7305/7306 | **Core bug \[LIVE\]:** PW op uses the 2 s default read timeout, and the NZ500 often ACKs later. That raises `JvcProjectorReadWriteTimeoutError` (4–8 occurrences in the system log); the maintainer works around it with a fire-and-forget script. New integration: long PW timeout (≥ 10 s) and confirm by polling. Neither offers a `switch`/`media_player`-style power entity. **Done:** `remote.turn_on`/`turn_off` allow the slow ACK, then confirm by polling status until on or standby. |
 | Power state (5-state) | `sensor.home_theater_jvc_nz500_status` (enum standby/on/cooling/warming/error) | `sensor.…_power_state` (enum, diagnostic) | `PW` ref (`0`..`4`) | Spec calls `3` "Reserved"; NZ500 reports it as warming \[LIVE history: \~30 s warming, \~9 s cooling per cycle\]. **Done:** `sensor.…_status`. |
 | Is-on boolean | `binary_sensor.…_power` (on or warming); `remote` is\_on | `binary_sensor.jvc_projector_power` (disabled); `remote` is\_on | `PW` | **Done:** `binary_sensor.…_power` (on or warming); `remote` is\_on. |
 | Signal present | — (polled `SC` internally, no entity) | `binary_sensor.jvc_projector_signal_present` (disabled) | `SC` ref | `SC` gets no reply unless powered on \[SPEC §4.8\]. **Done:** `binary_sensor.…_signal`. |
@@ -170,7 +170,7 @@ Columns: Capability | Core `jvc_projector` | `jvc_projector_ha` | Protocol sourc
 | `remote.send_command` | 37 named commands (menu, up, down, left, right, ok, back, mpc, hide, info, input, cmd, advanced-menu, picture-mode, color-profile, lens-control, setting-memory, gamma-settings, hdmi1, hdmi2, mode-1..mode-10, gamma, natural, cinema, color-temp, anamorphic, lens-aperture, 3d-format). `_` accepted for `-`; legacy `anamo`, `lens_ap`. Unknown names raise HomeAssistantError. | 33 named buttons (see activity\_list), plus `REMOTE_*` names, plus **raw 4-hex codes** | `RC` + 4 hex | Core lacks standby/on/picture-adjust keys. Custom lacks mode-4..10. Neither supports `num_repeats`/`delay_secs`/`hold_secs` (core ignores kwargs). **Done:** 40 named keys, `_` for `-`, the legacy names, raw 4-hex codes, `num_repeats` and `delay_secs`. `hold_secs` is refused: the protocol has no press-and-hold. |
 | Activities | — (supported\_features 0) | `RemoteEntityFeature.ACTIVITY`; `turn_on(activity=X)` sends key X; current\_activity = last key | — | Custom misuses activities as a key-press hack. Not done on purpose: keys go through `send_command`. |
 | Services | none beyond remote | `services.yaml` declares `info` and `send_command` under its domain, but **no services are registered in code** (doc-only) | — | **Done:** `lens_move`, `lens_stop`, `save_installation_memory`, `get_gamma_curve` on the remote entity. |
-| Lovelace card | — | `lovelace/jvc_remote_card.yaml` example | — | Not part of the integration: Andy's theater remote card is separate. |
+| Lovelace card | — | `lovelace/jvc_remote_card.yaml` example | — | Not part of the integration: the maintainer's theater remote card is separate. |
 | IR A/B custom code | — | — | `SU RC 0/1` (0x73/0x63) | Gap: `SU RC` isn't in the library; keys are sent with the A code (`73`). |
 
 ### 1.6 Maintenance info
@@ -197,7 +197,7 @@ Columns: Capability | Core `jvc_projector` | `jvc_projector_ha` | Protocol sourc
 | Auth schemes | plain (NUL-padded to 16) then SHA-256(pw+"JVCKWPJ") fallback | SHA-256 only (or pre-hashed 64-hex) | `PJREQ_…` | **Done:** SHA-256 first, then plain; a 64-hex value is sent as is. |
 | Model support | 10 spec families, prefix fallback, limp mode | NZ500 family only (hard-coded 2024 maps) | `MD` | **Done:** NZ700/NZ500, NZ900/NZ800, NZ9/NZ8/NZ7/NP5 and NX families from JVC documents; Z1, X-series and unknown codes get the basic commands. |
 | HA quality items | `has_entity_name`, translations, entity\_category, disabled-by-default, deprecation repairs | translations (some keys broken), `requirements: []` yet imports `aiodns` (present in HA core), coordinator created without `config_entry` | — | **Done:** `has_entity_name`, translated names and options, entity categories, niche settings disabled by default, repair issue for ECO mode, coordinator with `config_entry`. |
-| Entity naming | device name hard-coded "JVC Projector", hence `select.jvc_projector_*` ids | device name "JVC Projector" | — | New integration: name from model ("JVC DLA-NZ500"). Plan entity-id migration for Andy's scripts. **Done:** device "JVC DLA-NZ500", so entity IDs are `*.jvc_dla_nz500_*`. |
+| Entity naming | device name hard-coded "JVC Projector", hence `select.jvc_projector_*` ids | device name "JVC Projector" | — | New integration: name from model ("JVC DLA-NZ500"). Plan entity-id migration for the maintainer's scripts. **Done:** device "JVC DLA-NZ500", so entity IDs are `*.jvc_dla_nz500_*`. |
 
 ---
 
@@ -221,7 +221,7 @@ Columns: Capability | Core `jvc_projector` | `jvc_projector_ha` | Protocol sourc
 
 ## 3. Gaps neither integration covers that the spec supports
 
-Prioritised for a calibration-minded owner. Andy calibrates his display and contributes to HCFR.
+Prioritised for a calibration-minded owner. The maintainer calibrates their display and contributes to HCFR.
 
 **Calibration / picture pipeline**
 
