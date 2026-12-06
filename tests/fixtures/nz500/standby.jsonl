@@ -1,0 +1,14 @@
+{"type": "meta", "script_version": 1, "complete": true, "model": "ILAFPJ -- D8A2", "software": null, "power": "0", "signal": null, "counts": {"ok": 8, "no_ack": 5}, "label": "standby", "captured_on": "2026-11-07"}
+{"cmd": "PW", "source": "basic", "status": "ok", "tx": "3f890150570a", "ack": "06890150570a", "rx": "4089015057300a", "value": "0", "ack_ms": 3, "rx_ms": 3, "strays": []}
+{"cmd": "MD", "source": "basic", "status": "ok", "tx": "3f89014d440a", "ack": "0689014d440a", "rx": "4089014d44494c4146504a202d2d20443841320a", "value": "ILAFPJ -- D8A2", "ack_ms": 5, "rx_ms": 104, "strays": []}
+{"cmd": "IP", "source": "basic", "status": "no_ack", "tx": "3f890149500a", "ack": null, "rx": null, "value": null, "ack_ms": null, "rx_ms": null, "strays": []}
+{"cmd": "SC", "source": "basic", "status": "no_ack", "tx": "3f890153430a", "ack": null, "rx": null, "value": null, "ack_ms": null, "rx_ms": null, "strays": []}
+{"cmd": "IFSV", "source": "basic", "status": "no_ack", "tx": "3f8901494653560a", "ack": null, "rx": null, "value": null, "ack_ms": null, "rx_ms": null, "strays": []}
+{"cmd": "IFLT", "source": "basic", "status": "no_ack", "tx": "3f890149464c540a", "ack": null, "rx": null, "value": null, "ack_ms": null, "rx_ms": null, "strays": []}
+{"cmd": "FUEM", "source": "basic", "status": "no_ack", "tx": "3f89014655454d0a", "ack": null, "rx": null, "value": null, "ack_ms": null, "rx_ms": null, "strays": []}
+{"cmd": "LSDS", "source": "basic", "status": "ok", "tx": "3f89014c5344530a", "ack": "0689014c530a", "rx": "4089014c53300a", "value": "0", "ack_ms": 9, "rx_ms": 110, "strays": []}
+{"cmd": "LSIP", "source": "basic", "status": "ok", "tx": "3f89014c5349500a", "ack": "0689014c530a", "rx": "4089014c5330303030303030300a", "value": "00000000", "ack_ms": 6, "rx_ms": 108, "strays": []}
+{"cmd": "LSSM", "source": "basic", "status": "ok", "tx": "3f89014c53534d0a", "ack": "0689014c530a", "rx": "4089014c5330303030303030300a", "value": "00000000", "ack_ms": 5, "rx_ms": 108, "strays": []}
+{"cmd": "LSDG", "source": "basic", "status": "ok", "tx": "3f89014c5344470a", "ack": "0689014c530a", "rx": "4089014c5330303030303030300a", "value": "00000000", "ack_ms": 6, "rx_ms": 106, "strays": []}
+{"cmd": "LSMA", "source": "basic", "status": "ok", "tx": "3f89014c534d410a", "ack": "0689014c530a", "rx": "4089014c533030303030303030303030300a", "value": "000000000000", "ack_ms": 7, "rx_ms": 107, "strays": []}
+{"cmd": "LSPT", "source": "basic", "status": "ok", "tx": "3f89014c5350540a", "ack": "0689014c530a", "rx": "4089014c53303030300a", "value": "0000", "ack_ms": 5, "rx_ms": 108, "strays": []}

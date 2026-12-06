@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  library:
+    name: Library and tools (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.13 is the library's floor; Home Assistant runs the vendored copy on 3.14.
+        python: ["3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install dev tools
+        run: python -m pip install -r requirements-dev.txt
+      - name: Ruff
+        run: |
+          ruff check lib tests scripts custom_components
+          ruff format --check lib tests scripts custom_components
+      - name: Vendored library is up to date
+        run: python scripts/vendor.py --check
+      - name: Generated families.py matches the transcriptions
+        run: python scripts/families/build.py --check
+      - name: English translations match strings.json
+        run: cmp custom_components/jvc_connect/strings.json custom_components/jvc_connect/translations/en.json
+      - name: Mypy (strict, library)
+        run: mypy
+      - name: Tests
+        run: pytest tests/lib tests/tools --cov=pyjvclink --cov-report=term-missing --cov-fail-under=90
+
+  integration:
+    name: Home Assistant integration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install Home Assistant test tools
+        run: python -m pip install -r requirements-ha.txt
+      - name: Mypy (strict, integration)
+        run: mypy --strict --python-version 3.14 custom_components/jvc_connect
+      - name: Tests
+        run: >-
+          pytest tests/integration
+          --cov=custom_components.jvc_connect
+          --cov-report=term-missing --cov-fail-under=90
+
+  hassfest:
+    name: Hassfest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    name: HACS validation
+    # HACS only validates public repositories, so this runs once the repo is public.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
+          # Brand images go to home-assistant/brands only when the repo goes public.
+          ignore: brands

@@ -1,0 +1,3536 @@
+{
+ "family": "nz900_nz800",
+ "models": {
+  "B8A1": "DLA-NZ900, DLA-RS4200, DLA-N1188, DLA-V900R",
+  "B8A2": "DLA-NZ800, DLA-RS3200, DLA-N988, DLA-V800R"
+ },
+ "commands": {
+  "power": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "4.2 Power, Tables 4-2/4-3/4-4 p.12",
+   "notes": "Operation data 0=Power OFF, 1=Power ON (Table 4-3); status 0 Standby, 1 Power On, 2 Cooling, 3 Sequence of power-on, 4 Emergency (Table 4-4): same codes as the library."
+  },
+  "model": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "4.9 Model status asking, Tables 4-15/4-16 p.25",
+   "notes": "Reference only. 14-byte reply 'ILAFPJ -- B8A' + '1' (DLA-NZ900 etc.) or '2' (DLA-NZ800 etc.). r25.txt shows a stray '| -NZ900' mark on the MD ACK example line (p.25); cmd25.txt has no such mark there, so it is treated as an extraction artifact."
+  },
+  "mac_address": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "4.11 LAN setup, Table 4-85 LAN SETUP CMD SUB p.49 (sub command 'MA')",
+   "notes": "LS + sub command MA, MAC Address setting: Operation '-' (reference only), data length 12."
+  },
+  "input": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "4.3 Input, Tables 4-5/4-6 p.14",
+   "notes": "6=HDMI-1, 7=HDMI-2: same as library."
+  },
+  "signal": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "4.8 Source asking, Tables 4-13/4-14 p.24",
+   "notes": "Reference only. 0=No signal or out of range, 1=Available signal: same as library."
+  },
+  "software_version": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.29 (IFSV, Special 14); 4.10.6 Special 14 Data p.44",
+   "notes": "Reference only. 6 ASCII bytes, 4-character version front-aligned, padded with 0x20."
+  },
+  "light_time": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.29 (IFLT 'Light Source Time', Numeric)",
+   "notes": "Reference only. Information value; no setting range applies."
+  },
+  "input_display": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (IFIN); Table 4-76 INPUT CMD DATA p.42",
+   "notes": "Reference only. 6=HDMI-1, 7=HDMI-2: same as library."
+  },
+  "source": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (IFIS, Special 4); Table 4-77 SOURCE CMD DATA pp.42-43",
+   "notes": "Reference only. Codes 02-0F, 10-19, 1C-24, 25-32, 34-3F with the same meanings as the library (checked row by row)."
+  },
+  "horizontal_resolution": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (IFRH, Numeric)",
+   "notes": "Reference only. Information value; no setting range applies."
+  },
+  "vertical_resolution": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (IFRV, Numeric)",
+   "notes": "Reference only. Information value; no setting range applies."
+  },
+  "horizontal_frequency": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (IFFH, Numeric, note *4 p.29)",
+   "notes": "Reference only. Note (*4): parameter = actual value x 100. No setting range applies."
+  },
+  "vertical_frequency": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (IFFV, Numeric, note *4 p.29)",
+   "notes": "Reference only. Note (*4): parameter = actual value x 100. No setting range applies."
+  },
+  "color_depth": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (IFDC); Table 4-78 COLOR DEPTH CMD DATA p.43",
+   "notes": "Reference only. 0 8bit, 1 10bit, 2 12bit: same as library."
+  },
+  "color_space": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (IFXV); Table 4-79 COLOR SPACE CMD DATA p.43",
+   "notes": "Reference only. 0 RGB, 1 YCbCr422, 2 YCbCr444, 3 YCbCr420: same as library."
+  },
+  "colorimetry": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (IFCM); Table 4-80 COLORIMETRY CMD DATA p.43",
+   "notes": "Reference only. 0-9, A-C: same as library."
+  },
+  "hdr": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (IFHR); Table 4-81 HDR CMD DATA pp.43-44",
+   "notes": "Reference only. 0 SDR, 1 HDR, 2 SMPTE ST.2084, 3 Hybrid Log, 4 HDR10+, F None: same as library."
+  },
+  "link_rate": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.29 (IFLR); Table 4-83 LINK RATE CMD DATA p.44",
+   "notes": "Reference only. 0 Disable (TMDS), 1 3G/3L, 3 6G/3L, 4 6G/4L, 5 8G/4L, 6 10G/4L: same as library."
+  },
+  "max_cll": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.29 (IFMC, Numeric)",
+   "notes": "Reference only. Information value; no setting range applies."
+  },
+  "max_fall": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.29 (IFMF, Numeric)",
+   "notes": "Reference only. Information value; no setting range applies."
+  },
+  "max_dml": {
+   "supported": false,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "",
+   "notes": "IFMD (Max DML) does not appear in this family's command document (Table 4-18 pp.26-29 lists IFMC, IFMF, IFDS, IFLR but no IFMD)."
+  },
+  "picture_mode": {
+   "supported": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "00",
+     "key": "film",
+     "label": "Film",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "01",
+     "key": "cinema",
+     "label": "Cinema",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "03",
+     "key": "natural",
+     "label": "Natural",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "04",
+     "key": "hdr10",
+     "label": "HDR10",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0B",
+     "key": "frame_adapt_hdr",
+     "label": "Frame Adapt HDR",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0C",
+     "key": "user1",
+     "label": "User1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0D",
+     "key": "user2",
+     "label": "User2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0E",
+     "key": "user3",
+     "label": "User3",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0F",
+     "key": "user4",
+     "label": "User4",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "10",
+     "key": "user5",
+     "label": "User5",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "11",
+     "key": "user6",
+     "label": "User6",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "14",
+     "key": "hlg",
+     "label": "HLG",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "15",
+     "key": "hdr10_plus",
+     "label": "HDR10+",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "17",
+     "key": "filmmaker",
+     "label": "FILMMAKER MODE",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "18",
+     "key": "frame_adapt_hdr2",
+     "label": "Frame Adapt HDR 2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "19",
+     "key": "frame_adapt_hdr3",
+     "label": "Frame Adapt HDR 3 / HDR Vivid",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1B",
+     "key": "vivid",
+     "label": "Vivid",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1C",
+     "key": "natural_ll",
+     "label": "Natural (LL)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1D",
+     "key": "hdr10_ll",
+     "label": "HDR10 (LL)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1E",
+     "key": "hlg_ll",
+     "label": "HLG (LL)",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMPM, Special 4); Table 4-19 PICTURE MODE CMD DATA p.31",
+   "notes": "Differs from library: adds 00 Film, 04 HDR10, 10/11 User5/6, 19, 1C-1E (LL modes); 0C-0F are User1-User4 (library: SDR1/SDR2/HDR1/HDR2). Code 19 is 'Frame Adapt HDR 3 / HDR Vivid'; the manual (p.33) calls this mode 'HDR Vivid'."
+  },
+  "color_profile": {
+   "supported": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "00",
+     "key": "off",
+     "label": "Off (Normal)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "01",
+     "key": "film1",
+     "label": "Film1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "02",
+     "key": "film2",
+     "label": "Film2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "03",
+     "key": "bt709",
+     "label": "BT.709",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "04",
+     "key": "cinema",
+     "label": "Cinema",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "06",
+     "key": "anime",
+     "label": "Anime",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "08",
+     "key": "video",
+     "label": "Video",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0B",
+     "key": "bt2020_wide",
+     "label": "BT.2020 (Wide)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0E",
+     "key": "custom1",
+     "label": "Custom1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0F",
+     "key": "custom2",
+     "label": "Custom2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "10",
+     "key": "custom3",
+     "label": "Custom3",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "11",
+     "key": "custom4",
+     "label": "Custom4",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "21",
+     "key": "dci",
+     "label": "DCI",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "23",
+     "key": "vivid",
+     "label": "Vivid",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "24",
+     "key": "bt2020_normal",
+     "label": "BT.2020 (Normal)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "25",
+     "key": "off_wide",
+     "label": "Off (Wide)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "26",
+     "key": "auto",
+     "label": "Auto",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMPR, note *1 p.29); Table 4-20 COLOR PROFILE CMD DATA p.31",
+   "notes": "Differs from library: adds 01 Film1 and 02 Film2; Anime, BT.2020 (Wide) and Off (Wide) carry no model restriction in this document (library limits them to D8A1). Note (*1): only profiles that belong to the current Picture Mode are accepted."
+  },
+  "content_type_detected": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMAT, reference only); Table 4-40 AUTO TRANSITION VALUE FOR CONTENT TYPE DATA p.35",
+   "notes": "Reference only. 1 SDR, 2 HDR10+, 3 HDR10, 4 HLG: same as library."
+  },
+  "color_profile_detected": {
+   "supported": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "00",
+     "key": "off",
+     "label": "Off(Normal)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "01",
+     "key": "film1",
+     "label": "Film1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "02",
+     "key": "film2",
+     "label": "Film2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "03",
+     "key": "bt709",
+     "label": "BT.709",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "04",
+     "key": "cinema",
+     "label": "Cinema",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "06",
+     "key": "anime",
+     "label": "Anime",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "08",
+     "key": "video",
+     "label": "Video",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0A",
+     "key": "hdr",
+     "label": "HDR",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0B",
+     "key": "bt2020_wide",
+     "label": "BT.2020 (Wide)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0E",
+     "key": "custom1",
+     "label": "Custom1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0F",
+     "key": "custom2",
+     "label": "Custom2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "10",
+     "key": "custom3",
+     "label": "Custom3",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "11",
+     "key": "custom4",
+     "label": "Custom4",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "21",
+     "key": "dci",
+     "label": "DCI",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "23",
+     "key": "vivid",
+     "label": "Vivid",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "24",
+     "key": "bt2020_normal",
+     "label": "BT.2020(Normal)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "25",
+     "key": "off_wide",
+     "label": "Off(Wide)",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMAF, reference only); Table 4-41 AUTO TRANSITION VALUE FOR COLOR PROFILE DATA p.35",
+   "notes": "Reference only. Differs from library: adds 01 Film1, 02 Film2, 06 Anime and 0A HDR; no model restrictions."
+  },
+  "content_type": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMCT); Table 4-36 CONTNT TYPE CMD DATA p.34",
+   "notes": "0 Auto, 1 SDR, 2 HDR10+, 3 HDR10, 4 HLG: same as library."
+  },
+  "color_temperature": {
+   "supported": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "00",
+     "key": "5500k",
+     "label": "5500K",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "02",
+     "key": "6500k",
+     "label": "6500K",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "04",
+     "key": "7500k",
+     "label": "7500K",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "08",
+     "key": "9300k",
+     "label": "9300K",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "09",
+     "key": "high_bright",
+     "label": "High Bright",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0A",
+     "key": "custom1",
+     "label": "Custom1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0B",
+     "key": "custom2",
+     "label": "Custom2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0C",
+     "key": "hdr10",
+     "label": "HDR10",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0D",
+     "key": "xenon1",
+     "label": "Xenon1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0E",
+     "key": "xenon2",
+     "label": "Xenon2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "14",
+     "key": "hlg",
+     "label": "HLG",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "15",
+     "key": "hdr10_plus",
+     "label": "HDR10+",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMCL); Table 4-21 COLOR TEMP TABLE CMD DATA pp.31-32",
+   "notes": "Same codes and meanings as the library, but Xenon1/Xenon2 have no model restriction here (library limits them to D8A1), so the full list is given. The document's HEX column for HLG and HDR10+ reads 0x30 0x34 / 0x30 0x35 while the ASCII column reads '1 4' / '1 5'; the ASCII values 14/15 are used (as in the library)."
+  },
+  "color_temperature_correction": {
+   "supported": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "00",
+     "key": "5500k",
+     "label": "5500K",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "02",
+     "key": "6500k",
+     "label": "6500K",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "04",
+     "key": "7500k",
+     "label": "7500K",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "08",
+     "key": "9300k",
+     "label": "9300K",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "09",
+     "key": "high_bright",
+     "label": "High Bright",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0D",
+     "key": "xenon1",
+     "label": "Xenon1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0E",
+     "key": "xenon2",
+     "label": "Xenon2",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMCC); Table 4-22 COLOR TEMP CORRECTION CMD DATA p.32",
+   "notes": "Same codes and meanings as the library, but Xenon1/Xenon2 have no model restriction here (library limits them to D8A1), so the full list is given."
+  },
+  "gamma_table": {
+   "supported": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "00",
+     "key": "gamma_2_2",
+     "label": "2.2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "01",
+     "key": "cinema1",
+     "label": "Cinema1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "02",
+     "key": "cinema2",
+     "label": "Cinema2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "04",
+     "key": "custom1",
+     "label": "Custom1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "05",
+     "key": "custom2",
+     "label": "Custom2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "06",
+     "key": "custom3",
+     "label": "Custom3",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "07",
+     "key": "hdr_hlg",
+     "label": "HDR(HLG)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "08",
+     "key": "gamma_2_4",
+     "label": "2.4",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "09",
+     "key": "gamma_2_6",
+     "label": "2.6",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0A",
+     "key": "film1",
+     "label": "Film1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0B",
+     "key": "film2",
+     "label": "Film2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0C",
+     "key": "hdr_pq",
+     "label": "HDR(PQ)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "15",
+     "key": "hdr_auto",
+     "label": "HDR(Auto)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "16",
+     "key": "vivid",
+     "label": "Vivid",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMGT); Table 4-23 GAMMA CMD DATA p.32",
+   "notes": "Differs from library: adds 0A Film1 and 0B Film2."
+  },
+  "gamma_correction": {
+   "supported": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "01",
+     "key": "cinema1",
+     "label": "Cinema1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "02",
+     "key": "cinema2",
+     "label": "Cinema2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "04",
+     "key": "import",
+     "label": "Import",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "05",
+     "key": "gamma_1_8",
+     "label": "1.8",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "06",
+     "key": "gamma_1_9",
+     "label": "1.9",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "07",
+     "key": "gamma_2_0",
+     "label": "2.0",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "08",
+     "key": "gamma_2_1",
+     "label": "2.1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "09",
+     "key": "gamma_2_2",
+     "label": "2.2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0A",
+     "key": "gamma_2_3",
+     "label": "2.3",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0B",
+     "key": "gamma_2_4",
+     "label": "2.4",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0C",
+     "key": "gamma_2_5",
+     "label": "2.5",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0D",
+     "key": "gamma_2_6",
+     "label": "2.6",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0E",
+     "key": "film1",
+     "label": "Film1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0F",
+     "key": "film2",
+     "label": "Film2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "14",
+     "key": "hdr_hlg",
+     "label": "HDR(HLG)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "15",
+     "key": "hdr_pq",
+     "label": "HDR(PQ)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "17",
+     "key": "vivid",
+     "label": "Vivid",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMGC, Special 4); Table 4-24 GAMMA CORRECTION CMD DATA p.32",
+   "notes": "Differs from library: adds 0E Film1 and 0F Film2."
+  },
+  "gain_red": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -255,
+    0
+   ],
+   "range_source": "man-B5A-4578-21 p.60: \"Gain Red / Gain Green / Gain Blue ... Setting range: -255 (reduces the red/green/blue tone) to 0 (no adjustment)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMGR, Numeric)",
+   "notes": ""
+  },
+  "gain_green": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -255,
+    0
+   ],
+   "range_source": "man-B5A-4578-21 p.60: \"Gain Red / Gain Green / Gain Blue ... Setting range: -255 (reduces the red/green/blue tone) to 0 (no adjustment)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMGG, Numeric)",
+   "notes": ""
+  },
+  "gain_blue": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -255,
+    0
+   ],
+   "range_source": "man-B5A-4578-21 p.60: \"Gain Red / Gain Green / Gain Blue ... Setting range: -255 (reduces the red/green/blue tone) to 0 (no adjustment)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMGB, Numeric)",
+   "notes": ""
+  },
+  "offset_red": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -50,
+    50
+   ],
+   "range_source": "man-B5A-4578-21 p.60: \"Offset Red / Offset Green / Offset Blue ... Setting range: -50 (reduces the red/green/blue tone) to 0 (no adjustment) to +50 (enhances the red/green/blue tone)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMOR, Numeric)",
+   "notes": ""
+  },
+  "offset_green": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -50,
+    50
+   ],
+   "range_source": "man-B5A-4578-21 p.60: \"Offset Red / Offset Green / Offset Blue ... Setting range: -50 (reduces the red/green/blue tone) to 0 (no adjustment) to +50 (enhances the red/green/blue tone)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMOG, Numeric)",
+   "notes": ""
+  },
+  "offset_blue": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -50,
+    50
+   ],
+   "range_source": "man-B5A-4578-21 p.60: \"Offset Red / Offset Green / Offset Blue ... Setting range: -50 (reduces the red/green/blue tone) to 0 (no adjustment) to +50 (enhances the red/green/blue tone)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMOB, Numeric)",
+   "notes": ""
+  },
+  "picture_tone_white": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -16,
+    16
+   ],
+   "range_source": "man-B5A-4578-21 p.49: \"Picture Tone ... -16 (darkens image for an underexposed effect) to +16 (brightens image for an overexposed effect)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMFW, Numeric)",
+   "notes": "Range from the manual's 'Adjustment item and its setting' table (Setting column), not a 'Setting range:' line."
+  },
+  "picture_tone_red": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -16,
+    16
+   ],
+   "range_source": "man-B5A-4578-21 p.49: \"Picture Tone ... -16 (darkens image for an underexposed effect) to +16 (brightens image for an overexposed effect)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMFR, Numeric)",
+   "notes": "Range from the manual's 'Adjustment item and its setting' table (Setting column), not a 'Setting range:' line."
+  },
+  "picture_tone_green": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -16,
+    16
+   ],
+   "range_source": "man-B5A-4578-21 p.49: \"Picture Tone ... -16 (darkens image for an underexposed effect) to +16 (brightens image for an overexposed effect)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMFG, Numeric)",
+   "notes": "Range from the manual's 'Adjustment item and its setting' table (Setting column), not a 'Setting range:' line."
+  },
+  "picture_tone_blue": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -16,
+    16
+   ],
+   "range_source": "man-B5A-4578-21 p.49: \"Picture Tone ... -16 (darkens image for an underexposed effect) to +16 (brightens image for an overexposed effect)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMFB, Numeric)",
+   "notes": "Range from the manual's 'Adjustment item and its setting' table (Setting column), not a 'Setting range:' line."
+  },
+  "bright_level_white": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -7,
+    7
+   ],
+   "range_source": "man-B5A-4578-21 p.49: \"Bright Level ... -7 (darkens the highlights) to +7 (brightens the highlights)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMRW, Numeric)",
+   "notes": "Range from the manual's 'Adjustment item and its setting' table (Setting column), not a 'Setting range:' line."
+  },
+  "bright_level_red": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -7,
+    7
+   ],
+   "range_source": "man-B5A-4578-21 p.49: \"Bright Level ... -7 (darkens the highlights) to +7 (brightens the highlights)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMRR, Numeric)",
+   "notes": "Range from the manual's 'Adjustment item and its setting' table (Setting column), not a 'Setting range:' line."
+  },
+  "bright_level_green": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -7,
+    7
+   ],
+   "range_source": "man-B5A-4578-21 p.49: \"Bright Level ... -7 (darkens the highlights) to +7 (brightens the highlights)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMRG, Numeric)",
+   "notes": "Range from the manual's 'Adjustment item and its setting' table (Setting column), not a 'Setting range:' line."
+  },
+  "bright_level_blue": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -7,
+    7
+   ],
+   "range_source": "man-B5A-4578-21 p.49: \"Bright Level ... -7 (darkens the highlights) to +7 (brightens the highlights)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMRB, Numeric)",
+   "notes": "Range from the manual's 'Adjustment item and its setting' table (Setting column), not a 'Setting range:' line."
+  },
+  "dark_level_white": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -7,
+    7
+   ],
+   "range_source": "man-B5A-4578-21 p.49: \"Dark Level ... -7 (darkens the shadows) to +7 (brightens the shadows)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMKW, Numeric)",
+   "notes": "Range from the manual's 'Adjustment item and its setting' table (Setting column), not a 'Setting range:' line."
+  },
+  "dark_level_red": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -7,
+    7
+   ],
+   "range_source": "man-B5A-4578-21 p.49: \"Dark Level ... -7 (darkens the shadows) to +7 (brightens the shadows)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMKR, Numeric)",
+   "notes": "Range from the manual's 'Adjustment item and its setting' table (Setting column), not a 'Setting range:' line."
+  },
+  "dark_level_green": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -7,
+    7
+   ],
+   "range_source": "man-B5A-4578-21 p.49: \"Dark Level ... -7 (darkens the shadows) to +7 (brightens the shadows)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMKG, Numeric)",
+   "notes": "Range from the manual's 'Adjustment item and its setting' table (Setting column), not a 'Setting range:' line."
+  },
+  "dark_level_blue": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -7,
+    7
+   ],
+   "range_source": "man-B5A-4578-21 p.49: \"Dark Level ... -7 (darkens the shadows) to +7 (brightens the shadows)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMKB, Numeric)",
+   "notes": "Range from the manual's 'Adjustment item and its setting' table (Setting column), not a 'Setting range:' line."
+  },
+  "contrast": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -50,
+    50
+   ],
+   "range_source": "man-B5A-4578-21 p.57: \"Contrast ... Setting range: -50 (little difference in brightness) to +50 (large difference in brightness)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMCN, Numeric)",
+   "notes": ""
+  },
+  "brightness": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -50,
+    50
+   ],
+   "range_source": "man-B5A-4578-21 p.57: \"Brightness ... Setting range: -50 (darker) to +50 (brighter)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMBR, Numeric)",
+   "notes": ""
+  },
+  "color": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -50,
+    50
+   ],
+   "range_source": "man-B5A-4578-21 p.57: \"Color ... Setting range: -50 (lighter) to +50 (deeper)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMCO, Numeric)",
+   "notes": ""
+  },
+  "tint": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -50,
+    50
+   ],
+   "range_source": "man-B5A-4578-21 p.57: \"Tint ... Setting range: -50 (reddish) to +50 (greenish)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMTI, Numeric)",
+   "notes": ""
+  },
+  "color_management": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMCB); Table 4-26 COLOR MANAGEMENT CMD DATA p.33",
+   "notes": "0 Off, 1 On: same as library."
+  },
+  "cms_hue_red": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Hue -30 to 30 Adjusts the hue (color tone).\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMHR, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_hue_yellow": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Hue -30 to 30 Adjusts the hue (color tone).\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMHY, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_hue_green": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Hue -30 to 30 Adjusts the hue (color tone).\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMHG, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_hue_cyan": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Hue -30 to 30 Adjusts the hue (color tone).\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMHC, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_hue_blue": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Hue -30 to 30 Adjusts the hue (color tone).\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMHB, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_hue_magenta": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Hue -30 to 30 Adjusts the hue (color tone).\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMHM, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_saturation_red": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Saturation -30 to 30 Adjusts the color saturation (vividness). -30 (dull) to +30 (vivid)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMSR, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_saturation_yellow": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Saturation -30 to 30 Adjusts the color saturation (vividness). -30 (dull) to +30 (vivid)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMSY, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_saturation_green": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Saturation -30 to 30 Adjusts the color saturation (vividness). -30 (dull) to +30 (vivid)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMSG, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_saturation_cyan": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Saturation -30 to 30 Adjusts the color saturation (vividness). -30 (dull) to +30 (vivid)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMSC, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_saturation_blue": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Saturation -30 to 30 Adjusts the color saturation (vividness). -30 (dull) to +30 (vivid)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMSB, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_saturation_magenta": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Saturation -30 to 30 Adjusts the color saturation (vividness). -30 (dull) to +30 (vivid)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMSM, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_brightness_red": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Brightness -30 to 30 Adjusts the brightness. -30 (dark) to +30 (bright)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMLR, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_brightness_yellow": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Brightness -30 to 30 Adjusts the brightness. -30 (dark) to +30 (bright)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMLY, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_brightness_green": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Brightness -30 to 30 Adjusts the brightness. -30 (dark) to +30 (bright)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMLG, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_brightness_cyan": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Brightness -30 to 30 Adjusts the brightness. -30 (dark) to +30 (bright)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMLC, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_brightness_blue": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Brightness -30 to 30 Adjusts the brightness. -30 (dark) to +30 (bright)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMLB, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "cms_brightness_magenta": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -30,
+    30
+   ],
+   "range_source": "man-B5A-4578-21 p.37: \"Item Setting Range Description / Brightness -30 to 30 Adjusts the brightness. -30 (dark) to +30 (bright)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMLM, Numeric)",
+   "notes": "Range from the manual's Color Management 'Item / Setting Range' table."
+  },
+  "picture_mode_name_1": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMU1, Special 10); 4.10.5 Special 10 Data p.44",
+   "notes": "10 ASCII bytes; same format as PMCI."
+  },
+  "picture_mode_name_2": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMU2, Special 10); 4.10.5 Special 10 Data p.44",
+   "notes": "10 ASCII bytes; same format as PMCI."
+  },
+  "picture_mode_name_3": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMU3, Special 10); 4.10.5 Special 10 Data p.44",
+   "notes": "10 ASCII bytes; same format as PMCI."
+  },
+  "picture_mode_name_4": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMU4, Special 10); 4.10.5 Special 10 Data p.44",
+   "notes": "10 ASCII bytes; same format as PMCI."
+  },
+  "calibrator_info": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMCI, Special 3); Parameter2 table p.30",
+   "notes": "18 ASCII bytes (Parameter2 table p.30). 4.10.3 Special 3 Data (p.44) says 'This is the same as Model Status Asking', which looks like a copy error in the document."
+  },
+  "light_power": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMLP 'LD Power (*5)'); Table 4-30 LD POWER CMD DATA p.33",
+   "notes": "Same table as the NZ500 document (0=109, 1=219, 2=160) which the library maps to low/high/mid. Note (*5) p.29: 'LD Power sets the current value corresponding to the conventional parameters (Low/Mid/High).'"
+  },
+  "ld_current": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMCV 'LD Current Value', Numeric)",
+   "notes": "value_range left null. The manual's only range for this item is 'LD Power ... Controls the brightness of the light source by controlling the LD current. Setting range: 0 to 100' (p.56), but the protocol value appears to be the LD current (PMLP presets are 109/160/219, Table 4-30), so the relation between the 0-100 menu value and the PMCV value is not established by these documents. The library's [109, 219] does not come from this family's manual."
+  },
+  "lens_aperture": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -15,
+    0
+   ],
+   "range_source": "man-B5A-4578-21 p.56: \"Aperture ... Setting range: -15 (stops down) to 0 (opens up)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMLA 'Lens Aperture', Numeric)",
+   "notes": ""
+  },
+  "dynamic_control": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMDC); Table 4-25 DYNAMIC CTRL CMD DATA p.33",
+   "notes": "0 Off, 1 Low, 2 High, 3 Balanced: same as library."
+  },
+  "deep_black": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMBK); Table 4-42 DEEP BLACK CMD DATA p.35",
+   "notes": "0 Off, 1 On: same as library."
+  },
+  "clear_motion_drive": {
+   "supported": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "0",
+     "key": "off",
+     "label": "Off",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "3",
+     "key": "low",
+     "label": "Low",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "4",
+     "key": "high",
+     "label": "High",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "5",
+     "key": "inverse_telecine",
+     "label": "Inverse Telecine",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMCM); Table 4-28 CLEAR MOTION DRIVE CMD DATA p.33",
+   "notes": "Differs from library (0 Off, 6 High, 7 Low): this document has 0 Off, 3 Low, 4 High, 5 Inverse Telecine (HEX and ASCII columns agree)."
+  },
+  "graphic_mode": {
+   "supported": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "0",
+     "key": "standard",
+     "label": "Standard",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1",
+     "key": "high_res",
+     "label": "High-res",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2",
+     "key": "high_res2",
+     "label": "High-res2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "F",
+     "key": "off",
+     "label": "Off",
+     "only_models": null,
+     "read_only": true
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMGM); Table 4-32 GRAPHIC MODE CMD DATA p.34",
+   "notes": "Differs from library (0 High, 1 Low, 2 Off). 'Off' (F) is valid only for reference when Picture Mode is FILMMAKER MODE (operation invalid). The manual (p.64) names the settings Standard / High-res 1 / High-res 2."
+  },
+  "enhance": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    0,
+    10
+   ],
+   "range_source": "man-B5A-4578-21 p.65: \"Enhance ... Setting range: 0 to 10\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMEN, Numeric)",
+   "notes": ""
+  },
+  "smoothing": {
+   "supported": false,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMST 'Smoother', Special); Table 4-33 SMOOTHER CMD DATA p.34",
+   "notes": "Not the same meaning: the library's PMST is 'Smoothing', Numeric 0..10; in this document PMST is 'Smoother', Special, 0000=On / 0001=Off (manual p.65: Smoother On/Off). Added as new command 'smoother' instead."
+  },
+  "hdr_level": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMHL); Table 4-34 HDR Level CMD DATA p.34",
+   "notes": "Same codes and meanings as the library (0 Auto(Normal), 1 -2, 2 -1, 3 0, 4 1, 5 2, 6 Auto(Wide)). As in the NZ500 table, a second column gives the meaning in HDR10+ / HDR Vivid: 2 Low, 3 Mid, 4 High, others '-'. The first column applies to Frame Adapt HDR / 2 / 3."
+  },
+  "hdr_processing": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMHP); Table 4-35 HDR PROCESSING CMD DATA p.34",
+   "notes": "0 HDR10+ (reference only, when Picture Mode is HDR10+), 1 Static, 2 Frame by Frame, 3 Scene by Scene: same as library."
+  },
+  "hdmi_input_level": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (ISIL); Table 4-44 HDMI INPUT LEVEL CMD DATA p.36",
+   "notes": "0 Standard (16-235), 1 Enhanced (0-255), 2 Super White (16-255), 3 Auto: same as library."
+  },
+  "hdmi_color_space": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (ISHS); Table 4-45 HDMI COLOR SPACE CMD DATA p.36",
+   "notes": "0 Auto, 1 YCbCr(4:4:4), 2 YCbCr(4:2:2), 3 RGB: same as library."
+  },
+  "aspect": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (ISAS); Table 4-47 ASPECT CMD DATA p.36",
+   "notes": "2 Zoom, 3 AUTO, 4 Native: same as library."
+  },
+  "mask": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (ISMA); Table 4-48 MASK CMD DATA p.36",
+   "notes": "1 On, 2 Off: same as library."
+  },
+  "mask_left": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    0,
+    220
+   ],
+   "range_source": "man-B5A-4578-21 p.76: \"“Top” / “Bottom” / “Left” / “Right” For specifying the ranges to hide by masking (with black strips). ... Setting range: 0 to 220\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (ISML, Numeric, note *2 p.29)",
+   "notes": "Note (*2): writes only take effect when Mask (ISMA) is On."
+  },
+  "mask_right": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    0,
+    220
+   ],
+   "range_source": "man-B5A-4578-21 p.76: \"“Top” / “Bottom” / “Left” / “Right” For specifying the ranges to hide by masking (with black strips). ... Setting range: 0 to 220\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (ISMR, Numeric, note *2 p.29)",
+   "notes": "Note (*2): writes only take effect when Mask (ISMA) is On."
+  },
+  "mask_top": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    0,
+    220
+   ],
+   "range_source": "man-B5A-4578-21 p.76: \"“Top” / “Bottom” / “Left” / “Right” For specifying the ranges to hide by masking (with black strips). ... Setting range: 0 to 220\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (ISMT, Numeric, note *2 p.29)",
+   "notes": "Note (*2): writes only take effect when Mask (ISMA) is On."
+  },
+  "mask_bottom": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    0,
+    220
+   ],
+   "range_source": "man-B5A-4578-21 p.76: \"“Top” / “Bottom” / “Left” / “Right” For specifying the ranges to hide by masking (with black strips). ... Setting range: 0 to 220\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (ISMB, Numeric, note *2 p.29)",
+   "notes": "Note (*2): writes only take effect when Mask (ISMA) is On."
+  },
+  "hdr10_picture_mode": {
+   "supported": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "1",
+     "key": "hdr10",
+     "label": "HDR10",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "5",
+     "key": "user4",
+     "label": "USER4",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "6",
+     "key": "user5",
+     "label": "USER5",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "7",
+     "key": "user6",
+     "label": "USER6",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "8",
+     "key": "frame_adapt_hdr",
+     "label": "Frame Adapt HDR",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "C",
+     "key": "frame_adapt_hdr2",
+     "label": "Frame Adapt HDR 2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "D",
+     "key": "frame_adapt_hdr3",
+     "label": "Frame Adapt HDR 3 / HDR Vivid",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "E",
+     "key": "hdr10_ll",
+     "label": "HDR10 (LL)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "F",
+     "key": "last_setting",
+     "label": "Last Setting",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (ISHD); Table 4-49 HDR10 PICTURE MODE CMD DATA pp.36-37",
+   "notes": "Differs from library (4 HDR1, 5 HDR2, 8, C, F). Table has 1 HDR10, 5 USER4, 6 USER5, 7 USER6, 8, C, D, E, F; there is no row 4 (checked in both text extractions across the p.36/37 break)."
+  },
+  "sdr_picture_mode": {
+   "supported": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "1",
+     "key": "natural",
+     "label": "Natural",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2",
+     "key": "user1",
+     "label": "USER1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "3",
+     "key": "user2",
+     "label": "USER2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "4",
+     "key": "user3",
+     "label": "USER3",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "8",
+     "key": "cinema",
+     "label": "Cinema",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "9",
+     "key": "film",
+     "label": "Film",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "D",
+     "key": "natural_ll",
+     "label": "Natural (LL)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "E",
+     "key": "vivid",
+     "label": "Vivid",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "F",
+     "key": "last_setting",
+     "label": "Last Setting",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (ISS2 'SDR(2D) Picture Mode'); Table 4-51 SDR(2D) PICTURE MODE CMD DATA p.37",
+   "notes": "Differs from library: 2/3 are USER1/USER2 (library SDR1/SDR2) and adds 4 USER3, 9 Film, D Natural (LL)."
+  },
+  "filmmaker_mode_auto": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (ISFS 'FILMMAKER MODE Setting'); Table 4-53 p.37",
+   "notes": "0 Manual, 1 Auto: same as library."
+  },
+  "lens_image_pattern": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INIP); Table 4-56 'Above CMD DATA' p.38",
+   "notes": "0 Off, 1 On: same as library."
+  },
+  "lens_lock": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INLL); Table 4-56 'Above CMD DATA' p.38",
+   "notes": "0 Off, 1 On: same as library."
+  },
+  "pixel_adjust_h_red": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -2,
+    2
+   ],
+   "range_source": "man-B5A-4578-21 p.72: \"Adjust (Pixel) ... H (Horizontal) Setting range: -2 (moves red/blue to the left) to +2 (moves red/blue to the right)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INXR, Numeric)",
+   "notes": "Range is the whole-screen pixel (1 pixel) adjustment; the manual's Adjust (Fine) range -31..+31 is a separate item."
+  },
+  "pixel_adjust_h_blue": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -2,
+    2
+   ],
+   "range_source": "man-B5A-4578-21 p.72: \"Adjust (Pixel) ... H (Horizontal) Setting range: -2 (moves red/blue to the left) to +2 (moves red/blue to the right)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INXB, Numeric)",
+   "notes": "Range is the whole-screen pixel (1 pixel) adjustment; the manual's Adjust (Fine) range -31..+31 is a separate item."
+  },
+  "pixel_adjust_v_red": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -2,
+    2
+   ],
+   "range_source": "man-B5A-4578-21 p.72: \"Adjust (Pixel) ... V (Vertical) Setting range: -2 (moves red/blue downward) to +2 (moves red/blue upward)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INYR, Numeric)",
+   "notes": "Range is the whole-screen pixel (1 pixel) adjustment; the manual's Adjust (Fine) range -31..+31 is a separate item."
+  },
+  "pixel_adjust_v_blue": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -2,
+    2
+   ],
+   "range_source": "man-B5A-4578-21 p.72: \"Adjust (Pixel) ... V (Vertical) Setting range: -2 (moves red/blue downward) to +2 (moves red/blue upward)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INYB, Numeric)",
+   "notes": "Range is the whole-screen pixel (1 pixel) adjustment; the manual's Adjust (Fine) range -31..+31 is a separate item."
+  },
+  "pixel_adjust_pattern": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INP2 'Image Pattern for Pixel Adjust switch', Special)",
+   "notes": "The command document gives no value table for INP2. The manual (p.72) lists 'Adjust Pattern' Off/On, and the document's general special parameters (3.6.2 p.8) define '0' OFF, '1' ON, which matches the library's 0 Off / 1 On; options left null on that basis."
+  },
+  "installation_style": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INIS); Table 4-57 INSTALLATION STYLE CMD DATA p.38",
+   "notes": "0 Front, 1 Ceiling Mount (F), 2 Rear, 3 Ceiling Mount (R): same as library."
+  },
+  "keystone_vertical": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -7,
+    7
+   ],
+   "range_source": "man-B5A-4578-21 p.78: \"Keystone ... Vertical Keystone only. ... Vertical setting range: -7 to 7\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INKV, Numeric)",
+   "notes": ""
+  },
+  "anamorphic": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INVS); Table 4-58 ANAMORPHIC CMD DATA p.38",
+   "notes": "0 Off, 1 A, 2 B, 3 C, 4 D: same as library."
+  },
+  "screen_adjust_data": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INSA 'Screen Adjust Data', Numeric)",
+   "notes": "Same command and type as in the NZ500 document (Numeric, the Screen No.). Neither the command document nor the manual lists the values: the manual (p.77, 'Screen No.') refers to JVC's website for the screen / correction-mode table. The library's option list comes from that separate screen table, which is not among this family's inputs, so whether NZ900/NZ800 use the same screen numbers is UNVERIFIED. options left null (no family-specific table to give)."
+  },
+  "screen_adjust": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INSC); Table 4-59 SCREEN ADJUST CMD DATA p.38",
+   "notes": "0 Off, 1 On: same as library."
+  },
+  "panel_alignment": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INPA); Table 4-60 PANEL ALIGNMENT CMD DATA p.38",
+   "notes": "0 Off, 1 On: same as library."
+  },
+  "high_altitude": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INHA); Table 4-62 HIGH ALTITUDE CMD DATA p.39",
+   "notes": "0 Off, 1 On: same as library."
+  },
+  "screen_aspect": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INNA); Table 4-65 SCREEN ASPECT CMD DATA p.40",
+   "notes": "0 16:9, 1 17:9, 2 Cinema Scope: same as library."
+  },
+  "installation_mode": {
+   "supported": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "0",
+     "key": "memory_1",
+     "label": "Memory 1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1",
+     "key": "memory_2",
+     "label": "Memory 2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2",
+     "key": "memory_3",
+     "label": "Memory 3",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "3",
+     "key": "memory_4",
+     "label": "Memory 4",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "4",
+     "key": "memory_5",
+     "label": "Memory 5",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "5",
+     "key": "memory_6",
+     "label": "Memory 6",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "6",
+     "key": "memory_7",
+     "label": "Memory 7",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "7",
+     "key": "memory_8",
+     "label": "Memory 8",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "8",
+     "key": "memory_9",
+     "label": "Memory 9",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "9",
+     "key": "memory_10",
+     "label": "Memory 10",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INML, Reference '-'); Table 4-61 INSTALLATION MODE LOAD CMD DATA pp.38-39",
+   "notes": "Operation only (Reference column '-'). Differs from library: 10 memories, 0-9 = Memory 1-10 (manual p.70: Mode 1 to Mode 10)."
+  },
+  "installation_mode_save": {
+   "supported": false,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "",
+   "notes": "INMS (Installation Mode Save) does not appear in this family's command document (Table 4-18 p.28 has INML but no INMS; Table 4-61 is 'INSTALLATION MODE LOAD' only)."
+  },
+  "installation_mode_name_1": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INM1, Special 10); 4.10.5 Special 10 Data p.44",
+   "notes": "10 ASCII bytes."
+  },
+  "installation_mode_name_2": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INM2, Special 10); 4.10.5 Special 10 Data p.44",
+   "notes": "10 ASCII bytes."
+  },
+  "installation_mode_name_3": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INM3, Special 10); 4.10.5 Special 10 Data p.44",
+   "notes": "10 ASCII bytes."
+  },
+  "installation_mode_name_4": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INM4, Special 10); 4.10.5 Special 10 Data p.44",
+   "notes": "10 ASCII bytes."
+  },
+  "installation_mode_name_5": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INM5, Special 10); 4.10.5 Special 10 Data p.44",
+   "notes": "10 ASCII bytes."
+  },
+  "back_color": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (DSBC); Table 4-66 BACK COLOR CMD DATA p.40",
+   "notes": "0 Blue, 1 Black: same as library."
+  },
+  "menu_position": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (DSMP); Table 4-67 MENU POSITION CMD DATA pp.40-41",
+   "notes": "0 Left-Top ... 6 Right: same as library."
+  },
+  "source_display": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (DSSD); Table 4-68 SOURCE DISPLAY, LOGO CMD DATA p.41",
+   "notes": "0 Off, 1 On: same as library."
+  },
+  "logo": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (DSLO); Table 4-68 SOURCE DISPLAY, LOGO CMD DATA p.41",
+   "notes": "0 Off, 1 On: same as library."
+  },
+  "language": {
+   "supported": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "0",
+     "key": "ja",
+     "label": "Japanese",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1",
+     "key": "en",
+     "label": "English",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2",
+     "key": "de",
+     "label": "German",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "3",
+     "key": "es",
+     "label": "Spanish",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "4",
+     "key": "it",
+     "label": "Italian",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "5",
+     "key": "fr",
+     "label": "French",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "6",
+     "key": "pt",
+     "label": "Portuguese",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "7",
+     "key": "nl",
+     "label": "Dutch",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "8",
+     "key": "pl",
+     "label": "Polski",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "9",
+     "key": "no",
+     "label": "Norwegian",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "B",
+     "key": "zh_hans",
+     "label": "Chinese (Simplified Chinese)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "C",
+     "key": "zh_hant",
+     "label": "Chinese (Traditional Chinese)",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (DSLA); Table 4-69 LANGUAGE CMD DATA p.41",
+   "notes": "Differs from library: no 'A' (Russian) row in this document."
+  },
+  "off_timer": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (FUOT); Table 4-73 OFF TIMER CMD DATA p.42",
+   "notes": "0 Off, 1-4 Hours: same as library."
+  },
+  "eco_mode": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (FUEM); Table 4-74 ECO MODE, HIDE ECO CMD DATA p.42",
+   "notes": "0 Off, 1 On: same as library."
+  },
+  "hide_eco": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (FUHE); Table 4-74 ECO MODE, HIDE ECO CMD DATA p.42",
+   "notes": "0 Off, 1 On: same as library."
+  },
+  "control4": {
+   "supported": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (FUCF); Table 4-75 CONTROL 4 CMD DATA p.42",
+   "notes": "0 Off, 1 On: same as library."
+  }
+ },
+ "new_commands": [
+  {
+   "key": "low_latency",
+   "code": "PMLL",
+   "kind": "map",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "0",
+     "key": "off",
+     "label": "Off",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1",
+     "key": "on",
+     "label": "On",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMLL); Table 4-27 LOW LATENCY CMD DATA p.33",
+   "notes": ""
+  },
+  {
+   "key": "motion_enhance",
+   "code": "PMME",
+   "kind": "map",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "0",
+     "key": "off",
+     "label": "Off",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1",
+     "key": "low",
+     "label": "Low",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2",
+     "key": "high",
+     "label": "High",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMME); Table 4-29 MOTION ENHANCE CMD DATA p.33",
+   "notes": ""
+  },
+  {
+   "key": "noise_reduction",
+   "code": "PMRN",
+   "kind": "numeric",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    0,
+    10
+   ],
+   "range_source": "man-B5A-4578-21 p.65: \"NR For reducing the noise of the video image. ... Setting range: 0 (weak) to 10 (strong)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMRN 'NR adjustment', Numeric)",
+   "notes": ""
+  },
+  {
+   "key": "theater_optimizer",
+   "code": "PMNM",
+   "kind": "map",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "0",
+     "key": "off",
+     "label": "Off",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1",
+     "key": "on",
+     "label": "On",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMNM); Table 4-37 THEATER OPTIMIZER CMD DATA p.34",
+   "notes": "Manual p.42/77: only configurable when Picture Mode is Frame Adapt HDR 1 or 2."
+  },
+  {
+   "key": "theater_optimizer_level",
+   "code": "PMNL",
+   "kind": "map",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "0",
+     "key": "auto",
+     "label": "Auto (Normal)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1",
+     "key": "minus_2",
+     "label": "-2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2",
+     "key": "minus_1",
+     "label": "-1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "3",
+     "key": "zero",
+     "label": "0",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "4",
+     "key": "plus_1",
+     "label": "1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "5",
+     "key": "plus_2",
+     "label": "2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "6",
+     "key": "auto_wide",
+     "label": "Auto (Wide)",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMNL); Table 4-38 THEATER OPTIMIZER LEVEL CMD DATA p.35",
+   "notes": "Keys follow the library's hdr_level keys for the same labels."
+  },
+  {
+   "key": "theater_optimizer_processing",
+   "code": "PMNP",
+   "kind": "map",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "0",
+     "key": "none",
+     "label": "-",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1",
+     "key": "processing_start",
+     "label": "Processing Start",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMNP); Table 4-39 THEATER OPTIMIZER PROCESSING p.35",
+   "notes": "Code 0 is labelled only '-' in the document; its key 'none' is a placeholder, not JVC wording. Code 1 'Processing Start' corresponds to pressing 'Set' in the manual's Theater Optimizer menu (p.42). The document does not mark PMNP reference-only or operation-only."
+  },
+  {
+   "key": "eshift",
+   "code": "PMUS",
+   "kind": "map",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "0",
+     "key": "off",
+     "label": "Off",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1",
+     "key": "on",
+     "label": "On",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMUS '8K e-shift'); Table 4-31 8K E-SHIFT CMD DATA p.33",
+   "notes": ""
+  },
+  {
+   "key": "hlg_picture_mode",
+   "code": "ISHL",
+   "kind": "map",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "1",
+     "key": "hlg",
+     "label": "HLG",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "5",
+     "key": "user4",
+     "label": "USER4",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "6",
+     "key": "user5",
+     "label": "USER5",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "7",
+     "key": "user6",
+     "label": "USER6",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "9",
+     "key": "hlg_ll",
+     "label": "HLG (LL)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "F",
+     "key": "last_setting",
+     "label": "Last Setting",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (ISHL); Table 4-50 HLG PICTURE MODE CMD DATA p.37",
+   "notes": ""
+  },
+  {
+   "key": "screen_size",
+   "code": "INNS",
+   "kind": "map",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "06",
+     "key": "60_inch",
+     "label": "60 inch",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "07",
+     "key": "70_inch",
+     "label": "70 inch",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "08",
+     "key": "80_inch",
+     "label": "80 inch",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "09",
+     "key": "90_inch",
+     "label": "90 inch",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0A",
+     "key": "100_inch",
+     "label": "100 inch",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0B",
+     "key": "110_inch",
+     "label": "110 inch",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0C",
+     "key": "120_inch",
+     "label": "120 inch",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0D",
+     "key": "130_inch",
+     "label": "130 inch",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0E",
+     "key": "140_inch",
+     "label": "140 inch",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0F",
+     "key": "150_inch",
+     "label": "150 inch",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "10",
+     "key": "160_inch",
+     "label": "160 inch",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "11",
+     "key": "170_inch",
+     "label": "170 inch",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "12",
+     "key": "180_inch",
+     "label": "180 inch",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "13",
+     "key": "190_inch",
+     "label": "190 inch",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "14",
+     "key": "200_inch",
+     "label": "200 inch",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "15",
+     "key": "210_inch",
+     "label": "210 inch",
+     "only_models": [
+      "B8A1"
+     ],
+     "read_only": false
+    },
+    {
+     "code": "16",
+     "key": "220_inch",
+     "label": "220 inch",
+     "only_models": [
+      "B8A1"
+     ],
+     "read_only": false
+    },
+    {
+     "code": "17",
+     "key": "230_inch",
+     "label": "230 inch",
+     "only_models": [
+      "B8A1"
+     ],
+     "read_only": false
+    },
+    {
+     "code": "18",
+     "key": "240_inch",
+     "label": "240 inch",
+     "only_models": [
+      "B8A1"
+     ],
+     "read_only": false
+    },
+    {
+     "code": "19",
+     "key": "250_inch",
+     "label": "250 inch",
+     "only_models": [
+      "B8A1"
+     ],
+     "read_only": false
+    },
+    {
+     "code": "1A",
+     "key": "260_inch",
+     "label": "260 inch",
+     "only_models": [
+      "B8A1"
+     ],
+     "read_only": false
+    },
+    {
+     "code": "1B",
+     "key": "270_inch",
+     "label": "270 inch",
+     "only_models": [
+      "B8A1"
+     ],
+     "read_only": false
+    },
+    {
+     "code": "1C",
+     "key": "280_inch",
+     "label": "280 inch",
+     "only_models": [
+      "B8A1"
+     ],
+     "read_only": false
+    },
+    {
+     "code": "1D",
+     "key": "290_inch",
+     "label": "290 inch",
+     "only_models": [
+      "B8A1"
+     ],
+     "read_only": false
+    },
+    {
+     "code": "1E",
+     "key": "300_inch",
+     "label": "300 inch",
+     "only_models": [
+      "B8A1"
+     ],
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INNS, Special 4); Table 4-63 SCREEN SIZE DATA p.39",
+   "notes": "Codes 15-1E (210-300 inch) are marked '-' for NZ800 etc. (B8A2). Used by Theater Optimizer."
+  },
+  {
+   "key": "screen_gain",
+   "code": "INNG",
+   "kind": "map",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "08",
+     "key": "0_8",
+     "label": "0.8",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "09",
+     "key": "0_9",
+     "label": "0.9",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0A",
+     "key": "1_0",
+     "label": "1.0",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0B",
+     "key": "1_1",
+     "label": "1.1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0C",
+     "key": "1_2",
+     "label": "1.2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0D",
+     "key": "1_3",
+     "label": "1.3",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0E",
+     "key": "1_4",
+     "label": "1.4",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0F",
+     "key": "1_5",
+     "label": "1.5",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "10",
+     "key": "1_6",
+     "label": "1.6",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "11",
+     "key": "1_7",
+     "label": "1.7",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "12",
+     "key": "1_8",
+     "label": "1.8",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "13",
+     "key": "1_9",
+     "label": "1.9",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "14",
+     "key": "2_0",
+     "label": "2.0",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "15",
+     "key": "2_1",
+     "label": "2.1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "16",
+     "key": "2_2",
+     "label": "2.2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "17",
+     "key": "2_3",
+     "label": "2.3",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "18",
+     "key": "2_4",
+     "label": "2.4",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "19",
+     "key": "2_5",
+     "label": "2.5",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1A",
+     "key": "2_6",
+     "label": "2.6",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1B",
+     "key": "2_7",
+     "label": "2.7",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1C",
+     "key": "2_8",
+     "label": "2.8",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1D",
+     "key": "2_9",
+     "label": "2.9",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1E",
+     "key": "3_0",
+     "label": "3.0",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1F",
+     "key": "3_1",
+     "label": "3.1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "20",
+     "key": "3_2",
+     "label": "3.2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "21",
+     "key": "3_3",
+     "label": "3.3",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "22",
+     "key": "3_4",
+     "label": "3.4",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "23",
+     "key": "3_5",
+     "label": "3.5",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "24",
+     "key": "3_6",
+     "label": "3.6",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "25",
+     "key": "3_7",
+     "label": "3.7",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "26",
+     "key": "3_8",
+     "label": "3.8",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "27",
+     "key": "3_9",
+     "label": "3.9",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "28",
+     "key": "4_0",
+     "label": "4.0",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "29",
+     "key": "4_1",
+     "label": "4.1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2A",
+     "key": "4_2",
+     "label": "4.2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2B",
+     "key": "4_3",
+     "label": "4.3",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2C",
+     "key": "4_4",
+     "label": "4.4",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2D",
+     "key": "4_5",
+     "label": "4.5",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2E",
+     "key": "4_6",
+     "label": "4.6",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2F",
+     "key": "4_7",
+     "label": "4.7",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "30",
+     "key": "4_8",
+     "label": "4.8",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "31",
+     "key": "4_9",
+     "label": "4.9",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "32",
+     "key": "5_0",
+     "label": "5.0",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INNG, Special 4); Table 4-64 SCREEN GAIN DATA pp.39-40",
+   "notes": "Used by Theater Optimizer."
+  },
+  {
+   "key": "mapping_level",
+   "code": "PMTL",
+   "kind": "numeric",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    -5,
+    5
+   ],
+   "range_source": "man-B5A-4578-21 p.64: \"Mapping Level For configuring the base brightness during auto correction when Gamma/Tone Mapping is configured to “HDR(Auto)”. ... Setting range: -5 to 5\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMTL 'Mapping Level', Numeric)",
+   "notes": "Manual p.64: fixed at 0 when Picture Mode is HLG / HLG (LL)."
+  },
+  {
+   "key": "highlight_color",
+   "code": "PMBE",
+   "kind": "map",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "0",
+     "key": "low",
+     "label": "Low",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1",
+     "key": "mid",
+     "label": "Mid",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2",
+     "key": "high",
+     "label": "High",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMBE); Table 4-43 HIGHLIGHT COLOR CMD DATA p.36",
+   "notes": ""
+  },
+  {
+   "key": "block_noise_reduction",
+   "code": "PMBN",
+   "kind": "numeric",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    0,
+    3
+   ],
+   "range_source": "man-B5A-4578-21 p.65: \"BNR For reducing the block noise of the video image. ... Setting range: 0 (weak) to 3 (strong)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMBN 'Block Noise Reduction', Numeric)",
+   "notes": ""
+  },
+  {
+   "key": "mosquito_noise_reduction",
+   "code": "PMQN",
+   "kind": "numeric",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": null,
+   "value_range": [
+    0,
+    3
+   ],
+   "range_source": "man-B5A-4578-21 p.65: \"MNR For reducing the mosquito noise of the video image. ... Setting range: 0 (weak) to 3 (strong)\"",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMQN 'Mosquito Noise Reduction', Numeric)",
+   "notes": ""
+  },
+  {
+   "key": "picture_mode_name_5",
+   "code": "PMU5",
+   "kind": "text",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMU5, Special 10); 4.10.5 Special 10 Data p.44",
+   "notes": "10 ASCII bytes."
+  },
+  {
+   "key": "picture_mode_name_6",
+   "code": "PMU6",
+   "kind": "text",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMU6, Special 10); 4.10.5 Special 10 Data p.44",
+   "notes": "10 ASCII bytes."
+  },
+  {
+   "key": "installation_mode_name_6",
+   "code": "INM6",
+   "kind": "text",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INM6, Special 10); 4.10.5 Special 10 Data p.44",
+   "notes": "10 ASCII bytes."
+  },
+  {
+   "key": "installation_mode_name_7",
+   "code": "INM7",
+   "kind": "text",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INM7, Special 10); 4.10.5 Special 10 Data p.44",
+   "notes": "10 ASCII bytes."
+  },
+  {
+   "key": "installation_mode_name_8",
+   "code": "INM8",
+   "kind": "text",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INM8, Special 10); 4.10.5 Special 10 Data p.44",
+   "notes": "10 ASCII bytes."
+  },
+  {
+   "key": "installation_mode_name_9",
+   "code": "INM9",
+   "kind": "text",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INM9, Special 10); 4.10.5 Special 10 Data p.44",
+   "notes": "10 ASCII bytes."
+  },
+  {
+   "key": "installation_mode_name_10",
+   "code": "INMA",
+   "kind": "text",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": null,
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (INMA, Special 10); 4.10.5 Special 10 Data p.44",
+   "notes": "10 ASCII bytes."
+  },
+  {
+   "key": "smoother",
+   "code": "PMST",
+   "kind": "map",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "0000",
+     "key": "on",
+     "label": "On",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0001",
+     "key": "off",
+     "label": "Off",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (PMST 'Smoother', Special); Table 4-33 SMOOTHER CMD DATA p.34",
+   "notes": "Same code as the library's 'smoothing' (Numeric 0..10 on the NZ500), but here an On/Off switch with 4-character data. Manual p.65: Smoother On/Off."
+  },
+  {
+   "key": "dsc_mode",
+   "code": "IFDS",
+   "kind": "map",
+   "readable": true,
+   "writable": false,
+   "only_models": null,
+   "options": [
+    {
+     "code": "0",
+     "key": "off",
+     "label": "DSC Off",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1",
+     "key": "on",
+     "label": "DSC On",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.29 (IFDS 'DSC Mode', reference only); Table 4-82 DSC MODE CMD DATA p.44",
+   "notes": "Reference only (signal information sensor)."
+  },
+  {
+   "key": "trigger",
+   "code": "FUTR",
+   "kind": "map",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "0",
+     "key": "off",
+     "label": "Off",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1",
+     "key": "power",
+     "label": "Power",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2",
+     "key": "anamorphic",
+     "label": "Anamo",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "3",
+     "key": "memory_1",
+     "label": "Inst. 1",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "4",
+     "key": "memory_2",
+     "label": "Inst. 2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "5",
+     "key": "memory_3",
+     "label": "Inst. 3",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "6",
+     "key": "memory_4",
+     "label": "Inst. 4",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "7",
+     "key": "memory_5",
+     "label": "Inst. 5",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (FUTR); Table 4-72 TRIGGER CMD DATA p.41",
+   "notes": ""
+  },
+  {
+   "key": "allm",
+   "code": "ISAL",
+   "kind": "map",
+   "readable": true,
+   "writable": true,
+   "only_models": null,
+   "options": [
+    {
+     "code": "0",
+     "key": "off",
+     "label": "Off",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1",
+     "key": "on",
+     "label": "On",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
+   "value_range": null,
+   "range_source": "",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (ISAL 'ALLM (Auto Low Latency Mode)'); Table 4-54 ALLM CMD DATA p.37",
+   "notes": ""
+  }
+ ]
+}

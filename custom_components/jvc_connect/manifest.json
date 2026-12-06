@@ -1,0 +1,12 @@
+{
+  "domain": "jvc_connect",
+  "name": "JVC Connect",
+  "codeowners": ["@pixelpusher15"],
+  "config_flow": true,
+  "documentation": "https://github.com/pixelpusher15/jvc-connect",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/pixelpusher15/jvc-connect/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

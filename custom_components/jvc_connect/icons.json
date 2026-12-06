@@ -1,0 +1,527 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "signal": {
+        "default": "mdi:video-input-hdmi",
+        "state": {
+          "off": "mdi:video-off"
+        }
+      }
+    },
+    "select": {
+      "input": {
+        "default": "mdi:hdmi-port"
+      },
+      "picture_mode": {
+        "default": "mdi:image-filter-hdr"
+      },
+      "color_profile": {
+        "default": "mdi:palette"
+      },
+      "color_temperature": {
+        "default": "mdi:thermometer"
+      },
+      "light_power": {
+        "default": "mdi:brightness-6"
+      },
+      "dynamic_control": {
+        "default": "mdi:contrast-box"
+      },
+      "clear_motion_drive": {
+        "default": "mdi:motion-play-outline"
+      },
+      "graphic_mode": {
+        "default": "mdi:image-filter-center-focus"
+      },
+      "hdr_processing": {
+        "default": "mdi:hdr"
+      },
+      "hdr_level": {
+        "default": "mdi:tune-vertical"
+      },
+      "content_type": {
+        "default": "mdi:filmstrip"
+      },
+      "anamorphic": {
+        "default": "mdi:arrow-expand-horizontal"
+      },
+      "hdmi_input_level": {
+        "default": "mdi:signal-cellular-3"
+      },
+      "hdmi_color_space": {
+        "default": "mdi:palette-swatch"
+      },
+      "sdr_picture_mode": {
+        "default": "mdi:television-classic"
+      },
+      "hdr10_picture_mode": {
+        "default": "mdi:television-ambient-light"
+      },
+      "filmmaker_mode_auto": {
+        "default": "mdi:movie-open-cog"
+      },
+      "aspect": {
+        "default": "mdi:aspect-ratio"
+      },
+      "installation_style": {
+        "default": "mdi:projector"
+      },
+      "off_timer": {
+        "default": "mdi:timer-off-outline"
+      },
+      "back_color": {
+        "default": "mdi:format-color-fill"
+      },
+      "menu_position": {
+        "default": "mdi:dock-window"
+      },
+      "language": {
+        "default": "mdi:translate"
+      },
+      "color_temperature_correction": {
+        "default": "mdi:thermometer-lines"
+      },
+      "gamma_table": {
+        "default": "mdi:chart-bell-curve"
+      },
+      "gamma_correction": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "screen_aspect": {
+        "default": "mdi:projector-screen-outline"
+      },
+      "screen_adjust_data": {
+        "default": "mdi:projector-screen"
+      },
+      "motion_enhance": {
+        "default": "mdi:motion-play-outline"
+      },
+      "theater_optimizer_level": {
+        "default": "mdi:theater"
+      },
+      "intelligent_lens_aperture": {
+        "default": "mdi:camera-iris"
+      },
+      "highlight_color": {
+        "default": "mdi:white-balance-sunny"
+      },
+      "hlg_picture_mode": {
+        "default": "mdi:television-ambient-light"
+      },
+      "screen_size": {
+        "default": "mdi:arrow-expand-horizontal"
+      },
+      "screen_gain": {
+        "default": "mdi:brightness-6"
+      },
+      "trigger": {
+        "default": "mdi:electric-switch"
+      }
+    },
+    "sensor": {
+      "status": {
+        "default": "mdi:projector",
+        "state": {
+          "standby": "mdi:projector-off",
+          "warming": "mdi:thermometer-chevron-up",
+          "cooling": "mdi:thermometer-chevron-down",
+          "error": "mdi:alert-circle"
+        }
+      },
+      "light_time": {
+        "default": "mdi:lightbulb-on-outline"
+      },
+      "resolution": {
+        "default": "mdi:monitor-screenshot"
+      },
+      "hdr": {
+        "default": "mdi:hdr"
+      },
+      "detected_content_type": {
+        "default": "mdi:filmstrip-box"
+      },
+      "color_space": {
+        "default": "mdi:palette-swatch-variant"
+      },
+      "colorimetry": {
+        "default": "mdi:triangle-outline"
+      },
+      "color_depth": {
+        "default": "mdi:layers-triple"
+      },
+      "link_rate": {
+        "default": "mdi:speedometer"
+      },
+      "active_resolution": {
+        "default": "mdi:aspect-ratio"
+      },
+      "refresh_rate": {
+        "default": "mdi:sine-wave"
+      },
+      "maxcll": {
+        "default": "mdi:white-balance-sunny"
+      },
+      "maxfall": {
+        "default": "mdi:weather-sunny"
+      },
+      "max_mastering_luminance": {
+        "default": "mdi:brightness-7"
+      },
+      "ld_current": {
+        "default": "mdi:laser-pointer"
+      },
+      "calibrator_info": {
+        "default": "mdi:account-wrench"
+      },
+      "detected_color_profile": {
+        "default": "mdi:palette-swatch-outline"
+      },
+      "horizontal_frequency": {
+        "default": "mdi:sine-wave"
+      },
+      "dsc_mode": {
+        "default": "mdi:video-input-hdmi"
+      }
+    },
+    "number": {
+      "contrast": {
+        "default": "mdi:contrast-circle"
+      },
+      "brightness": {
+        "default": "mdi:brightness-5"
+      },
+      "color": {
+        "default": "mdi:palette-outline"
+      },
+      "tint": {
+        "default": "mdi:format-color-fill"
+      },
+      "lens_aperture": {
+        "default": "mdi:camera-iris"
+      },
+      "enhance": {
+        "default": "mdi:image-auto-adjust"
+      },
+      "gain_red": {
+        "default": "mdi:tune-variant"
+      },
+      "gain_green": {
+        "default": "mdi:tune-variant"
+      },
+      "gain_blue": {
+        "default": "mdi:tune-variant"
+      },
+      "offset_red": {
+        "default": "mdi:tune-variant"
+      },
+      "offset_green": {
+        "default": "mdi:tune-variant"
+      },
+      "offset_blue": {
+        "default": "mdi:tune-variant"
+      },
+      "cms_hue_red": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_hue_yellow": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_hue_green": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_hue_cyan": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_hue_blue": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_hue_magenta": {
+        "default": "mdi:palette-advanced"
+      },
+      "picture_tone_white": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "picture_tone_red": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "picture_tone_green": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "picture_tone_blue": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "bright_level_white": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "bright_level_red": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "bright_level_green": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "bright_level_blue": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "dark_level_white": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "dark_level_red": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "dark_level_green": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "dark_level_blue": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "mask_top": {
+        "default": "mdi:crop"
+      },
+      "mask_bottom": {
+        "default": "mdi:crop"
+      },
+      "mask_left": {
+        "default": "mdi:crop"
+      },
+      "mask_right": {
+        "default": "mdi:crop"
+      },
+      "smoothing": {
+        "default": "mdi:blur"
+      },
+      "cms_saturation_red": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_saturation_yellow": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_saturation_green": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_saturation_cyan": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_saturation_blue": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_saturation_magenta": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_brightness_red": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_brightness_yellow": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_brightness_green": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_brightness_cyan": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_brightness_blue": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_brightness_magenta": {
+        "default": "mdi:palette-advanced"
+      },
+      "keystone_vertical": {
+        "default": "mdi:trapezoid"
+      },
+      "pixel_adjust_h_red": {
+        "default": "mdi:grid"
+      },
+      "pixel_adjust_h_blue": {
+        "default": "mdi:grid"
+      },
+      "pixel_adjust_v_red": {
+        "default": "mdi:grid"
+      },
+      "pixel_adjust_v_blue": {
+        "default": "mdi:grid"
+      },
+      "ld_power": {
+        "default": "mdi:laser-pointer"
+      },
+      "noise_reduction": {
+        "default": "mdi:blur"
+      },
+      "block_noise_reduction": {
+        "default": "mdi:blur-linear"
+      },
+      "mosquito_noise_reduction": {
+        "default": "mdi:blur-radial"
+      },
+      "mapping_level": {
+        "default": "mdi:tune-vertical"
+      },
+      "cms_axis_red": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_axis_yellow": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_axis_green": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_axis_cyan": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_axis_blue": {
+        "default": "mdi:palette-advanced"
+      },
+      "cms_axis_magenta": {
+        "default": "mdi:palette-advanced"
+      }
+    },
+    "button": {
+      "hide": {
+        "default": "mdi:eye-off"
+      },
+      "installation_memory": {
+        "default": "mdi:projector-screen-outline"
+      },
+      "lens_focus_near": {
+        "default": "mdi:image-filter-center-focus-weak"
+      },
+      "lens_focus_far": {
+        "default": "mdi:image-filter-center-focus"
+      },
+      "lens_zoom_tele": {
+        "default": "mdi:magnify-plus-outline"
+      },
+      "lens_zoom_wide": {
+        "default": "mdi:magnify-minus-outline"
+      },
+      "lens_shift_left": {
+        "default": "mdi:arrow-left-bold-outline"
+      },
+      "lens_shift_right": {
+        "default": "mdi:arrow-right-bold-outline"
+      },
+      "lens_shift_up": {
+        "default": "mdi:arrow-up-bold-outline"
+      },
+      "lens_shift_down": {
+        "default": "mdi:arrow-down-bold-outline"
+      },
+      "theater_optimizer_processing": {
+        "default": "mdi:theater"
+      }
+    },
+    "switch": {
+      "color_management": {
+        "default": "mdi:palette-advanced"
+      },
+      "mask": {
+        "default": "mdi:crop"
+      },
+      "lens_lock": {
+        "default": "mdi:lock",
+        "state": {
+          "off": "mdi:lock-open-variant"
+        }
+      },
+      "lens_image_pattern": {
+        "default": "mdi:grid"
+      },
+      "screen_adjust": {
+        "default": "mdi:projector-screen-variant-outline"
+      },
+      "panel_alignment": {
+        "default": "mdi:align-horizontal-center"
+      },
+      "high_altitude": {
+        "default": "mdi:image-filter-hdr-outline"
+      },
+      "eco_mode": {
+        "default": "mdi:leaf"
+      },
+      "source_display": {
+        "default": "mdi:information-outline"
+      },
+      "logo": {
+        "default": "mdi:image-outline"
+      },
+      "hide_eco": {
+        "default": "mdi:leaf-off"
+      },
+      "control4": {
+        "default": "mdi:home-automation"
+      },
+      "deep_black": {
+        "default": "mdi:circle-half-full"
+      },
+      "pixel_adjust_pattern": {
+        "default": "mdi:grid"
+      },
+      "low_latency": {
+        "default": "mdi:timer-sand-complete"
+      },
+      "theater_optimizer": {
+        "default": "mdi:theater"
+      },
+      "eshift": {
+        "default": "mdi:grid"
+      },
+      "smoother": {
+        "default": "mdi:blur"
+      },
+      "auto_tone_mapping": {
+        "default": "mdi:tune-vertical"
+      },
+      "allm": {
+        "default": "mdi:controller"
+      }
+    },
+    "text": {
+      "sdr1_name": {
+        "default": "mdi:rename-outline"
+      },
+      "sdr2_name": {
+        "default": "mdi:rename-outline"
+      },
+      "hdr1_name": {
+        "default": "mdi:rename-outline"
+      },
+      "hdr2_name": {
+        "default": "mdi:rename-outline"
+      },
+      "installation_memory_name": {
+        "default": "mdi:rename-outline"
+      },
+      "user1_name": {
+        "default": "mdi:rename-outline"
+      },
+      "user2_name": {
+        "default": "mdi:rename-outline"
+      },
+      "user3_name": {
+        "default": "mdi:rename-outline"
+      },
+      "user4_name": {
+        "default": "mdi:rename-outline"
+      },
+      "user5_name": {
+        "default": "mdi:rename-outline"
+      },
+      "user6_name": {
+        "default": "mdi:rename-outline"
+      }
+    }
+  },
+  "services": {
+    "lens_move": {
+      "service": "mdi:arrow-all"
+    },
+    "lens_stop": {
+      "service": "mdi:stop"
+    },
+    "save_installation_memory": {
+      "service": "mdi:content-save-outline"
+    },
+    "get_gamma_curve": {
+      "service": "mdi:chart-bell-curve"
+    }
+  }
+}

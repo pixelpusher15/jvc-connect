@@ -1,0 +1,36 @@
+[project]
+name = "jvc-connect"
+version = "0.1.0"  # keep equal to custom_components/jvc_connect/manifest.json
+description = "Home Assistant integration for JVC D-ILA projectors over LAN"
+requires-python = ">=3.13"
+license = "MIT"
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "pytest-cov", "ruff", "mypy"]  # pinned in requirements-dev.txt
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "scripts", "lib", "tests/lib"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "ASYNC", "PT"]
+ignore = ["RUF001", "RUF002", "RUF003", "PT011", "PT018", "ASYNC109"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pyjvclink"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["lib/pyjvclink"]
+
+[tool.coverage.run]
+# The vendored copy is covered by the library tests.
+omit = ["custom_components/jvc_connect/pyjvclink/*"]

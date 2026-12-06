@@ -1,0 +1,24 @@
+{"type": "meta", "mode": "watch", "script_version": 1, "complete": true, "final": "0", "transitions": [{"t_ms": 5251, "from": "1", "to": "2"}, {"t_ms": 17379, "from": "2", "to": "0"}], "label": "power-off", "captured_on": "2026-11-07"}
+{"type": "sample", "t_ms": 0, "status": "ok", "value": "1", "rx_ms": 3}
+{"type": "sample", "t_ms": 1004, "status": "ok", "value": "1", "rx_ms": 5}
+{"type": "sample", "t_ms": 2009, "status": "ok", "value": "1", "rx_ms": 4}
+{"type": "sample", "t_ms": 3013, "status": "ok", "value": "1", "rx_ms": 232}
+{"type": "sample", "t_ms": 4246, "status": "ok", "value": "1", "rx_ms": 4}
+{"type": "sample", "t_ms": 5251, "status": "ok", "value": "2", "rx_ms": 4}
+{"type": "sample", "t_ms": 6256, "status": "ok", "value": "2", "rx_ms": 4}
+{"type": "sample", "t_ms": 7261, "status": "ok", "value": "2", "rx_ms": 4}
+{"type": "sample", "t_ms": 8265, "status": "ok", "value": "2", "rx_ms": 10}
+{"type": "sample", "t_ms": 9275, "status": "ok", "value": "2", "rx_ms": 7}
+{"type": "sample", "t_ms": 10282, "status": "ok", "value": "2", "rx_ms": 7}
+{"type": "sample", "t_ms": 11290, "status": "ok", "value": "2", "rx_ms": 5}
+{"type": "sample", "t_ms": 12295, "status": "ok", "value": "2", "rx_ms": 9}
+{"type": "sample", "t_ms": 13305, "status": "ok", "value": "2", "rx_ms": 9}
+{"type": "sample", "t_ms": 14314, "status": "ok", "value": "2", "rx_ms": 5}
+{"type": "sample", "t_ms": 15320, "status": "ok", "value": "2", "rx_ms": 21}
+{"type": "sample", "t_ms": 16341, "status": "ok", "value": "2", "rx_ms": 38}
+{"type": "sample", "t_ms": 17379, "status": "ok", "value": "0", "rx_ms": 38}
+{"type": "sample", "t_ms": 18418, "status": "ok", "value": "0", "rx_ms": 33}
+{"type": "sample", "t_ms": 19452, "status": "ok", "value": "0", "rx_ms": 13}
+{"type": "sample", "t_ms": 20466, "status": "ok", "value": "0", "rx_ms": 11}
+{"type": "sample", "t_ms": 21478, "status": "ok", "value": "0", "rx_ms": 17}
+{"type": "sample", "t_ms": 22495, "status": "ok", "value": "0", "rx_ms": 5}

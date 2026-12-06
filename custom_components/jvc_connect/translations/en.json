@@ -1,0 +1,1394 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the projector",
+        "description": "Turn ECO Mode off on the projector so it can be controlled in standby.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "password": "Network password"
+        },
+        "data_description": {
+          "host": "The projector's IP address or host name.",
+          "port": "The control port set on the projector. The default is 20554.",
+          "password": "The network password set on the projector, or its SHA-256 hash. Newer models require one."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the connection",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "password": "Network password"
+        },
+        "data_description": {
+          "host": "The projector's IP address or host name.",
+          "port": "The control port set on the projector. The default is 20554.",
+          "password": "The network password set on the projector, or its SHA-256 hash."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Enter the network password",
+        "description": "The projector at {host} rejected the network password.",
+        "data": {
+          "password": "Network password"
+        },
+        "data_description": {
+          "password": "The network password set on the projector, or its SHA-256 hash."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Can't connect to the projector. Check the host and port, and that the projector is on the network.",
+      "invalid_auth": "The projector rejected the network password.",
+      "busy": "Another controller is connected to the projector. Disable other JVC integrations and close the JVC app, then try again.",
+      "unknown": "Unexpected error. Check the logs."
+    },
+    "abort": {
+      "already_configured": "This projector is already set up.",
+      "reconfigure_successful": "The connection was updated.",
+      "reauth_successful": "The password was updated.",
+      "wrong_device": "That address belongs to a different projector."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "power": {
+        "name": "Power"
+      },
+      "signal": {
+        "name": "Signal"
+      }
+    },
+    "select": {
+      "input": {
+        "name": "Input",
+        "state": {
+          "hdmi1": "HDMI 1",
+          "hdmi2": "HDMI 2"
+        }
+      },
+      "picture_mode": {
+        "name": "Picture mode",
+        "state": {
+          "cinema": "Cinema",
+          "natural": "Natural",
+          "frame_adapt_hdr": "Frame Adapt HDR",
+          "sdr1": "SDR 1",
+          "sdr2": "SDR 2",
+          "hdr1": "HDR 1",
+          "hdr2": "HDR 2",
+          "hlg": "HLG",
+          "hdr10_plus": "HDR10+",
+          "filmmaker": "FILMMAKER MODE",
+          "frame_adapt_hdr2": "Frame Adapt HDR 2",
+          "vivid": "Vivid",
+          "film": "Film",
+          "hdr10": "HDR10",
+          "thx": "THX",
+          "user1": "User 1",
+          "user2": "User 2",
+          "user3": "User 3",
+          "user4": "User 4",
+          "user5": "User 5",
+          "user6": "User 6",
+          "pana_pq": "Pana PQ",
+          "frame_adapt_hdr3": "Frame Adapt HDR 3 / HDR Vivid",
+          "natural_ll": "Natural (LL)",
+          "hdr10_ll": "HDR10 (LL)",
+          "hlg_ll": "HLG (LL)"
+        }
+      },
+      "color_profile": {
+        "name": "Color profile",
+        "state": {
+          "off": "Off",
+          "bt709": "BT.709",
+          "cinema": "Cinema",
+          "anime": "Anime",
+          "video": "Video",
+          "bt2020_wide": "BT.2020 (Wide)",
+          "custom1": "Custom 1",
+          "custom2": "Custom 2",
+          "custom3": "Custom 3",
+          "custom4": "Custom 4",
+          "dci": "DCI",
+          "vivid": "Vivid",
+          "bt2020_normal": "BT.2020 (Normal)",
+          "off_wide": "Off (Wide)",
+          "auto": "Auto",
+          "film1": "Film 1",
+          "film2": "Film 2",
+          "hdr": "HDR",
+          "bt2020": "BT.2020",
+          "thx": "THX",
+          "custom5": "Custom 5",
+          "custom6": "Custom 6",
+          "pana_pq_hl": "Pana_PQ_HL",
+          "pana_pq_bl": "Pana_PQ_BL"
+        }
+      },
+      "color_temperature": {
+        "name": "Color temperature",
+        "state": {
+          "5500k": "5500K",
+          "6500k": "6500K",
+          "7500k": "7500K",
+          "9300k": "9300K",
+          "high_bright": "High Bright",
+          "custom1": "Custom 1",
+          "custom2": "Custom 2",
+          "hdr10": "HDR10",
+          "xenon1": "Xenon 1",
+          "xenon2": "Xenon 2",
+          "hlg": "HLG",
+          "hdr10_plus": "HDR10+"
+        }
+      },
+      "light_power": {
+        "name": "Light power",
+        "state": {
+          "low": "Low",
+          "high": "High",
+          "mid": "Mid"
+        }
+      },
+      "dynamic_control": {
+        "name": "Dynamic control",
+        "state": {
+          "off": "Off",
+          "low": "Low",
+          "high": "High",
+          "balanced": "Balanced",
+          "mode1": "Mode 1",
+          "mode2": "Mode 2",
+          "mode3": "Mode 3"
+        }
+      },
+      "clear_motion_drive": {
+        "name": "Clear Motion Drive",
+        "state": {
+          "off": "Off",
+          "high": "High",
+          "low": "Low",
+          "inverse_telecine": "Inverse Telecine"
+        }
+      },
+      "graphic_mode": {
+        "name": "Graphic mode",
+        "state": {
+          "high": "High",
+          "low": "Low",
+          "off": "Off",
+          "standard": "Standard",
+          "high_res": "High-res",
+          "high_res2": "High-res2"
+        }
+      },
+      "hdr_processing": {
+        "name": "HDR processing",
+        "state": {
+          "hdr10_plus": "HDR10+",
+          "static": "Static",
+          "frame_by_frame": "Frame by frame",
+          "scene_by_scene": "Scene by scene"
+        }
+      },
+      "hdr_level": {
+        "name": "HDR level",
+        "state": {
+          "auto": "Auto",
+          "minus_2": "−2",
+          "minus_1": "−1",
+          "zero": "0",
+          "plus_1": "+1",
+          "plus_2": "+2",
+          "auto_wide": "Auto (Wide)",
+          "hdr10_plus_low": "Low",
+          "hdr10_plus_mid": "Mid",
+          "hdr10_plus_high": "High"
+        }
+      },
+      "content_type": {
+        "name": "Content type",
+        "state": {
+          "auto": "Auto",
+          "sdr": "SDR",
+          "hdr10_plus": "HDR10+",
+          "hdr10": "HDR10",
+          "hlg": "HLG"
+        }
+      },
+      "anamorphic": {
+        "name": "Anamorphic",
+        "state": {
+          "off": "Off",
+          "a": "A",
+          "b": "B",
+          "c": "C",
+          "d": "D"
+        }
+      },
+      "hdmi_input_level": {
+        "name": "HDMI input level",
+        "state": {
+          "standard": "Standard (16-235)",
+          "enhanced": "Enhanced (0-255)",
+          "super_white": "Super White (16-255)",
+          "auto": "Auto"
+        }
+      },
+      "hdmi_color_space": {
+        "name": "HDMI color space",
+        "state": {
+          "auto": "Auto",
+          "ycbcr444": "YCbCr 4:4:4",
+          "ycbcr422": "YCbCr 4:2:2",
+          "rgb": "RGB"
+        }
+      },
+      "sdr_picture_mode": {
+        "name": "SDR picture mode",
+        "state": {
+          "natural": "Natural",
+          "sdr1": "SDR 1",
+          "sdr2": "SDR 2",
+          "cinema": "Cinema",
+          "vivid": "Vivid",
+          "last_setting": "Last setting",
+          "user1": "USER1",
+          "user2": "USER2",
+          "user3": "USER3",
+          "film": "Film",
+          "thx": "THX",
+          "natural_ll": "Natural (LL)"
+        }
+      },
+      "hdr10_picture_mode": {
+        "name": "HDR10 picture mode",
+        "state": {
+          "hdr1": "HDR 1",
+          "hdr2": "HDR 2",
+          "frame_adapt_hdr": "Frame Adapt HDR",
+          "frame_adapt_hdr2": "Frame Adapt HDR 2",
+          "last_setting": "Last setting",
+          "hdr10": "HDR10",
+          "user4": "USER4",
+          "user5": "USER5",
+          "user6": "USER6",
+          "pana_pq": "Pana PQ",
+          "frame_adapt_hdr3": "Frame Adapt HDR 3 / HDR Vivid",
+          "hdr10_ll": "HDR10 (LL)"
+        }
+      },
+      "filmmaker_mode_auto": {
+        "name": "FILMMAKER MODE auto",
+        "state": {
+          "manual": "Manual",
+          "auto": "Auto"
+        }
+      },
+      "aspect": {
+        "name": "Aspect",
+        "state": {
+          "zoom": "Zoom",
+          "auto": "Auto",
+          "native": "Native"
+        }
+      },
+      "installation_style": {
+        "name": "Installation style",
+        "state": {
+          "front": "Front",
+          "ceiling_front": "Ceiling front",
+          "rear": "Rear",
+          "ceiling_rear": "Ceiling rear"
+        }
+      },
+      "off_timer": {
+        "name": "Off timer",
+        "state": {
+          "off": "Off",
+          "1h": "1 hour",
+          "2h": "2 hours",
+          "3h": "3 hours",
+          "4h": "4 hours"
+        }
+      },
+      "back_color": {
+        "name": "Back color",
+        "state": {
+          "blue": "Blue",
+          "black": "Black"
+        }
+      },
+      "menu_position": {
+        "name": "Menu position",
+        "state": {
+          "left_top": "Top left",
+          "right_top": "Top right",
+          "center": "Center",
+          "left_bottom": "Bottom left",
+          "right_bottom": "Bottom right",
+          "left": "Left",
+          "right": "Right"
+        }
+      },
+      "language": {
+        "name": "Language",
+        "state": {
+          "ja": "日本語",
+          "en": "English",
+          "de": "Deutsch",
+          "es": "Español",
+          "it": "Italiano",
+          "fr": "Français",
+          "pt": "Português",
+          "nl": "Nederlands",
+          "pl": "Polski",
+          "no": "Norsk",
+          "ru": "Русский",
+          "zh_hans": "简体中文",
+          "zh_hant": "繁體中文"
+        }
+      },
+      "color_temperature_correction": {
+        "name": "Color temperature correction",
+        "state": {
+          "5500k": "5500K",
+          "6500k": "6500K",
+          "7500k": "7500K",
+          "9300k": "9300K",
+          "high_bright": "High Bright",
+          "xenon1": "Xenon 1",
+          "xenon2": "Xenon 2"
+        }
+      },
+      "gamma_table": {
+        "name": "Gamma table",
+        "state": {
+          "gamma_2_2": "2.2",
+          "cinema1": "Cinema 1",
+          "cinema2": "Cinema 2",
+          "custom1": "Custom 1",
+          "custom2": "Custom 2",
+          "custom3": "Custom 3",
+          "hdr_hlg": "HDR (HLG)",
+          "gamma_2_4": "2.4",
+          "gamma_2_6": "2.6",
+          "hdr_pq": "HDR (PQ)",
+          "hdr_auto": "HDR (Auto)",
+          "vivid": "Vivid",
+          "film1": "Film 1",
+          "film2": "Film 2",
+          "thx": "THX",
+          "pana_pq": "Pana PQ"
+        }
+      },
+      "gamma_correction": {
+        "name": "Gamma correction",
+        "state": {
+          "cinema1": "Cinema 1",
+          "cinema2": "Cinema 2",
+          "import": "Import",
+          "gamma_1_8": "1.8",
+          "gamma_1_9": "1.9",
+          "gamma_2_0": "2.0",
+          "gamma_2_1": "2.1",
+          "gamma_2_2": "2.2",
+          "gamma_2_3": "2.3",
+          "gamma_2_4": "2.4",
+          "gamma_2_5": "2.5",
+          "gamma_2_6": "2.6",
+          "hdr_hlg": "HDR (HLG)",
+          "hdr_pq": "HDR (PQ)",
+          "vivid": "Vivid",
+          "film1": "Film 1",
+          "film2": "Film 2"
+        }
+      },
+      "screen_aspect": {
+        "name": "Screen aspect",
+        "state": {
+          "16_9": "16:9",
+          "17_9": "17:9",
+          "cinemascope": "CinemaScope"
+        }
+      },
+      "screen_adjust_data": {
+        "name": "Screen",
+        "state": {
+          "mode_0": "Other screen, mode 0",
+          "mode_1": "Other screen, mode 1",
+          "mode_2": "Other screen, mode 2",
+          "mode_3": "Other screen, mode 3",
+          "mode_4": "CARADA · Classic Cinema White (Gs 1.0)",
+          "mode_5": "CARADA · Brilliant White (Gs 1.4)",
+          "mode_6": "CARADA · High Contrast Gray (Gs 0.8)",
+          "mode_7": "DA-LITE · MATTE WHITE",
+          "mode_8": "DA-LITE · HIGH CONTRAST MATTE WHITE",
+          "mode_9": "DA-LITE · VIDEO SPECTRA 1.5",
+          "mode_10": "DA-LITE · SILVER MATTE",
+          "mode_11": "DA-LITE · HIGH POWER",
+          "mode_12": "DA-LITE · DA-MAT",
+          "mode_13": "DA-LITE · HIGH CONTRAST DA-MAT",
+          "mode_14": "DA-LITE · CINEMA VISION",
+          "mode_15": "DA-LITE · HIGH CONTRAST CINEMA VISION",
+          "mode_16": "DA-LITE · PEARLESCENT",
+          "mode_17": "DA-LITE · DUAL VISION",
+          "mode_18": "DA-LITE · AUDIO VISION",
+          "mode_19": "DA-LITE · HIGH CONTRAST AUDIO VISION",
+          "mode_20": "DA-LITE · HIGH CONTRAST CINEMA PERL",
+          "mode_21": "DA-LITE · 3D VIRTUAL GREY",
+          "mode_22": "DA-LITE · HD PROGRESSIVE 0.6",
+          "mode_23": "DA-LITE · HD PROGRESSIVE 0.9",
+          "mode_141": "DIGIS · Hight Contrast Gray (HCG)",
+          "mode_142": "DIGIS · Mat Whaite (MW)",
+          "mode_104": "DNP · Supernova 08-85",
+          "mode_105": "DNP · Supernova 23-23",
+          "mode_177": "Dragonfly · DFS-UW (Ultra White)",
+          "mode_24": "DRAPER · FLEXABLE MATTE WHITE",
+          "mode_25": "DRAPER · FIBERGLASS MATTE WHITE",
+          "mode_26": "DRAPER · HIGH CONTRAST GREY",
+          "mode_27": "DRAPER · FLEXIBLE M 1300",
+          "mode_28": "DRAPER · HIGH DEF GREY",
+          "mode_29": "DRAPER · M 2500",
+          "mode_175": "Dreamscreen · Ultraweave V6",
+          "mode_176": "Dreamscreen · Ultraweave V7",
+          "mode_30": "EASTONE · E2S",
+          "mode_31": "EASTONE · ESECO",
+          "mode_96": "EASTONE · BF-3D Reference",
+          "mode_186": "EASTONE · E8K",
+          "mode_89": "ELITE · CineWhite",
+          "mode_90": "ELITE · PowerGain",
+          "mode_91": "ELITE · Elite MaxWhite",
+          "mode_92": "ELITE · MaxWhite FG",
+          "mode_93": "ELITE · SilverGrey",
+          "mode_109": "ELUNE VISION · Reference PureBright 4K 240",
+          "mode_110": "ELUNE VISION · Reference Studio 4K 80",
+          "mode_111": "ELUNE VISION · Reference Studio 4K 100",
+          "mode_112": "ELUNE VISION · Reference Studio AudioWeave 4K",
+          "mode_134": "ELUNE VISION · AURORA 4K 1.3",
+          "mode_136": "ELUNE VISION · AURORA PERFORATED 4K 1.3",
+          "mode_137": "ELUNE VISION · REFERENCE AUDIOWEAVE 4K+",
+          "mode_206": "EPV Projection Screens · AcousticPro 8K",
+          "mode_207": "EPV Projection Screens · Polar Star (ALR)",
+          "mode_208": "EPV Projection Screens · ChromaWhite",
+          "mode_209": "EPV Projection Screens · Sonic Star AT",
+          "mode_210": "EPV Projection Screens · Prime Vision ISF",
+          "mode_181": "Focusview · MP series Gain 1.4",
+          "mode_182": "Focusview · MP series Gain 1.8",
+          "mode_166": "GOO SYSTEMS · Reference White 2.0",
+          "mode_167": "GOO SYSTEMS · High Contrast 2.0",
+          "mode_168": "GOO SYSTEMS · Max Contrast 2.0",
+          "mode_169": "GOO SYSTEMS · Ultra Max Theme Park 2.0",
+          "mode_37": "GRANDVIEW · GRANDVIEW WHITE",
+          "mode_153": "GRANDVIEW · WM5",
+          "mode_154": "GRANDVIEW · GM5",
+          "mode_155": "GRANDVIEW · WP5",
+          "mode_156": "GRANDVIEW · WB5",
+          "mode_157": "GRANDVIEW · WB7",
+          "mode_158": "GRANDVIEW · BG7",
+          "mode_159": "GRANDVIEW · GG3",
+          "mode_160": "GRANDVIEW · WW3",
+          "mode_161": "GRANDVIEW · RE3",
+          "mode_162": "GRANDVIEW · AT5",
+          "mode_163": "GRANDVIEW · AT6",
+          "mode_164": "GRANDVIEW · AT7",
+          "mode_165": "GRANDVIEW · AW6",
+          "mode_187": "GRANDVIEW · UHD130",
+          "mode_188": "GRANDVIEW · WW5",
+          "mode_170": "Harkness Screens · Matt Plus mini Perf",
+          "mode_184": "Harkness Screens · HiWhite Gain 1.8",
+          "mode_204": "Harkness Screens · PHW140",
+          "mode_205": "Harkness Screens · PHW220",
+          "mode_143": "KAUBER · Clear Vision (CLV)",
+          "mode_144": "KAUBER · Microperforated White (MPERFW)",
+          "mode_145": "KAUBER · White Flex (WFLEX)",
+          "mode_146": "KAUBER · Gray Flex (GFLEX)",
+          "mode_147": "KAUBER · Gray Pro (GPRO)",
+          "mode_32": "KIKUCHI · WA",
+          "mode_33": "KIKUCHI · AM",
+          "mode_34": "KIKUCHI · AG",
+          "mode_35": "KIKUCHI · PG",
+          "mode_36": "KIKUCHI · MALIBU",
+          "mode_101": "KIKUCHI · GRACE MATT 100",
+          "mode_102": "KIKUCHI · WAC",
+          "mode_107": "KIKUCHI · SILVER",
+          "mode_115": "KIKUCHI · Dressty 4K",
+          "mode_173": "KIKUCHI · Chantilly White (CW)",
+          "mode_185": "KIKUCHI · SG",
+          "mode_211": "KIKUCHI · Dressty 4K/G2",
+          "mode_135": "Lambda · Studio SCIENCE UHD 1.0 WHITE",
+          "mode_122": "MicroliteScreen · FRONT 1.2",
+          "mode_123": "MicroliteScreen · FRONT 2.4",
+          "mode_149": "MULTIVISION · Cinecitta 240",
+          "mode_150": "MULTIVISION · Woven sound fabric",
+          "mode_151": "MULTIVISION · High Contrast",
+          "mode_152": "MULTIVISION · Mattpreview",
+          "mode_38": "ORAY · B3100100",
+          "mode_39": "ORAY · B1100100 32/100",
+          "mode_40": "ORAY · B1100100 25/100",
+          "mode_41": "ORAY · BC100100",
+          "mode_42": "ORAY · N3100100 MICROPERF",
+          "mode_43": "ORAY · N3100100 SUPER BLANC",
+          "mode_44": "OS · WG103",
+          "mode_45": "OS · WG107G",
+          "mode_46": "OS · WG201",
+          "mode_47": "OS · WG206",
+          "mode_48": "OS · WG207",
+          "mode_49": "OS · WT101",
+          "mode_50": "OS · WF201",
+          "mode_51": "OS · WF202",
+          "mode_95": "OS · WF203",
+          "mode_106": "OS · WF301",
+          "mode_108": "OS · WF302",
+          "mode_52": "OS · SunnyWhite",
+          "mode_53": "OS · BS101",
+          "mode_54": "OS · BU102",
+          "mode_55": "OS · PP201",
+          "mode_94": "OS · BU202",
+          "mode_103": "OS · BU201",
+          "mode_148": "OS · HF102",
+          "mode_183": "OS · AKIREI BU301",
+          "mode_56": "PROCOLOR · MATTE WHITE C",
+          "mode_57": "PROCOLOR · MATTE WHITE P",
+          "mode_129": "SEYMOUR AV · CENTER STAGE XD",
+          "mode_130": "SEYMOUR AV · CENTER STAGE UF",
+          "mode_131": "SEYMOUR AV · GLACIER WHITE",
+          "mode_132": "SEYMOUR AV · MATINEE BLACK",
+          "mode_133": "SEYMOUR AV · MATINEE SILVER",
+          "mode_124": "SEYMOUR SCREEN EXCELLENCE · ENLIGHTOR BRIGHT",
+          "mode_125": "SEYMOUR SCREEN EXCELLENCE · ENLIGHTOR 4K",
+          "mode_126": "SEYMOUR SCREEN EXCELLENCE · AMBIENT VISIONAIRE 1.2",
+          "mode_127": "SEYMOUR SCREEN EXCELLENCE · AMBIENT VISIONAIRE 1.3",
+          "mode_128": "SEYMOUR SCREEN EXCELLENCE · AMBIENT VISIONAIRE 2.1",
+          "mode_58": "SCREEN RESEARCH · ClearPix2",
+          "mode_59": "SI · Pure Gray .85",
+          "mode_60": "SI · Pure White 1.3",
+          "mode_61": "SI · Gamma HD1.1",
+          "mode_62": "SI · Maestro White 1.1",
+          "mode_63": "SI · Lunar Maestro HD.85",
+          "mode_64": "SI · Black Diamond II HD0.8 Black",
+          "mode_65": "SI · Black Diamond II HD1.4 Black",
+          "mode_113": "SI · SLATE .8 (screen 113)",
+          "mode_114": "SI · SLATE 1.2 (screen 114)",
+          "mode_172": "SI · Unity",
+          "mode_189": "SI · 360 Rear-Pro",
+          "mode_190": "SI · BLACK DIAMOND XL",
+          "mode_191": "SI · PURE GRAY .85",
+          "mode_192": "SI · PURE GRAY AT .85",
+          "mode_193": "SI · PURE WHITE AT 1.3",
+          "mode_194": "SI · SHORT THROW",
+          "mode_195": "SI · SLATE .8 (screen 195)",
+          "mode_196": "SI · SLATE 1.2 (screen 196)",
+          "mode_197": "SI · SLATE AT 1.2",
+          "mode_198": "SI · SLATE XL",
+          "mode_199": "SI · SOLAR GRAY XL",
+          "mode_200": "SI · SOLAR WHITE XL",
+          "mode_201": "SI · UNITY AT",
+          "mode_66": "Stewart · SnowMatte 100",
+          "mode_67": "Stewart · Ultramatte 130",
+          "mode_68": "Stewart · Ultramatte 150",
+          "mode_69": "Stewart · Ultramatte 200",
+          "mode_70": "Stewart · StudioTek 100",
+          "mode_71": "Stewart · StudioTek 130 G3",
+          "mode_72": "Stewart · GrayMatte 70",
+          "mode_73": "Stewart · FireHawk SST",
+          "mode_74": "Stewart · FireHawk G3",
+          "mode_120": "Stewart · FireHawk G4",
+          "mode_75": "Stewart · GrayHawk RS",
+          "mode_116": "Stewart · GrayHawk RS G4",
+          "mode_97": "Stewart · SILVER 3D",
+          "mode_98": "Stewart · SILVER 5D",
+          "mode_117": "Stewart · Tela 80",
+          "mode_118": "Stewart · Tiburon G2",
+          "mode_121": "Stewart · Reflections 3D",
+          "mode_99": "Stewart · Reflections Active 170 3D",
+          "mode_138": "Stewart · HARMONY",
+          "mode_139": "Stewart · ESTERO 100",
+          "mode_140": "Stewart · NEVE",
+          "mode_171": "Stewart · Phantom HALR",
+          "mode_174": "Stewart · FireHawk G5",
+          "mode_202": "Stewart · PHANTOM HALR+PLUS",
+          "mode_203": "Stewart · STUDIOTEK130 G4",
+          "mode_100": "STUMPFL · FLEX WHITE CI",
+          "mode_76": "Theaterhouse · White Matte HD",
+          "mode_77": "Theaterhouse · Theater Matte HD",
+          "mode_178": "VNX · Black Horizon",
+          "mode_179": "VNX · Black Horizon Bright TV",
+          "mode_180": "VNX · Black Horizon Acoustic",
+          "mode_78": "VUTEC · MATTEWHITE",
+          "mode_79": "VUTEC · BRIGHT WHITE",
+          "mode_80": "VUTEC · VUFLEX PRO",
+          "mode_81": "VUTEC · PEARL BRIGHT",
+          "mode_82": "VUTEC · GREYDOVE",
+          "mode_83": "VUTEC · SOUND SCREEN-5",
+          "mode_84": "VUTEC · SOUND SCREEN-15",
+          "mode_85": "VUTEC · GREYDOVE SOUND SCREEN",
+          "mode_86": "VUTEC · TWIN VU",
+          "mode_87": "VUTEC · PREFORATED LEADER",
+          "mode_88": "VUTEC · SILVER STAR"
+        }
+      },
+      "motion_enhance": {
+        "name": "Motion Enhance",
+        "state": {
+          "off": "Off",
+          "low": "Low",
+          "high": "High"
+        }
+      },
+      "theater_optimizer_level": {
+        "name": "Theater Optimizer level",
+        "state": {
+          "low": "Low",
+          "mid": "Mid",
+          "high": "High",
+          "auto": "Auto (Normal)",
+          "minus_2": "-2",
+          "minus_1": "-1",
+          "zero": "0",
+          "plus_1": "1",
+          "plus_2": "2",
+          "auto_wide": "Auto (Wide)"
+        }
+      },
+      "intelligent_lens_aperture": {
+        "name": "Intelligent lens aperture",
+        "state": {
+          "off": "Off",
+          "auto1": "Auto1",
+          "auto2": "Auto2"
+        }
+      },
+      "highlight_color": {
+        "name": "Highlight color",
+        "state": {
+          "low": "Low",
+          "mid": "Mid",
+          "high": "High"
+        }
+      },
+      "hlg_picture_mode": {
+        "name": "HLG picture mode",
+        "state": {
+          "hlg": "HLG",
+          "user4": "USER4",
+          "user5": "USER5",
+          "user6": "USER6",
+          "last_setting": "Last Setting",
+          "hlg_ll": "HLG (LL)"
+        }
+      },
+      "screen_size": {
+        "name": "Screen size",
+        "state": {
+          "60_inch": "60 inch",
+          "70_inch": "70 inch",
+          "80_inch": "80 inch",
+          "90_inch": "90 inch",
+          "100_inch": "100 inch",
+          "110_inch": "110 inch",
+          "120_inch": "120 inch",
+          "130_inch": "130 inch",
+          "140_inch": "140 inch",
+          "150_inch": "150 inch",
+          "160_inch": "160 inch",
+          "170_inch": "170 inch",
+          "180_inch": "180 inch",
+          "190_inch": "190 inch",
+          "200_inch": "200 inch",
+          "210_inch": "210 inch",
+          "220_inch": "220 inch",
+          "230_inch": "230 inch",
+          "240_inch": "240 inch",
+          "250_inch": "250 inch",
+          "260_inch": "260 inch",
+          "270_inch": "270 inch",
+          "280_inch": "280 inch",
+          "290_inch": "290 inch",
+          "300_inch": "300 inch"
+        }
+      },
+      "screen_gain": {
+        "name": "Screen gain",
+        "state": {
+          "0_8": "0.8",
+          "0_9": "0.9",
+          "1_0": "1.0",
+          "1_1": "1.1",
+          "1_2": "1.2",
+          "1_3": "1.3",
+          "1_4": "1.4",
+          "1_5": "1.5",
+          "1_6": "1.6",
+          "1_7": "1.7",
+          "1_8": "1.8",
+          "1_9": "1.9",
+          "2_0": "2.0",
+          "2_1": "2.1",
+          "2_2": "2.2",
+          "2_3": "2.3",
+          "2_4": "2.4",
+          "2_5": "2.5",
+          "2_6": "2.6",
+          "2_7": "2.7",
+          "2_8": "2.8",
+          "2_9": "2.9",
+          "3_0": "3.0",
+          "3_1": "3.1",
+          "3_2": "3.2",
+          "3_3": "3.3",
+          "3_4": "3.4",
+          "3_5": "3.5",
+          "3_6": "3.6",
+          "3_7": "3.7",
+          "3_8": "3.8",
+          "3_9": "3.9",
+          "4_0": "4.0",
+          "4_1": "4.1",
+          "4_2": "4.2",
+          "4_3": "4.3",
+          "4_4": "4.4",
+          "4_5": "4.5",
+          "4_6": "4.6",
+          "4_7": "4.7",
+          "4_8": "4.8",
+          "4_9": "4.9",
+          "5_0": "5.0"
+        }
+      },
+      "trigger": {
+        "name": "Trigger output",
+        "state": {
+          "off": "Off",
+          "power": "Power",
+          "anamorphic": "Anamorphic",
+          "memory_1": "Installation memory 1",
+          "memory_2": "Installation memory 2",
+          "memory_3": "Installation memory 3",
+          "memory_4": "Installation memory 4",
+          "memory_5": "Installation memory 5",
+          "memory_6": "Installation memory 6",
+          "memory_7": "Installation memory 7",
+          "memory_8": "Installation memory 8",
+          "memory_9": "Installation memory 9",
+          "memory_10": "Installation memory 10"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "standby": "Standby",
+          "warming": "Warming up",
+          "on": "On",
+          "cooling": "Cooling down",
+          "error": "Error"
+        }
+      },
+      "light_time": {
+        "name": "Light source time"
+      },
+      "resolution": {
+        "name": "Resolution",
+        "state": {
+          "480p": "480p",
+          "576p": "576p",
+          "720p50": "720p 50",
+          "720p60": "720p 60",
+          "1080i50": "1080i 50",
+          "1080i60": "1080i 60",
+          "1080p24": "1080p 24",
+          "1080p50": "1080p 50",
+          "1080p60": "1080p 60",
+          "no_signal": "No signal",
+          "720p_3d": "720p 3D",
+          "1080i_3d": "1080i 3D",
+          "1080p_3d": "1080p 3D",
+          "out_of_range": "Out of range",
+          "4096x2160p60": "4K (4096×2160) 60p",
+          "4096x2160p50": "4K (4096×2160) 50p",
+          "4096x2160p30": "4K (4096×2160) 30p",
+          "4096x2160p25": "4K (4096×2160) 25p",
+          "4096x2160p24": "4K (4096×2160) 24p",
+          "3840x2160p60": "4K (3840×2160) 60p",
+          "3840x2160p50": "4K (3840×2160) 50p",
+          "3840x2160p30": "4K (3840×2160) 30p",
+          "3840x2160p25": "4K (3840×2160) 25p",
+          "3840x2160p24": "4K (3840×2160) 24p",
+          "1080p25": "1080p 25",
+          "1080p30": "1080p 30",
+          "2048x1080p24": "2K (2048×1080) 24p",
+          "2048x1080p25": "2K (2048×1080) 25p",
+          "2048x1080p30": "2K (2048×1080) 30p",
+          "2048x1080p50": "2K (2048×1080) 50p",
+          "2048x1080p60": "2K (2048×1080) 60p",
+          "3840x2160p120": "4K (3840×2160) 120p",
+          "4096x2160p120": "4K (4096×2160) 120p",
+          "vga": "VGA",
+          "svga": "SVGA",
+          "xga": "XGA",
+          "sxga": "SXGA",
+          "wxga_1280x768": "WXGA (1280×768)",
+          "wxga_plus": "WXGA+",
+          "wsxga_plus": "WSXGA+",
+          "wuxga": "WUXGA",
+          "wxga_1280x800": "WXGA (1280×800)",
+          "fwxga": "FWXGA",
+          "wxga_plus_plus": "WXGA++",
+          "uxga": "UXGA",
+          "qxga": "QXGA",
+          "wqxga": "WQXGA",
+          "4096x2160p100": "4K (4096×2160) 100p",
+          "3840x2160p100": "4K (3840×2160) 100p",
+          "1080p100": "1080p 100",
+          "1080p120": "1080p 120",
+          "8k_60": "8K 60",
+          "8k_50": "8K 50",
+          "8k_30": "8K 30",
+          "8k_25": "8K 25",
+          "8k_24": "8K 24",
+          "wqhd60": "WQHD 60",
+          "wqhd120": "WQHD 120",
+          "8k_48": "8K 48"
+        }
+      },
+      "hdr": {
+        "name": "HDR",
+        "state": {
+          "sdr": "SDR",
+          "hdr": "HDR",
+          "smpte_st_2084": "HDR10 (PQ)",
+          "hybrid_log": "HLG",
+          "hdr10_plus": "HDR10+",
+          "none": "None"
+        }
+      },
+      "detected_content_type": {
+        "name": "Detected content type",
+        "state": {
+          "sdr": "SDR",
+          "hdr10_plus": "HDR10+",
+          "hdr10": "HDR10",
+          "hlg": "HLG"
+        }
+      },
+      "color_space": {
+        "name": "Color space",
+        "state": {
+          "rgb": "RGB",
+          "ycbcr422": "YCbCr 4:2:2",
+          "ycbcr444": "YCbCr 4:4:4",
+          "ycbcr420": "YCbCr 4:2:0",
+          "yuv": "YUV"
+        }
+      },
+      "colorimetry": {
+        "name": "Colorimetry",
+        "state": {
+          "no_data": "No data",
+          "bt601": "BT.601",
+          "bt709": "BT.709",
+          "xvycc601": "xvYCC 601",
+          "xvycc709": "xvYCC 709",
+          "sycc601": "sYCC 601",
+          "adobe_ycc601": "Adobe YCC 601",
+          "adobe_rgb": "Adobe RGB",
+          "bt2020_cl": "BT.2020 (constant luminance)",
+          "bt2020_ncl": "BT.2020",
+          "srgb": "sRGB",
+          "dci_p3_d65": "DCI-P3 D65",
+          "dci_p3_theater": "DCI-P3 Theater",
+          "reserved_other": "Reserved (Other)"
+        }
+      },
+      "color_depth": {
+        "name": "Color depth",
+        "state": {
+          "8bit": "8-bit",
+          "10bit": "10-bit",
+          "12bit": "12-bit"
+        }
+      },
+      "link_rate": {
+        "name": "Link rate",
+        "state": {
+          "tmds": "TMDS",
+          "frl_3g_3l": "FRL 3 Gbps × 3",
+          "frl_6g_3l": "FRL 6 Gbps × 3",
+          "frl_6g_4l": "FRL 6 Gbps × 4",
+          "frl_8g_4l": "FRL 8 Gbps × 4",
+          "frl_10g_4l": "FRL 10 Gbps × 4"
+        }
+      },
+      "active_resolution": {
+        "name": "Active resolution"
+      },
+      "refresh_rate": {
+        "name": "Refresh rate"
+      },
+      "maxcll": {
+        "name": "MaxCLL"
+      },
+      "maxfall": {
+        "name": "MaxFALL"
+      },
+      "max_mastering_luminance": {
+        "name": "Max mastering luminance"
+      },
+      "ld_current": {
+        "name": "LD current"
+      },
+      "calibrator_info": {
+        "name": "Calibrator info"
+      },
+      "detected_color_profile": {
+        "name": "Detected color profile",
+        "state": {
+          "off": "Off",
+          "bt709": "BT.709",
+          "cinema": "Cinema",
+          "video": "Video",
+          "bt2020_wide": "BT.2020 (Wide)",
+          "custom1": "Custom 1",
+          "custom2": "Custom 2",
+          "custom3": "Custom 3",
+          "custom4": "Custom 4",
+          "dci": "DCI",
+          "vivid": "Vivid",
+          "bt2020_normal": "BT.2020 (Normal)",
+          "off_wide": "Off (Wide)",
+          "film1": "Film 1",
+          "film2": "Film 2",
+          "anime": "Anime",
+          "hdr": "HDR",
+          "custom5": "Custom 5",
+          "custom6": "Custom 6"
+        }
+      },
+      "horizontal_frequency": {
+        "name": "Horizontal frequency"
+      },
+      "dsc_mode": {
+        "name": "DSC mode",
+        "state": {
+          "off": "DSC Off",
+          "on": "DSC On"
+        }
+      }
+    },
+    "number": {
+      "contrast": {
+        "name": "Contrast"
+      },
+      "brightness": {
+        "name": "Brightness"
+      },
+      "color": {
+        "name": "Color"
+      },
+      "tint": {
+        "name": "Tint"
+      },
+      "lens_aperture": {
+        "name": "Lens aperture"
+      },
+      "enhance": {
+        "name": "Enhance"
+      },
+      "gain_red": {
+        "name": "Gain red"
+      },
+      "gain_green": {
+        "name": "Gain green"
+      },
+      "gain_blue": {
+        "name": "Gain blue"
+      },
+      "offset_red": {
+        "name": "Offset red"
+      },
+      "offset_green": {
+        "name": "Offset green"
+      },
+      "offset_blue": {
+        "name": "Offset blue"
+      },
+      "cms_hue_red": {
+        "name": "CMS hue red"
+      },
+      "cms_hue_yellow": {
+        "name": "CMS hue yellow"
+      },
+      "cms_hue_green": {
+        "name": "CMS hue green"
+      },
+      "cms_hue_cyan": {
+        "name": "CMS hue cyan"
+      },
+      "cms_hue_blue": {
+        "name": "CMS hue blue"
+      },
+      "cms_hue_magenta": {
+        "name": "CMS hue magenta"
+      },
+      "picture_tone_white": {
+        "name": "Picture tone white"
+      },
+      "picture_tone_red": {
+        "name": "Picture tone red"
+      },
+      "picture_tone_green": {
+        "name": "Picture tone green"
+      },
+      "picture_tone_blue": {
+        "name": "Picture tone blue"
+      },
+      "bright_level_white": {
+        "name": "Bright level white"
+      },
+      "bright_level_red": {
+        "name": "Bright level red"
+      },
+      "bright_level_green": {
+        "name": "Bright level green"
+      },
+      "bright_level_blue": {
+        "name": "Bright level blue"
+      },
+      "dark_level_white": {
+        "name": "Dark level white"
+      },
+      "dark_level_red": {
+        "name": "Dark level red"
+      },
+      "dark_level_green": {
+        "name": "Dark level green"
+      },
+      "dark_level_blue": {
+        "name": "Dark level blue"
+      },
+      "mask_top": {
+        "name": "Mask top"
+      },
+      "mask_bottom": {
+        "name": "Mask bottom"
+      },
+      "mask_left": {
+        "name": "Mask left"
+      },
+      "mask_right": {
+        "name": "Mask right"
+      },
+      "smoothing": {
+        "name": "Smoothing"
+      },
+      "cms_saturation_red": {
+        "name": "CMS saturation red"
+      },
+      "cms_saturation_yellow": {
+        "name": "CMS saturation yellow"
+      },
+      "cms_saturation_green": {
+        "name": "CMS saturation green"
+      },
+      "cms_saturation_cyan": {
+        "name": "CMS saturation cyan"
+      },
+      "cms_saturation_blue": {
+        "name": "CMS saturation blue"
+      },
+      "cms_saturation_magenta": {
+        "name": "CMS saturation magenta"
+      },
+      "cms_brightness_red": {
+        "name": "CMS brightness red"
+      },
+      "cms_brightness_yellow": {
+        "name": "CMS brightness yellow"
+      },
+      "cms_brightness_green": {
+        "name": "CMS brightness green"
+      },
+      "cms_brightness_cyan": {
+        "name": "CMS brightness cyan"
+      },
+      "cms_brightness_blue": {
+        "name": "CMS brightness blue"
+      },
+      "cms_brightness_magenta": {
+        "name": "CMS brightness magenta"
+      },
+      "keystone_vertical": {
+        "name": "Keystone vertical"
+      },
+      "pixel_adjust_h_red": {
+        "name": "Pixel adjust H red"
+      },
+      "pixel_adjust_h_blue": {
+        "name": "Pixel adjust H blue"
+      },
+      "pixel_adjust_v_red": {
+        "name": "Pixel adjust V red"
+      },
+      "pixel_adjust_v_blue": {
+        "name": "Pixel adjust V blue"
+      },
+      "ld_power": {
+        "name": "LD power"
+      },
+      "noise_reduction": {
+        "name": "Noise reduction"
+      },
+      "block_noise_reduction": {
+        "name": "Block noise reduction"
+      },
+      "mosquito_noise_reduction": {
+        "name": "Mosquito noise reduction"
+      },
+      "mapping_level": {
+        "name": "Mapping level"
+      },
+      "cms_axis_red": {
+        "name": "CMS axis red"
+      },
+      "cms_axis_yellow": {
+        "name": "CMS axis yellow"
+      },
+      "cms_axis_green": {
+        "name": "CMS axis green"
+      },
+      "cms_axis_cyan": {
+        "name": "CMS axis cyan"
+      },
+      "cms_axis_blue": {
+        "name": "CMS axis blue"
+      },
+      "cms_axis_magenta": {
+        "name": "CMS axis magenta"
+      }
+    },
+    "button": {
+      "hide": {
+        "name": "Hide picture"
+      },
+      "installation_memory": {
+        "name": "Installation memory {number}"
+      },
+      "lens_focus_near": {
+        "name": "Lens focus near"
+      },
+      "lens_focus_far": {
+        "name": "Lens focus far"
+      },
+      "lens_zoom_tele": {
+        "name": "Lens zoom tele"
+      },
+      "lens_zoom_wide": {
+        "name": "Lens zoom wide"
+      },
+      "lens_shift_left": {
+        "name": "Lens shift left"
+      },
+      "lens_shift_right": {
+        "name": "Lens shift right"
+      },
+      "lens_shift_up": {
+        "name": "Lens shift up"
+      },
+      "lens_shift_down": {
+        "name": "Lens shift down"
+      },
+      "theater_optimizer_processing": {
+        "name": "Theater Optimizer analysis"
+      }
+    },
+    "switch": {
+      "color_management": {
+        "name": "Color management"
+      },
+      "mask": {
+        "name": "Mask"
+      },
+      "lens_lock": {
+        "name": "Lens lock"
+      },
+      "lens_image_pattern": {
+        "name": "Lens image pattern"
+      },
+      "screen_adjust": {
+        "name": "Screen adjust"
+      },
+      "panel_alignment": {
+        "name": "Panel alignment"
+      },
+      "high_altitude": {
+        "name": "High altitude"
+      },
+      "eco_mode": {
+        "name": "ECO mode"
+      },
+      "source_display": {
+        "name": "Source display"
+      },
+      "logo": {
+        "name": "Logo"
+      },
+      "hide_eco": {
+        "name": "Hide ECO"
+      },
+      "control4": {
+        "name": "Control4"
+      },
+      "deep_black": {
+        "name": "Deep Black"
+      },
+      "pixel_adjust_pattern": {
+        "name": "Pixel adjust pattern"
+      },
+      "low_latency": {
+        "name": "Low latency"
+      },
+      "theater_optimizer": {
+        "name": "Theater Optimizer"
+      },
+      "eshift": {
+        "name": "8K e-shift"
+      },
+      "smoother": {
+        "name": "Smoother"
+      },
+      "auto_tone_mapping": {
+        "name": "Auto tone mapping"
+      },
+      "allm": {
+        "name": "Auto low latency (ALLM)"
+      }
+    },
+    "text": {
+      "sdr1_name": {
+        "name": "SDR1 name"
+      },
+      "sdr2_name": {
+        "name": "SDR2 name"
+      },
+      "hdr1_name": {
+        "name": "HDR1 name"
+      },
+      "hdr2_name": {
+        "name": "HDR2 name"
+      },
+      "installation_memory_name": {
+        "name": "Installation memory {number} name"
+      },
+      "user1_name": {
+        "name": "User 1 name"
+      },
+      "user2_name": {
+        "name": "User 2 name"
+      },
+      "user3_name": {
+        "name": "User 3 name"
+      },
+      "user4_name": {
+        "name": "User 4 name"
+      },
+      "user5_name": {
+        "name": "User 5 name"
+      },
+      "user6_name": {
+        "name": "User 6 name"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "The projector rejected the network password."
+    },
+    "busy": {
+      "message": "Another controller is connected to the projector."
+    },
+    "cannot_connect": {
+      "message": "Can't reach the projector: {error}"
+    },
+    "not_on": {
+      "message": "The projector must be on for this. It is {power}."
+    },
+    "unsupported": {
+      "message": "Not supported: {error}"
+    },
+    "write_not_applied": {
+      "message": "The projector didn't apply the change. It reports {actual} instead of {requested}."
+    },
+    "command_failed": {
+      "message": "The projector didn't respond to the command: {error}"
+    },
+    "hold_not_supported": {
+      "message": "JVC projectors don't support holding a key. Use the number of repeats instead."
+    },
+    "unknown_key": {
+      "message": "Unknown remote key: {key}"
+    },
+    "screen_adjust_off": {
+      "message": "Turn on Screen adjust first. The projector ignores the screen while it is off."
+    }
+  },
+  "issues": {
+    "eco_mode_on": {
+      "title": "ECO mode is on",
+      "description": "With ECO mode on, the projector turns off its network control in standby, so Home Assistant can't turn it on. Turn ECO mode off on the projector or with its ECO mode switch."
+    }
+  },
+  "selector": {
+    "lens_motor": {
+      "options": {
+        "focus_near": "Focus near",
+        "focus_far": "Focus far",
+        "zoom_tele": "Zoom tele",
+        "zoom_wide": "Zoom wide",
+        "shift_left": "Shift left",
+        "shift_right": "Shift right",
+        "shift_up": "Shift up",
+        "shift_down": "Shift down"
+      }
+    }
+  },
+  "services": {
+    "lens_move": {
+      "name": "Move lens",
+      "description": "Runs one lens motor until Stop lens, the duration, or the motor's limit. The projector runs one motor at a time.",
+      "fields": {
+        "motor": {
+          "name": "Motor",
+          "description": "The lens motor and direction."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "The longest the motor runs, in seconds."
+        }
+      }
+    },
+    "lens_stop": {
+      "name": "Stop lens",
+      "description": "Stops a lens motor started with Move lens."
+    },
+    "save_installation_memory": {
+      "name": "Save installation memory",
+      "description": "Saves the current lens position, pixel adjust, masking, anamorphic, screen, installation style, keystone and aspect to a memory, replacing what it held.",
+      "fields": {
+        "memory": {
+          "name": "Memory",
+          "description": "The memory to save to, 1 to 5."
+        }
+      }
+    },
+    "get_gamma_curve": {
+      "name": "Get gamma curve",
+      "description": "Reads the red, green and blue curves of the selected Custom gamma table: 256 points each, 0 to 1023 on the NZ500."
+    }
+  }
+}
