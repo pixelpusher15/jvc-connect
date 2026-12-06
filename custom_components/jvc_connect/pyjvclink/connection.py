@@ -167,6 +167,11 @@ class Connection:
                 # A reply may still arrive later and be taken for the next one, so start clean.
                 await self._close()
                 raise
+            except asyncio.LimitOverrunError as err:
+                # More than the stream's buffer without a line end: nothing on this socket can be
+                # trusted to line up with a request again.
+                await self._close()
+                raise JvcProtocolError(f"reply too long without a line end: {err}") from err
             except BaseException:
                 # Cancelled (or anything else) mid-exchange: the ACK or reply may still be on its
                 # way and would be taken for the next request's, so drop the socket at once.

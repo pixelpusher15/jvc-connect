@@ -281,6 +281,33 @@ async def test_stray_frames_before_the_reply_are_skipped() -> None:
     await server.wait_closed()
 
 
+async def test_a_reply_too_long_for_the_buffer_is_a_protocol_error() -> None:
+    # 64 KiB without a line end overruns the stream's buffer; that has to be a library error.
+    from conftest import FAST_TIMEOUTS
+
+    from pyjvclink import JvcProjector
+
+    async def handle(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+        writer.write(b"PJ_OK")
+        await reader.read(5)
+        writer.write(b"PJACK")
+        await reader.readuntil(b"\n")
+        writer.write(b"x" * 70_000)
+        await writer.drain()
+        await reader.read()
+        writer.close()
+
+    server = await serve(handle)
+    client = JvcProjector(
+        "127.0.0.1", server.sockets[0].getsockname()[1], None, timing=FAST_TIMING, timeouts=FAST_TIMEOUTS
+    )
+    with pytest.raises(JvcProtocolError, match="too long"):
+        await client.connect()
+    await client.close()
+    server.close()
+    await server.wait_closed()
+
+
 async def test_non_ascii_password_on_a_2021_model(make: Factory) -> None:
     # The hash is refused, and the 2021 scheme can only send ASCII [LAN21].
     with pytest.raises(JvcAuthError):

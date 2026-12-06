@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest
+from conftest import MAC
 from fake_projector import FakeProjector
 from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
@@ -115,6 +116,37 @@ async def test_eco_mode_raises_a_repair_issue(
     await hass.services.async_call("switch", "turn_off", {"entity_id": f"switch.{PREFIX}_eco_mode"}, blocking=True)
     await poll(hass, loaded)
     assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
+
+
+async def test_eco_mode_issue_follows_the_projector_with_its_switch_disabled(
+    hass: HomeAssistant, entry: MockConfigEntry, fake: FakeProjector
+) -> None:
+    # The issue used to depend on the switch: disabled, ECO mode was never read and the issue stayed.
+    entry.add_to_hass(hass)
+    er.async_get(hass).async_get_or_create(
+        "switch",
+        DOMAIN,
+        f"{MAC}_eco_mode",
+        config_entry=entry,
+        suggested_object_id=f"{PREFIX}_eco_mode",
+        disabled_by=er.RegistryEntryDisabler.USER,
+    )
+    issue_id = f"eco_mode_{entry.entry_id}"
+    fake.state["FUEM"] = "1"
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    try:
+        await hass.async_block_till_done(wait_background_tasks=True)
+        assert hass.states.get(f"switch.{PREFIX}_eco_mode") is None
+        assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is not None
+        fake.state["FUEM"] = "0"
+        for _ in range(60):
+            if ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None:
+                break
+            await poll(hass, entry)
+        assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
+    finally:
+        await hass.config_entries.async_unload(entry.entry_id)
+        await hass.async_block_till_done()
 
 
 async def test_setup_values_refresh_one_at_a_time(

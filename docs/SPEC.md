@@ -264,6 +264,7 @@ Updated 2026-12-05.
   - Loading an installation memory now reads every setting again, since it changes the mask, aspect, anamorphic, screen and the rest, most of which are read one per poll.
   - Reauthentication checks the MAC address, as reconfigure does, so a password for another projector now at the same address isn't stored.
   - Tests for the pre-hashed password the README offers, a device that greets with something other than `PJ_OK`, and stray frames ahead of a reply.
+- **Review leftovers, 2026-12-05.** ECO mode is read for its repair issue even while its switch is disabled, so the issue clears once ECO mode is off. A reply of 64 KiB with no line end is a `JvcProtocolError` that drops the socket, not a stray `LimitOverrunError`.
 
 **Found since milestone 1, still open**
 

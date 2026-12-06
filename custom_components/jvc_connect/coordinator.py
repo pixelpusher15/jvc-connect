@@ -139,9 +139,11 @@ class JvcCoordinator(DataUpdateCoordinator[JvcState]):
         self.picture_mode_names: dict[str, str] = {}
         self.installation_names: dict[int, str] = {}
         self._names_read = False
-        self._wanted: Counter[str] = Counter()
+        # ECO mode turns off network control in standby, so it is read for the repair issue even
+        # while its switch is disabled; otherwise the issue could never clear.
+        self._wanted: Counter[str] = Counter({"eco_mode": 1})
         self._queue: deque[str] = deque()
-        self._rare: set[str] = set()
+        self._rare: set[str] = {"eco_mode"}
         self._rare_queue: deque[str] = deque()
         self._read_all = True
         self._read_slow = False
