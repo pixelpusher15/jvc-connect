@@ -82,6 +82,43 @@ def test_encode_checks_values_and_models() -> None:
         lookup("source").encode("480p", "D8A2")  # read-only command
 
 
+def test_source_table_follows_the_family() -> None:
+    source = lookup("source")
+    # The NZ700/NZ500 lists 32 sources: no interlaced, 3D, 120 Hz or 8K [CMD24 Table 3-60].
+    assert len(source.readable_keys("D8A2")) == 32
+    for raw in (b"06", b"0E", b"23", b"38"):
+        with pytest.raises(JvcProtocolError):
+            source.decode(raw, "D8A2")
+    assert source.decode(b"3D", "D8A2") == "wqhd60"
+    # The NZ900 and NZ9 documents list 59 [CMD25 Table 4-77; CMD21 Table 4-68], the NX 47 [CMD18 Table 4-53].
+    assert source.decode(b"38", "B8A1") == "8k_60"
+    assert source.decode(b"06", "B5A1") == "1080i50"
+    assert len(source.readable_keys("B5B1")) == 59
+    assert len(source.readable_keys("A2B1")) == 47
+
+
+def test_nz9_family_follows_ver_1_5() -> None:
+    """What the Ver. 1.5 document for the NZ9 family [SPEC] adds to [CMD21]."""
+    picture = lookup("picture_mode")
+    assert picture.decode(b"17", "B5A1") == "filmmaker"
+    assert picture.decode(b"19", "B5B1") == "frame_adapt_hdr3"
+    assert lookup("hdr10_picture_mode").decode(b"D", "B5A2") == "frame_adapt_hdr3"
+    assert lookup("dynamic_control").encode("mode3", "B5A1") == b"3"
+    graphic = lookup("graphic_mode")
+    assert graphic.encode("high_res2", "B5A1") == b"2"
+    assert graphic.decode(b"F", "B5A1") == "off"
+    with pytest.raises(JvcUnsupportedError):
+        graphic.encode("off", "B5A1")  # reference only [SPEC Table 4-34]
+    assert lookup("hdr_level").decode(b"6", "B5A1") == "auto_wide"
+    assert lookup("theater_optimizer_level").decode(b"6", "B5A1") == "auto_wide"
+    assert lookup("filmmaker_mode_auto").supports(Family.NZ9_NZ8_NZ7_NP5, "B5B1")
+    # LD Current Value: NZ9/NZ8/NZ7 only, with the LD power presets' span [SPEC Tables 4-18, 4-31].
+    current = lookup("ld_current")
+    assert current.supports(Family.NZ9_NZ8_NZ7_NP5, "B5A3")
+    assert not current.supports(Family.NZ9_NZ8_NZ7_NP5, "B5B1")
+    assert current.range_for("B5A1") == (109, 219)
+
+
 def test_lookup_by_key_or_code() -> None:
     assert lookup("picture_mode") is lookup("PMPM")
     assert lookup("PMLL").key == "low_latency"
@@ -99,7 +136,7 @@ def test_lookup_by_key_or_code() -> None:
         ("clear_motion_drive", "D8A2", b"6", "high"),  # NZ500: 6 is High [CMD24]
         ("picture_mode", "A2B1", b"06", "thx"),  # NX9 [CMD18]
         ("smoother", "B8A1", b"0001", "off"),  # NZ900 [CMD25]
-        ("trigger", "B8A1", b"7", "memory_5"),  # NZ900: Inst. 5 [CMD25 Table 4-72]
+        ("trigger", "B8A1", b"C", "memory_10"),  # NZ900: Inst. 10 [CMD25 Table 4-72 p.42]
         ("trigger", "B5A1", b"C", "memory_10"),  # NZ9: Inst. 10 [CMD21 Table 4-63]
         ("trigger", "A2B1", b"2", "anamorphic"),  # NX9 [CMD18 Table 4-48]
         ("allm", "B8A2", b"1", "on"),  # NZ800 [CMD25 Table 4-54]
@@ -132,8 +169,6 @@ def test_support_follows_the_model() -> None:
     for code, last in (("B5A1", 203), ("A2B1", 172)):
         modes = {int(key.removeprefix("mode_")) for key in screen.option_keys(code)}
         assert modes == set(range(last + 1)) - {119}, code
-    # The NZ9 family's later values are in [SPEC] Ver. 1.5 and pyjvcprojector [LIB].
-    assert "auto_wide" in lookup("theater_optimizer_level").option_keys("B5A1")
     # Russian is in [CMD21] and [CMD18] but not [CMD24].
     language = lookup("language")
     assert "ru" not in language.option_keys("D8A2")
@@ -148,7 +183,7 @@ def test_support_follows_the_model() -> None:
     # The trigger output is in [CMD25], [CMD21] and [CMD18] but not [CMD24]; ALLM only in [CMD25].
     trigger = lookup("trigger")
     assert not trigger.supports(Family.NZ700_NZ500, "D8A2")
-    assert "memory_6" not in trigger.option_keys("B8A1")
+    assert "memory_10" in trigger.option_keys("B8A1")  # Inst. 10 on p.42 [CMD25 Table 4-72]
     assert "memory_10" in trigger.option_keys("B5B1")
     assert lookup("allm").supports(Family.NZ900_NZ800, "B8A1")
     assert not any(lookup("allm").supports(model_from_code(code).family, code) for code in ("D8A2", "B5A1", "A2B1"))

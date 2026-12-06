@@ -1995,7 +1995,7 @@
    "value_range": null,
    "range_source": "",
    "doc": "Table 4-18 ADJUSTMENT CMD SUB p.26 (PMLA 'Lens Aperture', Numeric)",
-   "notes": "Supported, but the manual gives no numeric setting range for Aperture (p.50 lists only Auto 1 / Auto 2 / Manual); value_range left null. Manual adjustment only works when Intelligent Lens Aperture (PMDI) is Off/Manual (manual p.50 *1)."
+   "notes": "Supported, but the manual gives no numeric setting range for Aperture (p.50 lists only Auto 1 / Auto 2 / Manual); value_range left null. Manual adjustment only works when Intelligent Lens Aperture (PMDI) is Off/Manual (manual p.50 *1). The generator applies -15..0, which the maintainer confirmed for the NX [OWNER 2026-12-03] (RANGE in build.py)."
   },
   "dynamic_control": {
    "supported": false,
@@ -2519,7 +2519,7 @@
    "value_range": null,
    "range_source": "",
    "doc": "Table 4-18 ADJUSTMENT CMD SUB p.27 (INSA 'Screen Adjust Data', Numeric)",
-   "notes": "Code is listed (data type Numeric, 4 ASCII characters), but the document has no table of screen numbers and the manual (p.67 'Screen No.') only points to JVC's website. options is null because no NX table exists to compare; this does NOT confirm the library's NZ screen list applies to NX. Treat the value set as unknown."
+   "notes": "Code is listed (data type Numeric, 4 ASCII characters), but the document has no table of screen numbers and the manual (p.67 'Screen No.') only points to JVC's website. options is null because no NX table exists to compare; this does NOT confirm the library's NZ screen list applies to NX. The generator takes modes 0 to 172 from the NX column of JVC's Screen Adjustment Mode Table [SCR] (SCREENS_UP_TO in build.py)."
   },
   "screen_adjust": {
    "supported": true,

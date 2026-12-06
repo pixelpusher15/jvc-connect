@@ -82,8 +82,8 @@ async def test_nz900_trigger_and_allm(hass: HomeAssistant, loaded: MockConfigEnt
         if state(hass, f"select.{prefix}_trigger_output") == "power":
             break
     assert state(hass, f"select.{prefix}_trigger_output") == "power"
-    # Five installation memories on the NZ900/NZ800 [CMD25 Table 4-72].
-    assert options(hass, f"select.{prefix}_trigger_output")[-1] == "memory_5"
+    # Ten installation memories on the NZ900/NZ800 [CMD25 Table 4-72 pp.41-42].
+    assert options(hass, f"select.{prefix}_trigger_output")[-1] == "memory_10"
     trigger = {"entity_id": f"select.{prefix}_trigger_output", "option": "anamorphic"}
     await hass.services.async_call("select", "select_option", trigger, blocking=True)
     assert fake.state["FUTR"] == "2"
@@ -92,6 +92,47 @@ async def test_nz900_trigger_and_allm(hass: HomeAssistant, loaded: MockConfigEnt
     )
     assert fake.state["ISAL"] == "1"
     assert state(hass, f"switch.{prefix}_auto_low_latency_allm") == "on"
+
+
+@pytest.mark.parametrize(("model_code", "extra_state"), [("B8A1", {**NZ900, "PMPM": "19", "PMAT": "3", "PMHL": "3"})])
+async def test_nz900_hdr_vivid_levels(hass: HomeAssistant, loaded: MockConfigEntry, fake: FakeProjector) -> None:
+    # Mode 19 is HDR Vivid on the NZ900/NZ800, with HDR levels Low, Mid and High [CMD25 Table 4-34; MAN-NZ900].
+    prefix = "jvc_dla_nz900"
+    entity_id = f"select.{prefix}_hdr_level"
+    assert state(hass, entity_id) == "hdr10_plus_mid"
+    assert options(hass, entity_id) == ["hdr10_plus_low", "hdr10_plus_mid", "hdr10_plus_high"]
+    await hass.services.async_call(
+        "select", "select_option", {"entity_id": entity_id, "option": "hdr10_plus_low"}, blocking=True
+    )
+    assert fake.state["PMHL"] == "2"
+
+
+@pytest.mark.parametrize(("model_code", "extra_state"), [("B5A1", {"PMPM": "17", "PMGM": "F"})])
+async def test_nz9_ver_1_5(hass: HomeAssistant, loaded: MockConfigEntry, fake: FakeProjector) -> None:
+    # What the Ver. 1.5 document adds for the NZ9 family [SPEC]: FILMMAKER MODE (17), Graphic mode Off
+    # (reference only), the FILMMAKER MODE setting, and LD Current Value on the NZ9/NZ8/NZ7.
+    prefix = "jvc_dla_nz9"
+    assert state(hass, f"select.{prefix}_picture_mode") == "filmmaker"
+    assert {"frame_adapt_hdr2", "frame_adapt_hdr3"} <= set(options(hass, f"select.{prefix}_picture_mode"))
+    graphic = f"select.{prefix}_graphic_mode"
+    assert state(hass, graphic) == "off"  # shown while reported, offered only then
+    await hass.services.async_call(
+        "select", "select_option", {"entity_id": graphic, "option": "high_res2"}, blocking=True
+    )
+    assert fake.state["PMGM"] == "2"
+    assert options(hass, graphic) == ["standard", "high_res", "high_res2"]
+    assert state(hass, f"select.{prefix}_filmmaker_mode_auto") == "auto"
+    assert state(hass, f"number.{prefix}_ld_power") == "100"
+    await hass.services.async_call(
+        "number", "set_value", {"entity_id": f"number.{prefix}_ld_power", "value": 0}, blocking=True
+    )
+    assert fake.state["PMCV"] == "006D"  # 109, the Low preset [SPEC Table 4-31]
+
+
+@pytest.mark.parametrize(("model_code", "extra_state"), [("B5B1", {})])
+async def test_np5_has_no_ld_current(hass: HomeAssistant, loaded: MockConfigEntry) -> None:
+    # PMCV is marked "-" for the NP5 [SPEC Table 4-18].
+    assert er.async_get(hass).async_get("number.jvc_dla_np5_ld_power") is None
 
 
 @pytest.mark.parametrize(("model_code", "extra_state"), [("A2B1", {"PMLP": "0", "PMUS": "1", "PMPM": "06"})])

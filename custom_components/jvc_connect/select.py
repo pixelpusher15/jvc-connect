@@ -226,13 +226,17 @@ class JvcNarrowedSelect(JvcSettingSelect):
 # In HDR10+ the NZ700/NZ500 has three HDR levels, sent with the codes of -1, 0 and +1
 # [CMD24 Table 3-30; CMD25 Table 4-34, HDR10+ columns].
 HDR10_PLUS_LEVELS = {"minus_1": "hdr10_plus_low", "zero": "hdr10_plus_mid", "plus_1": "hdr10_plus_high"}
+# The NZ900/NZ800's mode 19 is HDR Vivid, which has the same three levels [CMD25 Tables 4-19, 4-34; MAN-NZ900].
+# On the NZ9 family the same code is Frame Adapt HDR 3, with the full range.
+HDR_VIVID = {Family.NZ900_NZ800: "frame_adapt_hdr3"}
 
 
 class JvcHdrLevelSelect(JvcSettingSelect):
-    """HDR level, which offers Low, Mid and High instead while the picture mode is HDR10+."""
+    """HDR level, which offers Low, Mid and High instead while the picture mode is HDR10+ or HDR Vivid."""
 
     def _hdr10_plus(self) -> bool:
-        return self.reported("picture_mode") == "hdr10_plus"
+        mode = self.reported("picture_mode")
+        return mode == "hdr10_plus" or (mode is not None and mode == HDR_VIVID.get(self.data.model.family))
 
     @property
     def options(self) -> list[str]:

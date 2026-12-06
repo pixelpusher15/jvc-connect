@@ -80,11 +80,425 @@
   "source": {
    "supported": true,
    "only_models": null,
-   "options": null,
+   "options": [
+    {
+     "code": "02",
+     "key": "480p",
+     "label": "480p",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "03",
+     "key": "576p",
+     "label": "576p",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "04",
+     "key": "720p50",
+     "label": "720p50",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "05",
+     "key": "720p60",
+     "label": "720p60",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "06",
+     "key": "1080i50",
+     "label": "1080i50",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "07",
+     "key": "1080i60",
+     "label": "1080i60",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "08",
+     "key": "1080p24",
+     "label": "1080p24",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "09",
+     "key": "1080p50",
+     "label": "1080p50",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0A",
+     "key": "1080p60",
+     "label": "1080p60",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0B",
+     "key": "no_signal",
+     "label": "No Signal",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0C",
+     "key": "720p_3d",
+     "label": "720p 3D",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0D",
+     "key": "1080i_3d",
+     "label": "1080i 3D",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0E",
+     "key": "1080p_3d",
+     "label": "1080p 3D",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "0F",
+     "key": "out_of_range",
+     "label": "Out of Range",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "10",
+     "key": "4096x2160p60",
+     "label": "4K(4096)60",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "11",
+     "key": "4096x2160p50",
+     "label": "4K(4096)50",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "12",
+     "key": "4096x2160p30",
+     "label": "4K(4096)30",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "13",
+     "key": "4096x2160p25",
+     "label": "4K(4096)25",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "14",
+     "key": "4096x2160p24",
+     "label": "4K(4096)24",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "15",
+     "key": "3840x2160p60",
+     "label": "4K(3840)60",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "16",
+     "key": "3840x2160p50",
+     "label": "4K(3840)50",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "17",
+     "key": "3840x2160p30",
+     "label": "4K(3840)30",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "18",
+     "key": "3840x2160p25",
+     "label": "4K(3840)25",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "19",
+     "key": "3840x2160p24",
+     "label": "4K(3840)24",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1C",
+     "key": "1080p25",
+     "label": "1080p25",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1D",
+     "key": "1080p30",
+     "label": "1080p30",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1E",
+     "key": "2048x1080p24",
+     "label": "2048x1080 p24",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "1F",
+     "key": "2048x1080p25",
+     "label": "2048x1080 p25",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "20",
+     "key": "2048x1080p30",
+     "label": "2048x1080 p30",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "21",
+     "key": "2048x1080p50",
+     "label": "2048x1080 p50",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "22",
+     "key": "2048x1080p60",
+     "label": "2048x1080 p60",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "23",
+     "key": "3840x2160p120",
+     "label": "3840x2160 p120",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "24",
+     "key": "4096x2160p120",
+     "label": "4096x2160 p120",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "25",
+     "key": "vga",
+     "label": "VGA(640x480)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "26",
+     "key": "svga",
+     "label": "SVGA(800x600)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "27",
+     "key": "xga",
+     "label": "XGA(1024x768)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "28",
+     "key": "sxga",
+     "label": "SXGA(1280x1024)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "29",
+     "key": "wxga_1280x768",
+     "label": "WXGA(1280x768)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2A",
+     "key": "wxga_plus",
+     "label": "WXGA+(1440x900)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2B",
+     "key": "wsxga_plus",
+     "label": "WSXGA+(1680x1050)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2C",
+     "key": "wuxga",
+     "label": "WUXGA(1920x1200)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2D",
+     "key": "wxga_1280x800",
+     "label": "WXGA(1280x800)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2E",
+     "key": "fwxga",
+     "label": "FWXGA(1366x768)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "2F",
+     "key": "wxga_plus_plus",
+     "label": "WXGA++(1600x900)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "30",
+     "key": "uxga",
+     "label": "UXGA(1600x1200)",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "31",
+     "key": "qxga",
+     "label": "QXGA",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "32",
+     "key": "wqxga",
+     "label": "WQXGA",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "34",
+     "key": "4096x2160p100",
+     "label": "4096x2160 100Hz",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "35",
+     "key": "3840x2160p100",
+     "label": "3840x2160 100Hz",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "36",
+     "key": "1080p100",
+     "label": "1080p100",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "37",
+     "key": "1080p120",
+     "label": "1080p120",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "38",
+     "key": "8k_60",
+     "label": "8K (7680x4320) 60",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "39",
+     "key": "8k_50",
+     "label": "8K (7680x4320) 50",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "3A",
+     "key": "8k_30",
+     "label": "8K (7680x4320) 30",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "3B",
+     "key": "8k_25",
+     "label": "8K (7680x4320) 25",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "3C",
+     "key": "8k_24",
+     "label": "8K (7680x4320) 24",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "3D",
+     "key": "wqhd60",
+     "label": "WQHD60",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "3E",
+     "key": "wqhd120",
+     "label": "WQHD120",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "3F",
+     "key": "8k_48",
+     "label": "8K (7680x4320) 48",
+     "only_models": null,
+     "read_only": false
+    }
+   ],
    "value_range": null,
    "range_source": "",
    "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (IFIS, Special 4); Table 4-77 SOURCE CMD DATA pp.42-43",
-   "notes": "Reference only. Codes 02-0F, 10-19, 1C-24, 25-32, 34-3F with the same meanings as the library (checked row by row)."
+   "notes": "Reference only. Codes 02-0F, 10-19, 1C-24, 25-32, 34-3F with the same meanings as the library (checked row by row). Listed here because the NZ700/NZ500 table is shorter [CMD24 Table 3-60]."
   },
   "horizontal_resolution": {
    "supported": true,
@@ -3497,11 +3911,46 @@
      "label": "Inst. 5",
      "only_models": null,
      "read_only": false
+    },
+    {
+     "code": "8",
+     "key": "memory_6",
+     "label": "Inst. 6",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "9",
+     "key": "memory_7",
+     "label": "Inst. 7",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "A",
+     "key": "memory_8",
+     "label": "Inst. 8",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "B",
+     "key": "memory_9",
+     "label": "Inst. 9",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "C",
+     "key": "memory_10",
+     "label": "Inst. 10",
+     "only_models": null,
+     "read_only": false
     }
    ],
    "value_range": null,
    "range_source": "",
-   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (FUTR); Table 4-72 TRIGGER CMD DATA p.41",
+   "doc": "Table 4-18 ADJUSTMENT CMD SUB p.28 (FUTR); Table 4-72 TRIGGER CMD DATA pp.41-42",
    "notes": ""
   },
   {

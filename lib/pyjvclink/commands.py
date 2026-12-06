@@ -1,9 +1,9 @@
 """Declarative command table.
 
 Each row says how to read and write one projector setting. Sources are in
-docs/PROTOCOL.md. Rows beyond the basic set are verified for the NZ700/NZ500
-family only ([CMD24] and the NZ500 captures). Other families get them after
-the row-by-row check against their JVC documents.
+docs/PROTOCOL.md. The rows describe the NZ700/NZ500 family, checked against
+[CMD24] and the NZ500 captures. The other families come from families.py,
+transcribed from and checked against their own JVC documents.
 """
 
 from __future__ import annotations
@@ -245,6 +245,12 @@ _SOURCES = _options(
         ("3F", "8k_48"),
     ]
 )
+# The NZ700/NZ500 lists fewer: no interlaced, 3D, 100/120 Hz, 8K or most PC formats [CMD24 Table 3-60].
+# The other families list their own tables (families.py).
+_NZ500_SOURCE_CODES = frozenset(
+    "02 03 04 05 08 09 0A 0B 0F 10 11 12 13 14 15 16 17 18 19 1C 1D 1E 1F 20 21 22 25 26 2C 30 31 3D".split()  # noqa: SIM905
+)
+_NZ500_SOURCES = tuple(option for option in _SOURCES if option.code in _NZ500_SOURCE_CODES)
 
 _PICTURE_MODES = _options(
     [
@@ -368,7 +374,7 @@ _COMMANDS: tuple[Command, ...] = (
     _info("IFLT", "light_time", families=ALL_FAMILIES),
     # Information
     Command("IFIN", "input_display", Kind.MAP, _options([("6", "hdmi1"), ("7", "hdmi2")])),
-    Command("IFIS", "source", Kind.MAP, _SOURCES),
+    Command("IFIS", "source", Kind.MAP, _NZ500_SOURCES),
     _info("IFRH", "horizontal_resolution"),
     _info("IFRV", "vertical_resolution"),
     _info("IFFH", "horizontal_frequency", scale=100),
