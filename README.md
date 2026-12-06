@@ -44,7 +44,9 @@ The Z1, the X-series and any model code the integration doesn't know get the bas
 
 ## Configuration
 
-Go to **Settings → Devices & services → Add integration** and choose **JVC Connect**.
+When Home Assistant sees a JVC projector join the network, it offers it under **Settings → Devices & services → Discovered**: choose **Add**, then enter the network password if the projector has one. Otherwise go to **Settings → Devices & services → Add integration** and choose **JVC Connect**.
+
+If a projector you've set up gets a new address, discovery updates it.
 
 | Field | Notes |
 | --- | --- |
@@ -112,8 +114,8 @@ The diagnostics download has the model, firmware, every value read and the last 
 
 ## Limitations
 
-- No discovery: add the projector by its address.
-- No options flow. Polling runs every 5 s outside standby and every 10 s in standby.
+- Discovery finds projectors whose MAC address starts `E0:DA:DC`, the prefix seen on the NZ500, on port 20554. Others, and projectors with a changed control port, are added by address.
+- Polling runs every 5 s outside standby and every 10 s in standby. Home Assistant doesn't let integrations make this a setting; to poll at other times, call `homeassistant.update_entity` from an automation.
 - No press-and-hold on the remote. The protocol sends one key press per command; use `num_repeats`.
 - One client at a time. While this integration is connected, the JVC app and other controllers can't connect. It closes the connection 0.5 s after its last command, or 5 s after a write or key press.
 - The projector refuses settings in standby, while warming and while cooling. The integration says so instead of sending them.

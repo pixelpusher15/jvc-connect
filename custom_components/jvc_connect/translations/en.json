@@ -1,5 +1,6 @@
 {
   "config": {
+    "flow_title": "{name}",
     "step": {
       "user": {
         "title": "Connect to the projector",
@@ -11,6 +12,18 @@
         },
         "data_description": {
           "host": "The projector's IP address or host name.",
+          "port": "The control port set on the projector. The default is 20554.",
+          "password": "The network password set on the projector, or its SHA-256 hash. Newer models require one."
+        }
+      },
+      "discovery_confirm": {
+        "title": "Set up {name}",
+        "description": "Found a JVC projector at {host}. Turn ECO Mode off on the projector so it can be controlled in standby.",
+        "data": {
+          "port": "Port",
+          "password": "Network password"
+        },
+        "data_description": {
           "port": "The control port set on the projector. The default is 20554.",
           "password": "The network password set on the projector, or its SHA-256 hash. Newer models require one."
         }
@@ -49,7 +62,9 @@
       "already_configured": "This projector is already set up.",
       "reconfigure_successful": "The connection was updated.",
       "reauth_successful": "The password was updated.",
-      "wrong_device": "That address belongs to a different projector."
+      "wrong_device": "That address belongs to a different projector.",
+      "already_in_progress": "Setup is already in progress for this projector.",
+      "not_jvc_projector": "The device isn't a JVC projector, or its control port isn't 20554. Add it by its address instead."
     }
   },
   "entity": {

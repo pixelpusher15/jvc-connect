@@ -24,8 +24,8 @@ Build one Home Assistant integration that fully controls and reports on JVC D-IL
 
 Aim for the Home Assistant integration quality scale at Gold, so the integration behaves like a well-made core integration even though it ships through HACS.
 
-- **Setup:** UI config flow (host, port defaulting to 20554, network password when the model requires one). The flow connects, reads the model code and refuses with a clear message if the password is wrong or another client holds the connection. Reconfigure flow for host and password. Options flow for polling intervals (not done). No YAML.
-- **Discovery:** JVC projectors don't announce themselves on the network reliably. Offer DHCP discovery by JVC MAC prefixes where it works; otherwise manual entry is acceptable. Not done: manual entry only.
+- **Setup:** UI config flow (host, port defaulting to 20554, network password when the model requires one). The flow connects, reads the model code and refuses with a clear message if the password is wrong or another client holds the connection. Reconfigure flow for host and password. No options flow: HA's appropriate-polling rule keeps the polling interval out of config flows. No YAML.
+- **Discovery:** JVC projectors don't announce themselves on the network reliably. Offer DHCP discovery by JVC MAC prefixes where it works; otherwise manual entry is acceptable. Done: DHCP discovery by the OUI seen on the NZ500 (PROTOCOL.md §1.4).
 - **Identity:** unique ID from the projector's MAC address (or model plus serial if MAC isn't available); one device per projector.
 - **Entities:** `has_entity_name: true` with translated names; picture settings as `select` entities with translated option labels; signal info and hours as diagnostic sensors; niche settings disabled by default.
 - **Updates:** the projector has no push, so poll. Poll power status every 5 s whenever the projector isn't in standby, and every 10 s in standby. Cooling lasts about 12 s, so a slower poll while on would miss it when the projector is turned off with its own remote. Poll right away after HA sends a power command; poll signal info only while the projector is on; poll picture settings slowly and right after any change. All traffic goes through one serialized connection.
@@ -57,7 +57,7 @@ The coordinators poll through the client, and entity commands go through the sam
 
 **Integration responsibilities**
 
-- Config flow, reconfigure and reauth. DHCP discovery and an options flow are not done.
+- Config flow, reconfigure, reauth and DHCP discovery.
 - Two `DataUpdateCoordinator`s: a fast one for power and signal info, a slow one for picture settings and hours, both sharing the one client.
 - Platforms: `remote`, `select`, `sensor`, `binary_sensor`, `switch`, `button`, `number`, `text`.
 - Actions on the remote entity: `lens_move`, `lens_stop`, `save_installation_memory` and `get_gamma_curve` (`services.py`). The `send_command` and `refresh` services planned here weren't built: `remote.send_command` takes raw 4-hex key codes, and `homeassistant.update_entity` refreshes.
@@ -209,7 +209,7 @@ The build is done when every parity row passes on Andy's NZ500.
 2. **Integration skeleton:** config flow, device, power, status, input, remote, diagnostics. Installable through HACS from the GitHub repo.
 3. **Picture settings and signal info:** every select and sensor in the parity checklist, with power-state rules.
 4. **New capabilities and services.**
-5. **Discovery and polish:** DHCP discovery if workable, options flow, translations, README.
+5. **Discovery and polish:** DHCP discovery if workable, translations, README. (An options flow for polling was dropped: HA's appropriate-polling rule.)
 6. **Switch-over:** dashboard and scripts moved, old integrations removed, version 1.0.0 tagged.
 
 ## Progress
@@ -258,6 +258,7 @@ Updated 2026-12-05.
 - **Brand images, 2026-12-05.** `custom_components/jvc_connect/brand/` holds icon, logo and their dark and @2x versions, which HA 2026.10 serves for custom integrations (`components/brands`). After the rename: JVC's wordmark (from HA's brand images for core `jvc_projector`) over a spaced CONNECT, side by side with a divider in the logo. The CONNECT mark is shared with Denon Connect, which sets the core integrations' JVC-only icon apart. `scripts/brand.py` redraws them; `tests/tools/test_brand.py` checks sizes and transparency.
 - **Renamed to JVC Connect, 2026-12-05.** Domain `jvc_connect`, display name JVC Connect, to pair with Denon Connect. Entity IDs come from the device name, so they don't change; actions move from `jvc_projector_link.*` to `jvc_connect.*`. HA treats a new domain as a new integration, so an existing install is either removed and added again or moved in place. Andy's was moved in place, keeping entity IDs, enabled state, Assist exposure and history.
 - **Privacy pass, 2026-12-05.** No password, password hash, IP or full MAC is in the tree or any commit, and no JVC PDF was ever committed. Removed the SSH and backup details, the dashboard card's history and Andy's household entities from SPEC.md and PARITY.md; the README gained a migration section. The repo was renamed `pixelpusher15/jvc-connect`. Still to do when going public: tag a release, and the HACS job switches itself on.
+- **Milestone 5: discovery, 2026-12-05.** DHCP discovery for MAC addresses starting `E0DADC`, JVC KENWOOD's OUI \[OUI\] and the NZ500's prefix \[LIVE\], and for projectors already set up (`registered_devices`), which updates a moved projector's address. A discovered device must greet on port 20554 before it is offered; a password it needs is asked for on the confirm step. No options flow: HA's appropriate-polling rule says the polling interval is not a config-flow field. Not tried live: the NZ500 is already set up, so on Andy's HA discovery can only update its address.
 
 **Found since milestone 1, still open**
 

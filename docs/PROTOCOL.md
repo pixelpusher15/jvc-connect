@@ -21,6 +21,7 @@ For implementers of a new Home Assistant integration. Target unit: **DLA-NZ500**
 | **\[MAN-NZ900]** / **\[MAN-NZ9]** / **\[MAN-NX]** | JVC user manuals: NZ900/NZ800 B5A-4578-21; NZ9/NZ8/NZ7/NP5 B5A-3961-41; NX9/NX7/NX5 for software 3.50 and later B5A-2809-71. Ranges for these families come from them. |
 | **\[LAN24\]** | LAN connection specification Version 1.0, 9 Dec 2024: NZ900, NZ800, NZ700, NZ500 and siblings. |
 | **\[LAN21\]** | LAN connection specification, "2021 Model", Version 1.0, 20 Jul 2021. |
+| **\[OUI\]** | IEEE MA-L registry entry for `E0:DA:DC`, read through https://maclookup.app/macaddress/e0dadc on 2026-12-05: JVC KENWOOD Corporation, Yokohama, registered 24 Sep 2011. |
 | **\[ANDY\]** | Andy, the project owner, from their own knowledge of the projectors, with the date. Used only where no JVC source gives the fact. |
 
 This reference was written before the \[CMD\] and \[LAN\] documents were found. Only the items marked with those tags have been checked against them. A row-by-row check is still to do.
@@ -121,6 +122,15 @@ Compared from the text of \[CMD25\], \[CMD24\] and \[CMD21\]. The three document
 | Fork session policy: the coordinator connects, runs one poll, and **always disconnects** ("projector prefers short sessions"). Remote/op commands keep the socket for 2 s (`KEEPALIVE_TTL = 2`). A shared `command_lock` serialises polls and remote commands; select and number writes do not take that lock and rely on the device lock. | \[CUST coordinator.py, device.py, remote.py\] |
 | pyjvclink socket rules (design, `lib/pyjvclink/connection.py`): a request that times out or is cancelled mid-exchange drops the socket, since its late ACK or reply would otherwise be read as the next request's (fixed 2026-12-01; before, a cancelled request's reply could be taken by the next one). A failed handshake closes its socket. A socket the projector closed while idle is reopened before the next request instead of failing it. `close()` is final: once Home Assistant unloads the entry, a write still running can't reopen the connection. A dropped connection retries a reference once, never an operation, since resending could repeat it. | — |
 | **Consequence:** core `jvc_projector` and `jvc_projector_ha` are **both loaded against the same NZ500** in Andy's HA \[LIVE\]. They poll independently (core every 10 s in standby and 5 s when not standby; custom every 10 s), so their sessions collide. Each sees the other's session as refused/busy and burns retries. The new integration must be the **only** client: one serialised command queue, one socket owner, and the other two integrations removed. | \[LIVE\]; \[CORE coordinator.py\]; \[CUST coordinator.py\] |
+
+### 1.4 Discovery
+
+| Fact | Source |
+| --- | --- |
+| The NZ500's MAC address starts `E0:DA:DC`. | \[LIVE\] |
+| `E0:DA:DC` is registered to JVC KENWOOD Corporation. JVC KENWOOD holds other OUIs; which ones other projectors use isn't known. | \[OUI\] |
+| The projector announces itself only through Control4 SDDP (`FUCF`), which HA doesn't listen to. | \[MAN\] |
+| JVC Connect matches DHCP traffic from `E0DADC*` and from projectors it already knows (`registered_devices`), then tries the handshake on port 20554 with no password: `PJ_OK` followed by `PJACK` or `PJNAK`, or `PJ_NG`, means a JVC projector; anything else aborts. | design; \[MAN TCP/IP Connection\] |
 
 ---
 

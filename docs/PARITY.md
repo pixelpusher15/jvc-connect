@@ -192,8 +192,8 @@ Columns: Capability | Core `jvc_projector` | `jvc_projector_ha` | Protocol sourc
 | Config flow fields | host (required), port (required, default 20554), password (optional, secret) | host, port (default 20554), password (optional; UI text says "Hashed network password (required)") | — | Core validates host with `is_host_valid` and gets the MAC via `LSMA` for unique\_id; aborts if already configured, updating host/port/password. Custom does the same. **Done:** host, port (default 20554), optional password; a 64-hex pre-hashed value is accepted. |
 | Errors | invalid\_host, cannot\_connect (timeout), invalid\_auth | invalid\_host, cannot\_connect, invalid\_auth, unknown | — | **Done:** cannot\_connect, invalid\_auth, busy (`PJ_NG`), unknown. |
 | Reauth | yes (`ConfigEntryAuthFailed` → reauth\_confirm with password) | yes | `PJNAK` | **Done:** `reauth_confirm` with the password. |
-| Reconfigure / options flow | no / no | no / no | — | Reconfigure **done** (host, port, password; a blank password keeps the stored one). Options flow not done. |
-| Discovery | none (no zeroconf/dhcp/ssdp in manifest) | none | — | Gap. Projector supports Control4 SDDP (`FUCF`, \[MAN\]); HA has no SDDP. DHCP discovery by MAC OUI is possible: Andy's MAC starts `e0:da:dc`. That this OUI is JVCKENWOOD is my inference, UNVERIFIED. Not done: manual entry only. |
+| Reconfigure / options flow | no / no | no / no | — | Reconfigure **done** (host, port, password; a blank password keeps the stored one). No options flow: HA's appropriate-polling rule keeps the polling interval out of config flows. |
+| Discovery | none (no zeroconf/dhcp/ssdp in manifest) | none | — | Gap. Projector supports Control4 SDDP (`FUCF`, \[MAN\]); HA has no SDDP. **Done 2026-12-05:** DHCP discovery by the JVC KENWOOD OUI `E0DADC*` \[OUI\] and of projectors already set up, confirmed by the handshake (PROTOCOL.md §1.4). |
 | Auth schemes | plain (NUL-padded to 16) then SHA-256(pw+"JVCKWPJ") fallback | SHA-256 only (or pre-hashed 64-hex) | `PJREQ_…` | **Done:** SHA-256 first, then plain; a 64-hex value is sent as is. |
 | Model support | 10 spec families, prefix fallback, limp mode | NZ500 family only (hard-coded 2024 maps) | `MD` | **Done:** NZ700/NZ500, NZ900/NZ800, NZ9/NZ8/NZ7/NP5 and NX families from JVC documents; Z1, X-series and unknown codes get the basic commands. |
 | HA quality items | `has_entity_name`, translations, entity\_category, disabled-by-default, deprecation repairs | translations (some keys broken), `requirements: []` yet imports `aiodns` (present in HA core), coordinator created without `config_entry` | — | **Done:** `has_entity_name`, translated names and options, entity categories, niche settings disabled by default, repair issue for ECO mode, coordinator with `config_entry`. |
@@ -268,8 +268,8 @@ Prioritised for a calibration-minded owner. Andy calibrates his display and cont
 - A `media_player` entity (power + source). Not done; still an open question in SPEC.md.
 - Remote `num_repeats`/`delay_secs`/`hold_secs`. Done for `num_repeats` and `delay_secs`; `hold_secs` is refused, since the protocol has no press-and-hold.
 - Raw-code passthrough (custom has it; core does not). Done: raw 4-hex key codes.
-- Reconfigure flow; options for poll interval and timeouts. Reconfigure done; options not done.
-- DHCP discovery. Not done.
+- Reconfigure flow; options for poll interval and timeouts. Reconfigure done; no options, by HA's appropriate-polling rule.
+- DHCP discovery. Done.
 - Repair issues: ECO mode, auth, and conflict with another integration on the same host. ECO mode done; a wrong password starts reauthentication; no conflict issue.
 - Event entity for signal/HDR-format changes. Not done.
 - Per-picture-mode option filtering using the per-model maps already in pyjvcprojector. Done on the NZ700/NZ500, from JVC's manual; other families filter by model only.

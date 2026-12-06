@@ -18,6 +18,7 @@ from homeassistant.helpers.selector import (
     TextSelectorConfig,
     TextSelectorType,
 )
+from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
 
 from .const import DEFAULT_PORT, DOMAIN, MANUFACTURER
 from .helpers import create_client
@@ -33,6 +34,18 @@ def _connection_schema(defaults: Mapping[str, Any]) -> probatio.Schema:
         {
             probatio.Required(CONF_HOST, default=defaults.get(CONF_HOST, probatio.UNDEFINED)): TextSelector(),
             probatio.Required(CONF_PORT, default=defaults.get(CONF_PORT, DEFAULT_PORT)): probatio.All(
+                NumberSelector(NumberSelectorConfig(min=1, max=65535, mode=NumberSelectorMode.BOX)),
+                probatio.Coerce(int),
+            ),
+            probatio.Optional(CONF_PASSWORD): PASSWORD_SELECTOR,
+        }
+    )
+
+
+def _discovery_schema() -> probatio.Schema:
+    return probatio.Schema(
+        {
+            probatio.Required(CONF_PORT, default=DEFAULT_PORT): probatio.All(
                 NumberSelector(NumberSelectorConfig(min=1, max=65535, mode=NumberSelectorMode.BOX)),
                 probatio.Coerce(int),
             ),
@@ -72,6 +85,45 @@ class JvcConfigFlow(ConfigFlow, domain=DOMAIN):
     """Set up a projector from its address and network password."""
 
     VERSION = 1
+
+    _discovered_host: str = ""
+    _discovered_name: str = ""
+
+    async def async_step_dhcp(self, discovery_info: DhcpServiceInfo) -> ConfigFlowResult:
+        """A device with a JVC KENWOOD MAC address joined the network, or a known projector moved."""
+        await self.async_set_unique_id(format_mac(discovery_info.macaddress))
+        self._abort_if_unique_id_configured(updates={CONF_HOST: discovery_info.ip})
+        # Only a JVC projector greets on its control port with PJ_OK, or PJ_NG while another controller
+        # holds it [MAN TCP/IP Connection]. A password the probe can't give still shows it is one.
+        try:
+            model, _ = await _probe(discovery_info.ip, DEFAULT_PORT, None)
+        except (JvcAuthError, JvcBusyError):
+            name = f"{MANUFACTURER} projector"
+        except JvcError:
+            return self.async_abort(reason="not_jvc_projector")
+        else:
+            name = f"{MANUFACTURER} {model.name}"
+        self._discovered_host = discovery_info.ip
+        self._discovered_name = name
+        self.context["title_placeholders"] = {"name": name}
+        return await self.async_step_discovery_confirm()
+
+    async def async_step_discovery_confirm(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            data = {CONF_HOST: self._discovered_host, **user_input}
+            errors, model, mac = await _validate(data)
+            if not errors:
+                assert model is not None
+                if mac != self.unique_id:
+                    return self.async_abort(reason="wrong_device")
+                return self.async_create_entry(title=f"{MANUFACTURER} {model.name}", data=data)
+        return self.async_show_form(
+            step_id="discovery_confirm",
+            data_schema=self.add_suggested_values_to_schema(_discovery_schema(), user_input or {}),
+            description_placeholders={"name": self._discovered_name, "host": self._discovered_host},
+            errors=errors,
+        )
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
