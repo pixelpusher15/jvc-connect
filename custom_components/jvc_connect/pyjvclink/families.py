@@ -2,7 +2,9 @@
 
 Sources, one per family (docs/PROTOCOL.md):
 - nz900_nz800: [CMD25] JVC External Command Communication Specification Ver. 2.0, 8 Oct 2025; manual B5A-4578-21
-- nz9_nz8_nz7_np5: [CMD21] JVC External Command Communication Specification Ver. 1.0, 27 Jul 2021; manual B5A-3961-41
+- nz9_nz8_nz7_np5: [CMD21] JVC External Command Communication Specification Ver. 1.0, 27 Jul 2021; manual B5A-3961-41.
+  [SPEC] Ver. 1.5, 2 Nov 2023 for what it adds: LD Current Value, FILMMAKER MODE Setting, picture
+  modes 17-19 and the other values of later firmware
 - nx: [CMD18] JVC External Command Communication Specification Ver. 1.2, 9 Oct 2018; manual B5A-2809-71.
   Content type, HDR level and processing, HDR10/SDR/HLG picture modes, Theater Optimizer, and picture
   modes 0B and 16, colour profiles 12, 22 and 24-26, HDR value 3, anamorphic D, installation memory
@@ -456,7 +458,7 @@ VARIANTS: dict[str, dict[str, dict[str, Any]]] = {
         "nz900_nz800": {"value_range": (0, 10)},
         "nz9_nz8_nz7_np5": {"value_range": (0, 10)},
     },
-    "filmmaker_mode_auto": {"nz900_nz800": {}},
+    "filmmaker_mode_auto": {"nz900_nz800": {}, "nz9_nz8_nz7_np5": {}},
     "gain_blue": {
         "nx": {"value_range": (-255, 0)},
         "nz900_nz800": {"value_range": (-255, 0)},
@@ -665,9 +667,9 @@ VARIANTS: dict[str, dict[str, dict[str, Any]]] = {
                 ("7", "user6", None, True),
                 ("8", "frame_adapt_hdr", None, True),
                 ("9", "pana_pq", None, True),
-                ("F", "last_setting", None, True),
                 ("C", "frame_adapt_hdr2", None, True),
                 ("D", "frame_adapt_hdr3", None, True),
+                ("F", "last_setting", None, True),
             )
         },
     },
@@ -826,7 +828,10 @@ VARIANTS: dict[str, dict[str, dict[str, Any]]] = {
             )
         },
     },
-    "ld_current": {"nz900_nz800": {"value_range": (109, 219)}},
+    "ld_current": {
+        "nz900_nz800": {"value_range": (109, 219)},
+        "nz9_nz8_nz7_np5": {"models": ("B5A1", "B5A2", "B5A3"), "value_range": (109, 219)},
+    },
     "lens_aperture": {
         "nx": {"value_range": (-15, 0)},
         "nz900_nz800": {"value_range": (-15, 0)},

@@ -97,6 +97,28 @@ def test_source_table_follows_the_family() -> None:
     assert len(source.readable_keys("A2B1")) == 47
 
 
+def test_nz9_family_follows_ver_1_5() -> None:
+    """What the Ver. 1.5 document for the NZ9 family [SPEC] adds to [CMD21]."""
+    picture = lookup("picture_mode")
+    assert picture.decode(b"17", "B5A1") == "filmmaker"
+    assert picture.decode(b"19", "B5B1") == "frame_adapt_hdr3"
+    assert lookup("hdr10_picture_mode").decode(b"D", "B5A2") == "frame_adapt_hdr3"
+    assert lookup("dynamic_control").encode("mode3", "B5A1") == b"3"
+    graphic = lookup("graphic_mode")
+    assert graphic.encode("high_res2", "B5A1") == b"2"
+    assert graphic.decode(b"F", "B5A1") == "off"
+    with pytest.raises(JvcUnsupportedError):
+        graphic.encode("off", "B5A1")  # reference only [SPEC Table 4-34]
+    assert lookup("hdr_level").decode(b"6", "B5A1") == "auto_wide"
+    assert lookup("theater_optimizer_level").decode(b"6", "B5A1") == "auto_wide"
+    assert lookup("filmmaker_mode_auto").supports(Family.NZ9_NZ8_NZ7_NP5, "B5B1")
+    # LD Current Value: NZ9/NZ8/NZ7 only, with the LD power presets' span [SPEC Tables 4-18, 4-31].
+    current = lookup("ld_current")
+    assert current.supports(Family.NZ9_NZ8_NZ7_NP5, "B5A3")
+    assert not current.supports(Family.NZ9_NZ8_NZ7_NP5, "B5B1")
+    assert current.range_for("B5A1") == (109, 219)
+
+
 def test_lookup_by_key_or_code() -> None:
     assert lookup("picture_mode") is lookup("PMPM")
     assert lookup("PMLL").key == "low_latency"
@@ -147,8 +169,6 @@ def test_support_follows_the_model() -> None:
     for code, last in (("B5A1", 203), ("A2B1", 172)):
         modes = {int(key.removeprefix("mode_")) for key in screen.option_keys(code)}
         assert modes == set(range(last + 1)) - {119}, code
-    # The NZ9 family's later values are in [SPEC] Ver. 1.5 and pyjvcprojector [LIB].
-    assert "auto_wide" in lookup("theater_optimizer_level").option_keys("B5A1")
     # Russian is in [CMD21] and [CMD18] but not [CMD24].
     language = lookup("language")
     assert "ru" not in language.option_keys("D8A2")

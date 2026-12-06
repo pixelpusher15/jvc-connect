@@ -20,7 +20,9 @@ repo = docs.parent.parent
 FAMILIES = {
     "nz900_nz800": "[CMD25] JVC External Command Communication Specification Ver. 2.0, 8 Oct 2025; manual B5A-4578-21",
     "nz9_nz8_nz7_np5": "[CMD21] JVC External Command Communication Specification Ver. 1.0, 27 Jul 2021;"
-    " manual B5A-3961-41",
+    " manual B5A-3961-41.\n"
+    "  [SPEC] Ver. 1.5, 2 Nov 2023 for what it adds: LD Current Value, FILMMAKER MODE Setting, picture\n"
+    "  modes 17-19 and the other values of later firmware",
     "nx": "[CMD18] JVC External Command Communication Specification Ver. 1.2, 9 Oct 2018; manual B5A-2809-71.\n"
     "  Content type, HDR level and processing, HDR10/SDR/HLG picture modes, Theater Optimizer, and picture\n"
     "  modes 0B and 16, colour profiles 12, 22 and 24-26, HDR value 3, anamorphic D, installation memory\n"
@@ -48,27 +50,11 @@ DROP_OPTIONS: dict[tuple[str, str], set[str]] = {}
 # gives as 12 and 22 [LIB CS20191]. Its Factory Reset text (p.71) still says "Custom1 to Custom6": check on
 # hardware.
 RELABEL = {("nx", "color_profile"): {"12": "pana_pq_hl", "22": "pana_pq_bl"}}
-# Values added from pyjvcprojector 2.0 (CS20221) [LIB] for NZ9-family firmware newer than [CMD21]. The NZ9
-# manual names these modes (FILMMAKER MODE and Frame Adapt HDR2/3 p.41, Dynamic CTRL Mode 3 p.66,
-# Graphic Mode High-res 2 p.74). The Ver. 1.5 document for the NZ9 family [SPEC] has the same codes:
-# picture modes 17-19 (docs/PROTOCOL.md 7.2), Dynamic CTRL 3 Mode3 (Table 4-26), Graphic mode 2 High-res2
-# and F Off (Table 4-34), HDR level 6 Auto(Wide) (Table 4-35), Theater Optimizer level 6 Auto(Wide)
-# (Table 4-38). As (code, key, models, writable).
-EXTRA_OPTIONS = {
-    ("nz9_nz8_nz7_np5", "picture_mode"): (
-        ("17", "filmmaker", None, True),
-        ("18", "frame_adapt_hdr2", None, True),
-        ("19", "frame_adapt_hdr3", None, True),
-    ),
-    ("nz9_nz8_nz7_np5", "hdr10_picture_mode"): (
-        ("C", "frame_adapt_hdr2", None, True),
-        ("D", "frame_adapt_hdr3", None, True),
-    ),
-    ("nz9_nz8_nz7_np5", "dynamic_control"): (("3", "mode3", None, True),),
-    ("nz9_nz8_nz7_np5", "graphic_mode"): (("2", "high_res2", None, True), ("F", "off", None, False)),
-    ("nz9_nz8_nz7_np5", "hdr_level"): (("6", "auto_wide", None, True),),
-    ("nz9_nz8_nz7_np5", "theater_optimizer_level"): (("6", "auto_wide", None, True),),
-}
+# Values added to a family's own table, as (code, key, models, writable). None now: the NZ9-family values
+# once taken from pyjvcprojector 2.0 (CS20221) [LIB] (picture modes 17-19, HDR10 picture modes C/D, Dynamic
+# CTRL Mode3, Graphic mode High-res2 and Off, HDR level and Theater Optimizer level Auto(Wide)) are in the
+# Ver. 1.5 document [SPEC] and transcribed from it.
+EXTRA_OPTIONS: dict[tuple[str, str], tuple[tuple[str, str, tuple[str, ...] | None, bool], ...]] = {}
 # Same as the NZ700/NZ500. Power: [CMD21] and [CMD18] call status 3 "Reserved", but the NZ500, whose
 # document calls it "Sequence of power-on", reports 3 while warming [CMD24; CAP], and pyjvcprojector reads
 # 3 as warming on every model [LIB].
@@ -89,10 +75,15 @@ SCREENS_UP_TO = {"nz9_nz8_nz7_np5": 203, "nx": 172}
 # so every model restriction there covers its B2A twin too.
 TWINS = {"A2B1": "B2A1", "A2B2": "B2A2", "A2B3": "B2A3"}
 # The NZ900/NZ800 document has the same LD power presets as the NZ500 (Low 109, Mid 160, High 219)
-# [CMD25 Table 4-30], which is where the NZ500 range comes from [CMD24 Table 3-28].
+# [CMD25 Table 4-30], which is where the NZ500 range comes from [CMD24 Table 3-28]. The Ver. 1.5 document
+# for the NZ9 family adds LD Current Value (PMCV) with no range and gives the same presets [SPEC Table 4-31].
 # The NX manual gives Aperture no range (p.50); the maintainer confirmed the NX uses the same -15..0 as the other
 # families [OWNER 2026-12-03].
-RANGE = {("nz900_nz800", "ld_current"): (109, 219), ("nx", "lens_aperture"): (-15, 0)}
+RANGE = {
+    ("nz900_nz800", "ld_current"): (109, 219),
+    ("nz9_nz8_nz7_np5", "ld_current"): (109, 219),
+    ("nx", "lens_aperture"): (-15, 0),
+}
 
 sys.path.insert(0, str(repo / "lib"))
 from pyjvclink.commands import _COMMANDS  # noqa: E402  (the NZ700/NZ500 table, before other families)

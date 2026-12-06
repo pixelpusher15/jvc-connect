@@ -269,13 +269,15 @@ Updated 2026-12-05.
   - The NZ900/NZ800 trigger output runs to Inst. 10; the transcription had stopped at a page break at Inst. 5 \[CMD25 Table 4-72 pp.41–42\].
   - HDR level offers Low/Mid/High in HDR Vivid (mode `19`) on the NZ900/NZ800, as in HDR10+ \[CMD25 Table 4-34; MAN-NZ900\].
   - Stale text: the NP5 aperture and the screen and NX aperture exclusions in §7a, the old libraries' "no gain support", and which NX values come from pyjvcprojector.
-  - Left as the documents have them, with a note: NZ7 colour temperature Custom1 (\[CMD21\] marks it absent, the manual doesn't), NX colour profiles `12`/`22` and `24`. Can't be checked here: anything tagged only \[SPEC\] (Ver. 1.5 isn't on this computer), the pyjvcprojector values, the remote key codes.
+  - Left as the documents have them, with a note: NZ7 colour temperature Custom1 (\[CMD21\] marks it absent, the manual doesn't), NX colour profiles `12`/`22` and `24`. Can't be checked here: the pyjvcprojector values for the NX, the remote key codes.
+  - \[SPEC\] Ver. 1.5 (2023, NZ9 family) was found the same day and checked the same way. Everything tagged only \[SPEC\] matches it. It confirms the NZ9-family values that rested on pyjvcprojector (picture modes `17`–`19`, HDR10 picture modes `C`/`D`, Dynamic CTRL Mode3, Graphic mode High-res2 and Off, HDR level and Theater Optimizer level Auto(Wide)), which the transcription now takes from it. It adds LD Current Value (`PMCV`, NZ9/NZ8/NZ7, 109..219 from its LD power presets) and the FILMMAKER MODE setting (`ISFS`, all four), which the NZ9 family now has.
 
 **Found since milestone 1, still open**
 
 - [x] Does the NZ500 accept writes to `PMCV` (LD current) and `PMBK` (Deep Black)? Both are writable in the library per \[CMD24\]. `PMCV` 164 read back live; a `PMBK` write still needs an HDR source to try.
 - [x] Value tables for `PMGT`, `PMGC`, `INNA` and `INP2` on the NZ500: from \[CMD24\] Tables 3-23, 3-24 and 3-51, and \[MAN\] for the pixel adjust pattern; writes read back live.
-- [ ] The v1.5 NZ9/8/7/NP5 command specification and the per-model key code specifications (see `docs/specs/README.md`).
+- [x] The v1.5 NZ9/8/7/NP5 command specification: found 2026-12-05 and checked (see Progress).
+- [ ] The per-model key code specifications (see `docs/specs/README.md`).
 
 ## Open questions and handoff notes
 

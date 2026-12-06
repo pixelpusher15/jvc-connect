@@ -786,12 +786,33 @@
      "label": "Pana PQ",
      "only_models": null,
      "read_only": false
+    },
+    {
+     "code": "17",
+     "key": "filmmaker",
+     "label": "FILMMAKER MODE",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "18",
+     "key": "frame_adapt_hdr2",
+     "label": "Frame Adapt HDR 2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "19",
+     "key": "frame_adapt_hdr3",
+     "label": "Frame Adapt HDR 3",
+     "only_models": null,
+     "read_only": false
     }
    ],
    "value_range": null,
    "range_source": "",
    "doc": "Table 4-18 ADJUSTMENT CMD SUB row 'P' 'M' 'P' 'M' (Special 4), p.26; Table 4-19 PICTURE MODE CMD DATA, p.31",
-   "notes": "Film '00' marked '-' for NZ7 and NP5. No FILMMAKER MODE ('17'), Frame Adapt HDR 2 ('18') or Vivid ('1B') in this document. The manual (p.41) also lists FILMMAKER MODE and Frame Adapt HDR 1 to 3 (later firmware), but this command document gives no codes for them."
+   "notes": "Film '00' marked '-' for NZ7 and NP5. No FILMMAKER MODE ('17'), Frame Adapt HDR 2 ('18') or Vivid ('1B') in this document. The manual (p.41) also lists FILMMAKER MODE and Frame Adapt HDR 1 to 3 (later firmware), but this command document gives no codes for them. [SPEC] Ver. 1.5, 2 Nov 2023 Table 4-19 p.31 adds 17 FILMMAKER MODE, 18 Frame Adapt HDR2 and 19 Frame Adapt HDR3 on all four models, and calls 0B Frame Adapt HDR1."
   },
   "color_profile": {
    "supported": true,
@@ -2091,16 +2112,20 @@
    "value_range": null,
    "range_source": "",
    "doc": "Table 4-18 ADJUSTMENT CMD SUB row 'P' 'M' 'L' 'P' LD Power / Lamp Power, p.27; Table 4-31 LD POWER / LAMP POWER CMD DATA, p.34",
-   "notes": "Codes match the library's low/high/mid, but '2' Mid is 'only for LD Power'. Manual p.62/65: 'LD Power' is on NZ9/NZ8/NZ7 (laser) and 'Lamp Power' (Low/High) on NP5, so Mid is limited to B5A1/B5A2/B5A3. Note: the manual (later firmware) describes LD Power as 'Setting range: 0 to 100' (p.65), which this command document does not cover; the command document only defines Low/High/Mid."
+   "notes": "Codes match the library's low/high/mid, but '2' Mid is 'only for LD Power'. Manual p.62/65: 'LD Power' is on NZ9/NZ8/NZ7 (laser) and 'Lamp Power' (Low/High) on NP5, so Mid is limited to B5A1/B5A2/B5A3. Note: the manual (later firmware) describes LD Power as 'Setting range: 0 to 100' (p.65), which this command document does not cover; the command document only defines Low/High/Mid. [SPEC] Ver. 1.5, 2 Nov 2023 splits the table: 4-31 LD Power 0=109, 1=219, 2=160, 4-32 Lamp Power Low/High/Mid (only for LD Power); note (*8): from v3.00 LD Power sets the current value corresponding to Low/Mid/High."
   },
   "ld_current": {
-   "supported": false,
-   "only_models": null,
+   "supported": true,
+   "only_models": [
+    "B5A1",
+    "B5A2",
+    "B5A3"
+   ],
    "options": null,
    "value_range": null,
    "range_source": "",
-   "doc": "not found: PMCV is absent from Table 4-18 (p.26-28) and the rest of cmd21.txt",
-   "notes": "Manual p.65 shows an LD Power 0-100 range, but this command document has no PMCV."
+   "doc": "[SPEC] Ver. 1.5, 2 Nov 2023: Table 4-18 ADJUSTMENT CMD SUB row 'P' 'M' 'C' 'V' LD Current Value (Numeric), p.27, marked '-' for NP5",
+   "notes": "Not in [CMD21]; added in Ver. 1.5. No range in the document: the generator uses the LD power presets' span 109..219 ([SPEC] Table 4-31, as on the NZ900/NZ800 and NZ500). Manual p.65 shows LD Power 0-100, a different scale."
   },
   "lens_aperture": {
    "supported": true,
@@ -2142,12 +2167,19 @@
      "label": "Mode2",
      "only_models": null,
      "read_only": false
+    },
+    {
+     "code": "3",
+     "key": "mode3",
+     "label": "Mode3",
+     "only_models": null,
+     "read_only": false
     }
    ],
    "value_range": null,
    "range_source": "",
    "doc": "Table 4-18 ADJUSTMENT CMD SUB row 'P' 'M' 'D' 'C' Dynamic CTRL switch, p.26; Table 4-26 DYNAMIC CTRL CMD DATA, p.33",
-   "notes": "Marked '-' for NP5 in Table 4-18 and in every row of Table 4-26. Values differ from library (Off/Mode1/Mode2 vs Off/Low/High/Balanced). Manual p.66 also lists 'Mode 3', which has no code in this document."
+   "notes": "Marked '-' for NP5 in Table 4-18 and in every row of Table 4-26. Values differ from library (Off/Mode1/Mode2 vs Off/Low/High/Balanced). Manual p.66 also lists 'Mode 3', which has no code in this document. [SPEC] Ver. 1.5, 2 Nov 2023 Table 4-26 p.33 adds 3 Mode3, also not on the NP5."
   },
   "deep_black": {
    "supported": false,
@@ -2213,12 +2245,26 @@
      "label": "High-res",
      "only_models": null,
      "read_only": false
+    },
+    {
+     "code": "2",
+     "key": "high_res2",
+     "label": "High-res2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "F",
+     "key": "off",
+     "label": "Off",
+     "only_models": null,
+     "read_only": true
     }
    ],
    "value_range": null,
    "range_source": "",
    "doc": "Table 4-18 ADJUSTMENT CMD SUB row 'P' 'M' 'G' 'M', p.27; Table 4-33 GRAPHIC MODE CMD DATA, p.34",
-   "notes": "Labels differ from the library (High/Low/Off). Manual p.74 lists Standard / High-res 1 / High-res 2 (later firmware); this command document defines only '0' Standard and '1' High-res."
+   "notes": "Labels differ from the library (High/Low/Off). Manual p.74 lists Standard / High-res 1 / High-res 2 (later firmware); this command document defines only '0' Standard and '1' High-res. [SPEC] Ver. 1.5, 2 Nov 2023 Table 4-34 pp.34-35 adds 2 High-res2 and F Off, which is 'valid only for reference when Picture Mode is FILMMAKER MODE (Operation is invalid)'."
   },
   "enhance": {
    "supported": true,
@@ -2248,7 +2294,7 @@
     {
      "code": "0",
      "key": "auto",
-     "label": "Auto",
+     "label": "Auto(Normal)",
      "only_models": null,
      "read_only": false
     },
@@ -2286,12 +2332,19 @@
      "label": "2",
      "only_models": null,
      "read_only": false
+    },
+    {
+     "code": "6",
+     "key": "auto_wide",
+     "label": "Auto(Wide)",
+     "only_models": null,
+     "read_only": false
     }
    ],
    "value_range": null,
    "range_source": "",
    "doc": "Table 4-18 ADJUSTMENT CMD SUB row 'P' 'M' 'H' 'L' HDR Level, p.27; Table 4-34 HDR Level CMD DATA, p.34",
-   "notes": "No '6' Auto(Wide), and no HDR10+ Low/Mid/High column. Manual p.72-73 ('HDR Quantizer') also shows Auto (Wide) and High/Mid/Low for HDR10+, which this command document does not encode."
+   "notes": "No '6' Auto(Wide), and no HDR10+ Low/Mid/High column. Manual p.72-73 ('HDR Quantizer') also shows Auto (Wide) and High/Mid/Low for HDR10+, which this command document does not encode. [SPEC] Ver. 1.5, 2 Nov 2023 Table 4-35 p.35 adds 6 Auto(Wide) and calls 0 Auto(Normal); it still has no HDR10+ column, so the manual's High/Mid/Low for HDR10+ has no code here."
   },
   "hdr_processing": {
    "supported": true,
@@ -2462,6 +2515,20 @@
      "read_only": false
     },
     {
+     "code": "C",
+     "key": "frame_adapt_hdr2",
+     "label": "Frame Adapt HDR 2",
+     "only_models": null,
+     "read_only": false
+    },
+    {
+     "code": "D",
+     "key": "frame_adapt_hdr3",
+     "label": "Frame Adapt HDR 3",
+     "only_models": null,
+     "read_only": false
+    },
+    {
      "code": "F",
      "key": "last_setting",
      "label": "Last Setting",
@@ -2472,7 +2539,7 @@
    "value_range": null,
    "range_source": "",
    "doc": "Table 4-18 ADJUSTMENT CMD SUB row 'I' 'S' 'H' 'D', p.27; Table 4-47 HDR10 PICTURE MODE CMD DATA, p.37",
-   "notes": "Differs from library (HDR1/HDR2/Frame Adapt HDR 2). Manual p.76 also lists Frame Adapt HDR 1 to 3 (later firmware), not encoded here."
+   "notes": "Differs from library (HDR1/HDR2/Frame Adapt HDR 2). Manual p.76 also lists Frame Adapt HDR 1 to 3 (later firmware), not encoded here. [SPEC] Ver. 1.5, 2 Nov 2023 Table 4-48 p.37 adds C Frame Adapt HDR2 and D Frame Adapt HDR3."
   },
   "sdr_picture_mode": {
    "supported": true,
@@ -2537,13 +2604,13 @@
    "notes": "Differs from library (SDR1/SDR2/Vivid). '9' Film is labelled 'for NZ9, NZ8'."
   },
   "filmmaker_mode_auto": {
-   "supported": false,
+   "supported": true,
    "only_models": null,
    "options": null,
    "value_range": null,
    "range_source": "",
-   "doc": "not found: ISFS is absent from Table 4-18 (p.26-28) and the rest of cmd21.txt",
-   "notes": "Manual p.77 has a FILMMAKER MODE Auto/Manual setting (later firmware), but this command document has no code for it."
+   "doc": "[SPEC] Ver. 1.5, 2 Nov 2023: Table 4-18 row 'I' 'S' 'F' 'S' FILMMAKER MODE Setting, p.27; Table 4-52 FILMMAKER MODE Setting CMD DATA, p.38",
+   "notes": "Not in [CMD21]; added in Ver. 1.5, all four models. 0 Manual, 1 Auto: same as the library. Manual p.77."
   },
   "lens_image_pattern": {
    "supported": true,
@@ -3126,7 +3193,7 @@
     {
      "code": "0",
      "key": "auto",
-     "label": "Auto",
+     "label": "Auto(Normal)",
      "only_models": null,
      "read_only": false
     },
@@ -3164,12 +3231,19 @@
      "label": "2",
      "only_models": null,
      "read_only": false
+    },
+    {
+     "code": "6",
+     "key": "auto_wide",
+     "label": "Auto(Wide)",
+     "only_models": null,
+     "read_only": false
     }
    ],
    "value_range": null,
    "range_source": "",
    "doc": "Table 4-18 ADJUSTMENT CMD SUB row 'P' 'M' 'N' 'L' Theater Optimizer Level, p.27; Table 4-38 THEATER OPTIMIZER LEVEL CMD DATA, p.35",
-   "notes": "Manual p.72 describes this under 'HDR Quantizer' with Theater Optimizer On: Auto (Normal), Auto (Wide), -2 to 2; Auto (Wide) has no code here."
+   "notes": "Manual p.72 describes this under 'HDR Quantizer' with Theater Optimizer On: Auto (Normal), Auto (Wide), -2 to 2; Auto (Wide) has no code here. [SPEC] Ver. 1.5, 2 Nov 2023 Table 4-39 p.35 adds 6 Auto(Wide)."
   },
   {
    "key": "theater_optimizer_processing",

@@ -107,6 +107,34 @@ async def test_nz900_hdr_vivid_levels(hass: HomeAssistant, loaded: MockConfigEnt
     assert fake.state["PMHL"] == "2"
 
 
+@pytest.mark.parametrize(("model_code", "extra_state"), [("B5A1", {"PMPM": "17", "PMGM": "F"})])
+async def test_nz9_ver_1_5(hass: HomeAssistant, loaded: MockConfigEntry, fake: FakeProjector) -> None:
+    # What the Ver. 1.5 document adds for the NZ9 family [SPEC]: FILMMAKER MODE (17), Graphic mode Off
+    # (reference only), the FILMMAKER MODE setting, and LD Current Value on the NZ9/NZ8/NZ7.
+    prefix = "jvc_dla_nz9"
+    assert state(hass, f"select.{prefix}_picture_mode") == "filmmaker"
+    assert {"frame_adapt_hdr2", "frame_adapt_hdr3"} <= set(options(hass, f"select.{prefix}_picture_mode"))
+    graphic = f"select.{prefix}_graphic_mode"
+    assert state(hass, graphic) == "off"  # shown while reported, offered only then
+    await hass.services.async_call(
+        "select", "select_option", {"entity_id": graphic, "option": "high_res2"}, blocking=True
+    )
+    assert fake.state["PMGM"] == "2"
+    assert options(hass, graphic) == ["standard", "high_res", "high_res2"]
+    assert state(hass, f"select.{prefix}_filmmaker_mode_auto") == "auto"
+    assert state(hass, f"number.{prefix}_ld_power") == "100"
+    await hass.services.async_call(
+        "number", "set_value", {"entity_id": f"number.{prefix}_ld_power", "value": 0}, blocking=True
+    )
+    assert fake.state["PMCV"] == "006D"  # 109, the Low preset [SPEC Table 4-31]
+
+
+@pytest.mark.parametrize(("model_code", "extra_state"), [("B5B1", {})])
+async def test_np5_has_no_ld_current(hass: HomeAssistant, loaded: MockConfigEntry) -> None:
+    # PMCV is marked "-" for the NP5 [SPEC Table 4-18].
+    assert er.async_get(hass).async_get("number.jvc_dla_np5_ld_power") is None
+
+
 @pytest.mark.parametrize(("model_code", "extra_state"), [("A2B1", {"PMLP": "0", "PMUS": "1", "PMPM": "06"})])
 async def test_nx9(hass: HomeAssistant, loaded: MockConfigEntry) -> None:
     prefix = "jvc_dla_nx9"
