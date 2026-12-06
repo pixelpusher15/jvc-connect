@@ -145,6 +145,21 @@ async def test_reauth(hass: HomeAssistant, fake: FakeProjector) -> None:
     assert existing.data[CONF_PASSWORD] == PASSWORD
 
 
+async def test_reauth_against_another_projector_is_refused(hass: HomeAssistant, fake: FakeProjector) -> None:
+    # The address now belongs to a different projector: its password mustn't be stored for this one.
+    existing = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id="11:22:33:44:55:66",
+        data={CONF_HOST: "127.0.0.1", CONF_PORT: fake.port, CONF_PASSWORD: "old-password"},  # type: ignore[attr-defined]
+    )
+    existing.add_to_hass(hass)
+    result = await existing.start_reauth_flow(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_PASSWORD: PASSWORD})
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "wrong_device"
+    assert existing.data[CONF_PASSWORD] == "old-password"
+
+
 async def test_reconfigure_keeps_the_stored_password(hass: HomeAssistant, fake: FakeProjector) -> None:
     # Changing only the address used to fail with invalid_auth: the blank password was checked.
     existing = MockConfigEntry(

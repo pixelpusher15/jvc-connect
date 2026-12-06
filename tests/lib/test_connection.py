@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import dataclasses
+import hashlib
+from collections.abc import Awaitable, Callable
 
 import pytest
 from conftest import FAST_TIMING, Factory
@@ -14,6 +16,7 @@ from pyjvclink import (
     JvcConnectionError,
     JvcNoAckError,
     JvcNoReplyError,
+    JvcProtocolError,
 )
 from pyjvclink.connection import AuthMode
 
@@ -35,6 +38,23 @@ async def test_plain_auth_is_the_fallback_for_2021_models(make: Factory) -> None
 async def test_no_password(make: Factory) -> None:
     _, client = await make(password=None, auth="none")
     assert client.connection.auth_mode is AuthMode.NONE
+
+
+async def test_pre_hashed_password(make: Factory) -> None:
+    # The README offers pasting the 64-character SHA-256 hash instead of the password.
+    hashed = hashlib.sha256(b"test-passwordJVCKWPJ").hexdigest()
+    fake, client = await make(password=hashed)
+    assert client.connection.auth_mode is AuthMode.HASH
+    assert fake.connections == 1
+
+
+async def test_pre_hashed_password_is_not_sent_plain(make: Factory) -> None:
+    # A hash can't be the 2021 models' plain password, so it isn't tried as one.
+    hashed = hashlib.sha256(b"test-passwordJVCKWPJ").hexdigest()
+    fake, client = await make(password=hashed, auth="plain", connect=False)
+    with pytest.raises(JvcAuthError):
+        await client.connect()
+    assert fake.connections == 1
 
 
 async def test_wrong_password(make: Factory) -> None:
@@ -199,6 +219,64 @@ async def test_a_server_that_never_greets_is_closed() -> None:
     with pytest.raises(JvcConnectionError):
         await client.connect()
     await asyncio.wait_for(closed.wait(), 1.0)
+    server.close()
+    await server.wait_closed()
+
+
+async def serve(handle: Callable[[asyncio.StreamReader, asyncio.StreamWriter], Awaitable[None]]) -> asyncio.Server:
+    return await asyncio.start_server(handle, "127.0.0.1", 0)
+
+
+async def test_something_else_on_the_port_is_refused() -> None:
+    # A device that isn't a JVC projector (discovery probes every JVC KENWOOD address) greets otherwise.
+    from conftest import FAST_TIMEOUTS
+
+    from pyjvclink import JvcProjector
+
+    closed = asyncio.Event()
+
+    async def handle(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+        writer.write(b"HELLO")
+        await writer.drain()
+        await reader.read()
+        closed.set()
+        writer.close()
+
+    server = await serve(handle)
+    client = JvcProjector(
+        "127.0.0.1", server.sockets[0].getsockname()[1], "pw", timing=FAST_TIMING, timeouts=FAST_TIMEOUTS
+    )
+    with pytest.raises(JvcProtocolError):
+        await client.connect()
+    await asyncio.wait_for(closed.wait(), 1.0)
+    server.close()
+    await server.wait_closed()
+
+
+async def test_stray_frames_before_the_reply_are_skipped() -> None:
+    # A late ACK of another command, or noise, mustn't be taken for this request's ACK or reply.
+    from conftest import FAST_TIMEOUTS
+
+    from pyjvclink import JvcProjector
+
+    async def handle(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+        writer.write(b"PJ_OK")
+        await reader.read(5)
+        writer.write(b"PJACK")
+        await reader.readuntil(b"\n")
+        writer.write(b"\x06\x89\x01PW\n" + b"junk\n" + b"\x06\x89\x01MD\n" + b"@\x89\x01PW1\n")
+        writer.write(b"@\x89\x01MDILAFPJ -- D8A2\n")
+        await writer.drain()
+        await reader.read()
+        writer.close()
+
+    server = await serve(handle)
+    client = JvcProjector(
+        "127.0.0.1", server.sockets[0].getsockname()[1], None, timing=FAST_TIMING, timeouts=FAST_TIMEOUTS
+    )
+    model = await client.connect()
+    assert model.code == "D8A2"
+    await client.close()
     server.close()
     await server.wait_closed()
 

@@ -169,8 +169,11 @@ class JvcConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             data = {**entry.data, CONF_PASSWORD: user_input.get(CONF_PASSWORD)}
-            errors, _, _ = await _validate(data)
+            errors, _, mac = await _validate(data)
             if not errors:
+                # The address may now belong to another projector; its password isn't this one's.
+                await self.async_set_unique_id(mac)
+                self._abort_if_unique_id_mismatch(reason="wrong_device")
                 return self.async_update_reload_and_abort(entry, data_updates={CONF_PASSWORD: data[CONF_PASSWORD]})
         return self.async_show_form(
             step_id="reauth_confirm",

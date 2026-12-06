@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from unittest.mock import patch
+
 import pytest
 from fake_projector import FakeProjector
 from homeassistant.const import STATE_UNAVAILABLE
@@ -161,6 +163,48 @@ async def test_installation_memory(hass: HomeAssistant, loaded: MockConfigEntry,
         "button", "press", {"entity_id": "button.jvc_dla_nz500_installation_memory_2"}, blocking=True
     )
     assert b"!\x89\x01INML1\n" in fake.received
+
+
+async def test_installation_memory_rereads_what_it_changes(
+    hass: HomeAssistant, loaded: MockConfigEntry, fake: FakeProjector
+) -> None:
+    # A memory holds the mask, aspect, anamorphic and the rest [MAN]: loading one changes them all.
+    assert state(hass, "switch", "mask") == "off"
+    fake.state["ISMA"] = "1"
+    fake.state["ISAS"] = "4"
+    await hass.services.async_call(
+        "button", "press", {"entity_id": "button.jvc_dla_nz500_installation_memory_2"}, blocking=True
+    )
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert state(hass, "switch", "mask") == "on"
+    assert state(hass, "select", "aspect") == "native"
+
+
+async def test_a_write_during_a_poll_is_kept(hass: HomeAssistant, loaded: MockConfigEntry, fake: FakeProjector) -> None:
+    coordinator = loaded.runtime_data.coordinator
+    client = coordinator.client
+    read = client.get
+    wrote = False
+
+    async def get_and_write(command: str) -> object:
+        # The write lands while the poll is under way, after it has copied the last values.
+        nonlocal wrote
+        if command == "picture_mode" and not wrote:
+            wrote = True
+            await hass.services.async_call(
+                "number", "set_value", {"entity_id": entity("number", "contrast"), "value": 5}, blocking=True
+            )
+        return await read(command)
+
+    # This poll's share of the slow settings is brightness alone, so contrast isn't read again after the write.
+    coordinator._queue.clear()
+    coordinator._queue.append("brightness")
+    with patch.object(client, "get", get_and_write):
+        await poll(hass, loaded)
+    assert wrote
+    assert fake.state["PMCN"] == "0005"
+    assert coordinator.data.values["contrast"] == 5
+    assert state(hass, "number", "contrast") == "5"
 
 
 async def test_slow_settings_are_read_a_few_at_a_time(

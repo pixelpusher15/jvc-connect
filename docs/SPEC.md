@@ -260,6 +260,12 @@ Updated 2026-12-05.
 - **Privacy pass, 2026-12-05.** No password, password hash, IP or full MAC is in the tree or any commit, and no JVC PDF was ever committed. Removed the SSH and backup details, the dashboard card's history and the maintainer's household entities from SPEC.md and PARITY.md; the README gained a migration section. The repo was renamed `pixelpusher15/jvc-connect`. Still to do when going public: tag a release, and the HACS job switches itself on.
 - **Milestone 5: discovery, 2026-12-05.** DHCP discovery for MAC addresses starting `E0DADC`, JVC KENWOOD's OUI \[OUI\] and the NZ500's prefix \[LIVE\], and for projectors already set up (`registered_devices`), which updates a moved projector's address. A discovered device must greet on port 20554 before it is offered; a password it needs is asked for on the confirm step. No options flow: HA's appropriate-polling rule says the polling interval is not a config-flow field. Not tried live: the NZ500 is already set up, so on the maintainer's HA discovery can only update its address.
 
+- **Soundness review, 2026-12-05** (branch `claude/review-soundness-2-0f20e6`), after going public. Fixed:
+  - A write that finished while a poll was under way was lost when the poll ended: the poll had copied the values before the write, so the coordinator went back to the old value until the setting's turn to be read came round again (up to a minute for the slower settings). Writes made during a poll now win over it.
+  - Loading an installation memory now reads every setting again, since it changes the mask, aspect, anamorphic, screen and the rest, most of which are read one per poll.
+  - Reauthentication checks the MAC address, as reconfigure does, so a password for another projector now at the same address isn't stored.
+  - Tests for the pre-hashed password the README offers, a device that greets with something other than `PJ_OK`, and stray frames ahead of a reply.
+
 **Found since milestone 1, still open**
 
 - [x] Does the NZ500 accept writes to `PMCV` (LD current) and `PMBK` (Deep Black)? Both are writable in the library per \[CMD24\]. `PMCV` 164 read back live; a `PMBK` write still needs an HDR source to try.

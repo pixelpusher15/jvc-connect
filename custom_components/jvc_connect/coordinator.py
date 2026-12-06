@@ -81,6 +81,9 @@ def picture_mode_for_name(client: JvcProjector, key: str) -> str | None:
 
 # Changing one of these changes other settings with it.
 WIDE_WRITES = frozenset({"picture_mode", "content_type", "input", "color_temperature", "gamma_table"})
+# Loading an installation memory changes the lens, mask, anamorphic, screen, style, keystone, pixel adjust and
+# aspect together [MAN; CMD24 Table 3-49], most of which are otherwise read one per poll.
+READ_ALL_WRITES = frozenset({"installation_mode"})
 # Settings that only apply while another setting has certain values. Colour temperature
 # correction picks the preset a custom colour temperature starts from; the NZ500 ACKed it
 # without answering while colour temperature was 6500K or High Bright [CAP].
@@ -142,6 +145,9 @@ class JvcCoordinator(DataUpdateCoordinator[JvcState]):
         self._rare_queue: deque[str] = deque()
         self._read_all = True
         self._read_slow = False
+        # Values written since the current poll began. The poll copied the values before them, and may
+        # have read a setting just before its write, so these win when the poll ends.
+        self._written: dict[str, object] = {}
 
     @callback
     def want(self, keys: Iterable[str], *, rare: bool = False) -> Callable[[], None]:
@@ -169,14 +175,15 @@ class JvcCoordinator(DataUpdateCoordinator[JvcState]):
     async def async_set(self, key: str, value: object) -> None:
         """Write a setting, then show the value the projector reports."""
         actual = await run_command(partial(self.client.set, key, value))
-        if key == "input":
-            self.async_set_updated_data(replace(self.data, input=str(actual)))
-        else:
-            self.async_set_updated_data(replace(self.data, values={**self.data.values, key: actual}))
-        if key in WIDE_WRITES:
-            # Other picture settings follow this one: read them on a poll started now, without
-            # making the caller wait for it.
-            self._read_slow = True
+        self._written[key] = actual
+        self.async_set_updated_data(self._with_writes(self.data, {key: actual}))
+        if key in WIDE_WRITES or key in READ_ALL_WRITES:
+            # Other settings follow this one: read them on a poll started now, without making the
+            # caller wait for it.
+            if key in READ_ALL_WRITES:
+                self._read_all = True
+            else:
+                self._read_slow = True
             self.config_entry.async_create_background_task(
                 self.hass, self.async_request_refresh(), f"{DOMAIN} refresh after {key}"
             )
@@ -192,7 +199,27 @@ class JvcCoordinator(DataUpdateCoordinator[JvcState]):
             self.installation_names[INSTALLATION_NAMES[key]] = actual
         self.async_update_listeners()
 
+    @staticmethod
+    def _with_writes(state: JvcState, written: Mapping[str, object]) -> JvcState:
+        """The state with these written values in it."""
+        if not written:
+            return state
+        values = {key: value for key, value in written.items() if key != "input"}
+        return replace(
+            state,
+            input=str(written["input"]) if "input" in written else state.input,
+            values={**state.values, **values},
+        )
+
     async def _async_update_data(self) -> JvcState:
+        self._written = {}
+        state = await self._poll()
+        if state.power != "on":
+            return state
+        written, self._written = self._written, {}
+        return self._with_writes(state, written)
+
+    async def _poll(self) -> JvcState:
         try:
             power = await self.client.get_power()
         except JvcAuthError as err:
