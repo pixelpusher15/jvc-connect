@@ -50,3 +50,17 @@ get_gamma_curve:
     entity:
       integration: jvc_connect
       domain: remote
+refresh:
+  target:
+    entity:
+      integration: jvc_connect
+  fields:
+    duration:
+      required: false
+      default: 60
+      selector:
+        number:
+          min: 0
+          max: 600
+          step: 1
+          unit_of_measurement: s

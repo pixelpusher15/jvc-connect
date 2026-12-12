@@ -1350,6 +1350,9 @@
     },
     "screen_adjust_off": {
       "message": "Turn on Screen adjust first. The projector ignores the screen while it is off."
+    },
+    "no_settings": {
+      "message": "None of the targeted entities shows a JVC Connect setting."
     }
   },
   "issues": {
@@ -1404,6 +1407,16 @@
     "get_gamma_curve": {
       "name": "Get gamma curve",
       "description": "Reads the red, green and blue curves of the selected Custom gamma table: 256 points each, 0 to 1023 on the NZ500."
+    },
+    "refresh": {
+      "name": "Refresh settings",
+      "description": "Reads the targeted settings from the projector now, then on every poll for the duration, on top of the usual polling. A dashboard calls it while it shows them. The projector must be on.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "How long to keep reading them every poll, in seconds. 0 reads them once."
+        }
+      }
     }
   }
 }

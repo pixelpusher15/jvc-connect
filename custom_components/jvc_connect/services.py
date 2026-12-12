@@ -1,15 +1,23 @@
-"""Actions for JVC Connect, run on the projector's remote entity."""
+"""Actions for JVC Connect. Most run on the projector's remote entity; Refresh settings on its setting entities."""
 
 from __future__ import annotations
 
 import probatio
 from homeassistant.const import Platform
-from homeassistant.core import HomeAssistant, SupportsResponse, callback
-from homeassistant.helpers import service
+from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse, callback
+from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import entity_platform, service
 
 from .const import DOMAIN
+from .coordinator import JvcCoordinator
+from .entity import JvcCommandEntity
 from .pyjvclink import LENS_MOTORS
 from .remote import LENS_MOVE_MAX
+
+# How long Refresh settings keeps its settings read every poll, by default and at most, in seconds.
+REFRESH_DURATION = 60
+REFRESH_DURATION_MAX = 600
 
 
 @callback
@@ -48,3 +56,30 @@ def async_setup_services(hass: HomeAssistant) -> None:
         func="async_get_gamma_curve",
         supports_response=SupportsResponse.ONLY,
     )
+    hass.services.async_register(
+        DOMAIN,
+        "refresh",
+        _async_refresh,
+        schema=cv.make_entity_service_schema(
+            {
+                probatio.Optional("duration", default=REFRESH_DURATION): probatio.All(
+                    probatio.Coerce(float), probatio.Range(min=0, max=REFRESH_DURATION_MAX)
+                ),
+            }
+        ),
+    )
+
+
+async def _async_refresh(call: ServiceCall) -> None:
+    """Read the settings of the targeted entities now, then every poll for the duration."""
+    targets = await service.async_extract_entity_ids(call)
+    keys: dict[JvcCoordinator, set[str]] = {}
+    for platform in entity_platform.async_get_platforms(call.hass, DOMAIN):
+        for entity_id in targets & platform.entities.keys():
+            entity = platform.entities[entity_id]
+            if isinstance(entity, JvcCommandEntity):
+                keys.setdefault(entity.coordinator, set()).update(entity.read_keys)
+    if not keys:
+        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="no_settings")
+    for coordinator, read_keys in keys.items():
+        await coordinator.async_show(read_keys, call.data["duration"])

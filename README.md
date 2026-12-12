@@ -97,7 +97,7 @@ The remote's `remote.send_command` takes key names such as `menu`, `up`, `ok`, `
 
 ### Actions
 
-Each acts on the projector's remote entity.
+Each acts on the projector's remote entity, except `refresh`, which acts on the setting entities themselves.
 
 | Action | What it does |
 | --- | --- |
@@ -105,6 +105,7 @@ Each acts on the projector's remote entity.
 | `jvc_connect.lens_stop` | Stops a move started with `lens_move`. |
 | `jvc_connect.save_installation_memory` | Saves the current lens position, masking and installation settings to memory 1 to 5, replacing what it held. |
 | `jvc_connect.get_gamma_curve` | Returns the red, green and blue curves of the selected Custom gamma table. |
+| `jvc_connect.refresh` | Reads the targeted settings now, then on every poll for the duration (60 s by default, at most 600 s), on top of the usual polling. A dashboard calls it while it shows them, so changes made with the projector's own remote show up within a poll. Up to 12 are read per poll and more take turns; the wait before the next poll shrinks by the time they took, so nothing else is read less often. Nothing is read unless the projector is on. |
 
 Lens moves, the lens step buttons, memory saves and gamma curves are offered on the NZ700/NZ500 family only, the one they were checked on.
 

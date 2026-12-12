@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import logging
 from collections import Counter, deque
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Collection, Iterable, Mapping
 from dataclasses import dataclass, field, replace
+from datetime import timedelta
 from functools import partial
 
 from homeassistant.config_entries import ConfigEntry
@@ -15,7 +16,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .const import DOMAIN, INTERVAL_ACTIVE, INTERVAL_STANDBY
+from .const import DOMAIN, INTERVAL_ACTIVE, INTERVAL_SHORTEST, INTERVAL_STANDBY
 from .helpers import run_command
 from .pyjvclink import (
     Command,
@@ -63,6 +64,9 @@ SIGNAL_KEYS = frozenset(
 SLOW_PER_POLL = 5
 # Installation and setup values rarely change except from Home Assistant, which reads them back.
 RARE_PER_POLL = 1
+# Settings a dashboard shows (the refresh action) are read every poll on top of the rest, up to this many;
+# past it they take turns. About 2 to 4 s of reads at the projector's measured reply times.
+SHOWN_PER_POLL = 12
 
 # Names the projector stores for user picture modes and installation memories [CAP]. Name N belongs
 # to the picture mode with code 0B + N: SDR1..HDR2 on the NZ500, User1..User6 elsewhere [CMD24; CMD25;
@@ -147,9 +151,13 @@ class JvcCoordinator(DataUpdateCoordinator[JvcState]):
         self._rare_queue: deque[str] = deque()
         self._read_all = True
         self._read_slow = False
-        # Values written since the current poll began. The poll copied the values before them, and may
-        # have read a setting just before its write, so these win when the poll ends.
+        # Values written or read since the current poll began. The poll copied the values before them, and
+        # may have read a setting just before its write, so these win when the poll ends.
         self._written: dict[str, object] = {}
+        # Settings a dashboard shows, with the loop time until which they're read every poll.
+        self._shown: dict[str, float] = {}
+        self._shown_queue: deque[str] = deque()
+        self._shown_time: float | None = None  # how long this poll spent on them, None when there were none
 
     @callback
     def want(self, keys: Iterable[str], *, rare: bool = False) -> Callable[[], None]:
@@ -173,6 +181,31 @@ class JvcCoordinator(DataUpdateCoordinator[JvcState]):
         if state is None or state.power != "on":
             return False
         return _answers(command, signal=bool(state.signal), values=values if values is not None else state.values)
+
+    async def async_show(self, keys: Collection[str], seconds: float) -> None:
+        """Read these settings now, then every poll for `seconds`: a dashboard is showing them.
+
+        Settings already being read every poll aren't read again now. Nothing is read outside "on".
+        """
+        now = self.hass.loop.time()
+        new = [key for key in keys if self._shown.get(key, 0.0) <= now]
+        for key in keys:
+            self._shown[key] = max(self._shown.get(key, 0.0), now + seconds)
+        state = self.data
+        if state is None or state.power != "on":
+            return
+        values = dict(state.values)
+        fresh: dict[str, object] = {}
+        for key in new:
+            if key in FAST_KEYS or key not in self._wanted or not self.client.supports(key):
+                continue  # read every poll anyway, or not read at all
+            fresh[key] = values[key] = await self._read(key, state, values)
+        if not fresh:
+            return
+        # A poll that is under way copied the values before these. Publish without rescheduling it.
+        self._written.update(fresh)
+        self.data = self._with_writes(self.data, fresh)
+        self.async_update_listeners()
 
     async def async_set(self, key: str, value: object) -> None:
         """Write a setting, then show the value the projector reports."""
@@ -259,6 +292,9 @@ class JvcCoordinator(DataUpdateCoordinator[JvcState]):
         if not self._names_read:
             await self._read_names()
         values = await self._read_values(state, previous)
+        if self._shown_time is not None:
+            # The settings a dashboard shows took this long, so wait that much less: everything else keeps its pace.
+            self.update_interval = max(INTERVAL_SHORTEST, INTERVAL_ACTIVE - timedelta(seconds=self._shown_time))
         return replace(state, values=values)
 
     async def _read_values(self, state: JvcState, previous: JvcState) -> dict[str, object]:
@@ -278,6 +314,12 @@ class JvcCoordinator(DataUpdateCoordinator[JvcState]):
             values[key] = await self._read(key, state, values)
         changed = any(values.get(key) != previous.values.get(key) for key in TRIGGER_KEYS)
 
+        shown = self._read_shown(wanted)
+        started = self.hass.loop.time()
+        for key in shown:
+            values[key] = await self._read(key, state, values)
+        self._shown_time = self.hass.loop.time() - started if shown else None
+
         slow = [key for key in wanted if key not in FAST_KEYS and key not in self._rare]
         rare = [key for key in wanted if key in self._rare]
         if self._read_all:
@@ -290,12 +332,25 @@ class JvcCoordinator(DataUpdateCoordinator[JvcState]):
             self._read_slow = False
             self._queue.clear()
         else:
-            batch = _take(self._queue, slow, SLOW_PER_POLL) + _take(self._rare_queue, rare, RARE_PER_POLL)
+            # A setting a dashboard shows was just read: skip it without losing the others' turn.
+            skip = frozenset(shown)
+            batch = _take(self._queue, slow, SLOW_PER_POLL, skip) + _take(self._rare_queue, rare, RARE_PER_POLL, skip)
         for key in batch:
-            if key in self._wanted:
+            if key in self._wanted and key not in shown:
                 values[key] = await self._read(key, state, values)
         self._update_eco_issue(values.get("eco_mode"))
         return values
+
+    def _read_shown(self, wanted: list[str]) -> list[str]:
+        """This poll's share of the settings a dashboard shows: all of them, or SHOWN_PER_POLL in turn."""
+        now = self.hass.loop.time()
+        self._shown = {key: until for key, until in self._shown.items() if until > now}
+        shown = [key for key in wanted if key in self._shown and key not in FAST_KEYS]
+        if len(shown) <= SHOWN_PER_POLL:
+            self._shown_queue.clear()
+            return shown
+        # Settings no longer shown leave the turns; newly shown ones were read by async_show and join the next lap.
+        return _take(self._shown_queue, shown, SHOWN_PER_POLL, frozenset(self._shown_queue).difference(shown))
 
     def _update_eco_issue(self, eco_mode: object) -> None:
         """ECO mode turns off network control in standby, so say so while it is on."""
@@ -362,11 +417,16 @@ class JvcCoordinator(DataUpdateCoordinator[JvcState]):
             registry.async_update_device(device.id, sw_version=self.software_version)
 
 
-def _take(queue: deque[str], keys: list[str], count: int) -> list[str]:
-    """Take the next keys from a round-robin queue, refilling it when empty."""
+def _take(queue: deque[str], keys: list[str], count: int, skip: Collection[str] = ()) -> list[str]:
+    """Take the next keys from a round-robin queue, refilling it when empty. Skipped keys don't count."""
     if not queue:
         queue.extend(keys)
-    return [queue.popleft() for _ in range(min(count, len(queue)))]
+    taken: list[str] = []
+    while queue and len(taken) < count:
+        key = queue.popleft()
+        if key not in skip:
+            taken.append(key)
+    return taken
 
 
 def _answers(command: Command, *, signal: bool, values: Mapping[str, object]) -> bool:

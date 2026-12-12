@@ -522,6 +522,9 @@
     },
     "get_gamma_curve": {
       "service": "mdi:chart-bell-curve"
+    },
+    "refresh": {
+      "service": "mdi:refresh"
     }
   }
 }
