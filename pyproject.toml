@@ -1,6 +1,6 @@
 [project]
 name = "jvc-connect"
-version = "0.1.0"  # keep equal to custom_components/jvc_connect/manifest.json
+version = "0.2.0"  # keep equal to custom_components/jvc_connect/manifest.json
 description = "Home Assistant integration for JVC D-ILA projectors over LAN"
 requires-python = ">=3.13"
 license = "MIT"
